@@ -1,0 +1,714 @@
+<!-- ... existing code ... -->
+    function highlightSelection(cls) {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed) { toast("⚠️ กรุณาลากคลุมข้อความในบทอ่านก่อนกดสีไฮไลต์"); return; }
+      const range = sel.getRangeAt(0);
+      const box = document.getElementById("engReadingPassageBox");
+      if (!box.contains(range.commonAncestorContainer)) return;
+      const span = document.createElement("span");
+      span.className = cls;
+      try { range.surroundContents(span); sel.removeAllRanges(); } catch (e) { toast("⚠️ กรุณาลากคลุมภายในบรรทัดเดียวกัน"); }
+    }
+
+    function clipEngWordToVocab(word, sentence) {
+      const clean = word.toLowerCase();
+      if (!clean || clean.length < 3) return;
+      if (state.engVocabList.some(v => v.word.toLowerCase() === clean)) {
+        toast(`📌 คำว่า "${clean}" อยู่ในคลังศัพท์แล้ว`);
+        return;
+      }
+      state.engVocabList.unshift({
+        word: clean,
+        meaning: "แตะแก้ไขคำแปล",
+        context: sentence,
+        due: Date.now() + 86400000,
+        intervalDays: 1
+      });
+      saveAppState();
+      renderEngVocabRoom();
+      toast(`✨ บันทึกศัพท์ "${clean}" พร้อมประโยคตัวอย่างเข้าคลังแล้ว!`);
+    }
+
+    function answerEngReading(choiceNum) {
+      const qObj = state.engReadingData.questions[engReadIdx % state.engReadingData.questions.length];
+      const ok = choiceNum === qObj.ans;
+      document.getElementById(`engRq_${qObj.ans}`)?.classList.add("correct");
+      if (!ok) document.getElementById(`engRq_${choiceNum}`)?.classList.add("wrong");
+      renderEngReadingRoom(qObj.evidenceLine);
+      document.getElementById(`engRq_${qObj.ans}`)?.classList.add("correct");
+      if (!ok) document.getElementById(`engRq_${choiceNum}`)?.classList.add("wrong");
+      document.getElementById("engReadFeedback").innerHTML = `
+        <div class="surface-alt exam-font" style="padding:10px; border-color:${ok ? "#6ee7b7" : "#fda4af"};">
+          <strong style="color:${ok ? "var(--emerald)" : "var(--rose)"};">${ok ? "🎉 ถูกต้อง!" : "❌ ยังไม่ตรง"}</strong>
+          <div style="font-size:0.84rem; margin-top:4px;">🔍 ไฮไลต์ประโยคหลักฐาน (Evidence) ในบรรทัดที่ ${qObj.evidenceLine + 1} ฝั่งซ้ายแล้ว: ${qObj.exp}</div>
+        </div>
+      `;
+    }
+
+    function renderEngGrammarRoom() {
+      const topic = document.getElementById("engGrammarTopicSelect").value;
+      const list = ENGLISH_SEED.grammar.filter(g => topic === "all" || g.topic === topic);
+      const item = list[engGramIdx % list.length];
+      document.getElementById("engGrammarContent").innerHTML = `
+        <div class="surface-alt exam-font" style="padding:14px; font-size:1.05rem; margin-bottom:12px; background:#fff;">
+          ${item.before} <span id="engClozeBlank" style="display:inline-block; min-width:110px; border-bottom:2px solid var(--accent); text-align:center; font-weight:700; color:var(--accent); padding:0 6px;">( ____ )</span> ${item.after}
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:8px; margin-bottom:10px;">
+          ${item.choices.map((c, idx) => `<button class="btn exam-font" onclick="checkEngGrammar('${idx + 1}', '${c.replace(/'/g, "\\'")}')">${idx + 1}. ${c}</button>`).join("")}
+        </div>
+        <div id="engGrammarFb"></div>
+        <div style="text-align:right; margin-top:10px;">
+          <button class="btn btn-primary btn-sm" onclick="engGramIdx++; renderEngGrammarRoom()">ข้อไวยากรณ์ถัดไป ▶</button>
+        </div>
+      `;
+    }
+
+    function checkEngGrammar(num, word) {
+      const topic = document.getElementById("engGrammarTopicSelect").value;
+      const list = ENGLISH_SEED.grammar.filter(g => topic === "all" || g.topic === topic);
+      const item = list[engGramIdx % list.length];
+      const blank = document.getElementById("engClozeBlank");
+      blank.textContent = word;
+      const ok = num === item.ans;
+      blank.style.color = ok ? "var(--emerald)" : "var(--rose)";
+      document.getElementById("engGrammarFb").innerHTML = `
+        <div class="surface-alt" style="padding:10px; border-color:${ok ? "#6ee7b7" : "#fda4af"};">
+          <strong style="color:${ok ? "var(--emerald)" : "var(--rose)"};">${ok ? "✅ ถูกต้อง ลื่นไหลตามหลักไวยากรณ์!" : "❌ ยังผิดโครงสร้าง"}</strong>
+          <div style="font-size:0.84rem; margin-top:4px;">📐 กฎไวยากรณ์: ${item.rule}</div>
+        </div>
+      `;
+    }
+
+    function renderEngConvoRoom() {
+      const c = ENGLISH_SEED.convo[0];
+      document.getElementById("engConvoContent").innerHTML = `
+        <div class="stat-pill" style="background:var(--amber-soft); color:var(--amber); margin-bottom:12px;">${c.scenario}</div>
+        <div style="margin-bottom:12px;">
+          ${c.turns.map(t => `
+            <div class="chat-bubble-row ${t.side}">
+              <span style="font-size:0.72rem; font-weight:700; color:var(--muted); margin-bottom:2px;">${t.speaker}</span>
+              <div class="chat-bubble exam-font">${t.text}</div>
+            </div>
+          `).join("")}
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:8px; margin-bottom:10px;">
+          ${c.choices.map((ch, idx) => `<button class="btn exam-font" onclick="checkEngConvo('${idx + 1}')">${idx + 1}. ${ch}</button>`).join("")}
+        </div>
+        <div id="engConvoFb"></div>
+      `;
+    }
+
+    function checkEngConvo(num) {
+      const c = ENGLISH_SEED.convo[0];
+      const ok = num === c.ans;
+      document.getElementById("engConvoFb").innerHTML = `
+        <div class="surface-alt" style="padding:10px; border-color:${ok ? "#6ee7b7" : "#fda4af"};">
+          <strong style="color:${ok ? "var(--emerald)" : "var(--rose)"};">${ok ? "🎉 ตอบได้เป็นธรรมชาติมาก!" : "❌ ระวังสำนวนหลอกแปลตรงตัว"}</strong>
+          <div style="font-size:0.84rem; margin-top:4px;">${c.trapNote}</div>
+        </div>
+      `;
+    }
+
+    function renderEngVocabRoom() {
+      document.getElementById("savedVocabCount").textContent = state.engVocabList.length;
+      document.getElementById("savedVocabList").innerHTML = state.engVocabList.map((v, i) => `
+        <div class="surface-alt" style="padding:10px 12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.96rem; color:var(--accent);">${v.word}</strong>
+            <span class="mono" style="font-size:0.72rem; color:var(--muted);">รอบ ${v.intervalDays || 1}d</span>
+          </div>
+          <div style="font-size:0.82rem; font-weight:600; margin:2px 0;" contenteditable="true" onblur="state.engVocabList[${i}].meaning=this.textContent; saveAppState();">${v.meaning}</div>
+          <div style="font-size:0.76rem; color:var(--muted); font-style:italic;">"${v.context}"</div>
+        </div>
+      `).join("");
+      generateOfflineVocabStory();
+    }
+
+    function generateOfflineVocabStory() {
+      const pool = state.engVocabList.slice(0, 3);
+      if (pool.length < 2) {
+        document.getElementById("vocabStoryArena").innerHTML = "บันทึกคำศัพท์อย่างน้อย 2 คำเพื่อสร้างเนื้อเรื่องเติมคำอัตโนมัติ";
+        return;
+      }
+      const w1 = pool[0].word, w2 = pool[1].word;
+      document.getElementById("vocabStoryArena").innerHTML = `
+        <div style="font-weight:700; color:var(--accent); margin-bottom:6px;">📖 Contextual Cloze Story (ทวนคำศัพท์ในคลังผ่านเนื้อเรื่อง):</div>
+        <p style="margin:0 0 10px;">During the clinical trial, doctors closely monitored whether the new drug would
+          <select id="vsBlank1" style="width:auto; min-height:32px; display:inline-block; font-weight:700;"><option value="">-- เลือกคำที่ 1 --</option><option value="${w1}">${w1}</option><option value="${w2}">${w2}</option></select>
+          pain without causing side effects that could
+          <select id="vsBlank2" style="width:auto; min-height:32px; display:inline-block; font-weight:700;"><option value="">-- เลือกคำที่ 2 --</option><option value="${w1}">${w1}</option><option value="${w2}">${w2}</option></select>
+          the patient's recovery.
+        </p>
+        <button class="btn btn-emerald btn-sm" onclick="checkOfflineVocabStory('${w1}', '${w2}')">ตรวจเนื้อเรื่องเติมคำ</button>
+      `;
+    }
+
+    function checkOfflineVocabStory(w1, w2) {
+      const a1 = document.getElementById("vsBlank1").value;
+      const a2 = document.getElementById("vsBlank2").value;
+      if (a1 === w1 && a2 === w2) {
+        state.engVocabList.slice(0, 2).forEach(v => { v.intervalDays = Math.min(14, (v.intervalDays || 1) * 2); v.due = Date.now() + v.intervalDays * 86400000; });
+        saveAppState();
+        toast("🎉 ถูกต้องทั้ง 2 ช่อง! ยืดรอบทวนศัพท์ออกไปเรียบร้อย");
+      } else {
+        toast("❌ ลองสลับตำแหน่งคำศัพท์ตามบริบทของประโยคอีกครั้ง");
+      }
+    }
+
+    function copyAiVocabStoryPrompt() {
+      const words = state.engVocabList.slice(0, 8).map(v => v.word).join(", ");
+      const promptText = `ช่วยแต่งบทความภาษาอังกฤษแนว A-Level Reading ยาว 120 คำ โดยใช้คำศัพท์เหล่านี้: [${words}] พร้อมคำถาม Comprehension 3 ข้อ ส่งออกมาเป็น JSON รูปแบบ {"title":"...","passage":"...","questions":[{"q":"...","choices":["1","2","3","4"],"ans":"1"}]}`;
+      const ta = document.createElement("textarea");
+      ta.value = promptText;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast("📋 คัดลอกคำสั่งให้ AI แต่งเรื่อง Reading จากศัพท์ของคุณแล้ว!");
+    }
+
+    function loadAiVocabReadingStory() {
+      try {
+        const obj = JSON.parse(document.getElementById("aiEngStoryJsonInput").value.trim());
+        if (!obj.passage || !Array.isArray(obj.questions)) throw new Error();
+        state.engReadingData = {
+          title: obj.title || "AI Custom Vocabulary Reading",
+          lines: obj.passage.split(/(?<=[.!?])\s+/),
+          questions: obj.questions.map(q => ({ ...q, evidenceLine: 0, exp: "เฉลยจากบทความทวนศัพท์" }))
+        };
+        saveAppState();
+        switchEngRoom("reading");
+        renderEngReadingRoom();
+        toast("📖 โหลดบทความ Reading จากชุดคำศัพท์เข้าห้อง Reading แล้ว!");
+      } catch (e) {
+        toast("❌ รูปแบบ JSON ไม่ถูกต้อง");
+      }
+    }
+
+    // ==================== 13. VIEW 6: SPECIALIZED SOCIAL STUDIES (5 STRANDS) ====================
+    let socQuickIdx = 0;
+
+    function renderSocialHub() {
+      renderSocStrandsTab();
+      renderSocPairsTab();
+      renderSocEconTab();
+      renderSocHistoryTab();
+      renderSocSwipeTab();
+    }
+
+    function switchSocTab(tab, btn) {
+      document.querySelectorAll(".soc-pane").forEach(p => p.classList.add("hidden"));
+      document.getElementById("socTab-" + tab).classList.remove("hidden");
+      document.querySelectorAll(".soc-tab-btn").forEach(b => b.classList.remove("btn-primary"));
+      if (btn) btn.classList.add("btn-primary");
+      else document.querySelector(`.soc-tab-btn[data-t="${tab}"]`)?.classList.add("btn-primary");
+    }
+
+    function renderSocStrandsTab() {
+      const subj = CURRICULUM.soc;
+      document.getElementById("socTab-strands").innerHTML = subj.chapters.map((ch, idx) => `
+        <div class="chapter-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:1.02rem;">${ch.title}</strong>
+            <span class="stat-pill">10 ข้อ • 20 คะแนน</span>
+          </div>
+          <div style="font-size:0.8rem; color:var(--muted); margin:4px 0;">${ch.subs}</div>
+          <div class="surface-alt exam-font" style="padding:10px; font-size:0.88rem; margin:8px 0;">💡 ${ch.core}</div>
+          <button class="btn btn-primary btn-sm" onclick="jumpToStrictPractice('soc', ${idx})">🎯 ฝึกทำโจทย์สาระนี้</button>
+        </div>
+      `).join("");
+    }
+
+    function renderSocPairsTab() {
+      document.getElementById("socTab-pairs").innerHTML = state.socConfusionPairs.map(p => `
+        <div class="card" style="padding:14px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="stat-pill" style="background:var(--amber-soft); color:var(--amber);">⚖️ คู่สับสนหมวด${p.category}</span>
+            <button class="btn btn-soft-emerald btn-sm" onclick="markSocPairReviewed('${p.id}')">✅ แยกออกแล้ว (รอบ ${p.intervalDays}d)</button>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="surface-alt" style="padding:10px; border-color:#93c5fd;">
+              <strong style="color:var(--accent);">${p.titleA}</strong>
+              <div style="font-size:0.84rem; margin-top:4px;">${p.descA}</div>
+            </div>
+            <div class="surface-alt" style="padding:10px; border-color:#fda4af;">
+              <strong style="color:var(--rose);">${p.titleB}</strong>
+              <div style="font-size:0.84rem; margin-top:4px;">${p.descB}</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function markSocPairReviewed(id) {
+      const p = state.socConfusionPairs.find(x => x.id === id);
+      if (!p) return;
+      p.intervalDays = Math.min(14, (p.intervalDays || 1) * 2);
+      p.due = Date.now() + p.intervalDays * 86400000;
+      saveAppState();
+      renderSocPairsTab();
+      toast(`✅ ยืดรอบทวนคู่สับสนเป็นอีก ${p.intervalDays} วัน!`);
+    }
+
+    function renderSocEconTab() {
+      document.getElementById("socTab-econ").innerHTML = `
+        <div class="card" style="padding:16px;">
+          <h3 style="margin:0 0 8px;">📈 ห้องจำลองกลไกนโยบายการเงิน (ธปท.) vs นโยบายการคลัง (รัฐบาล)</h3>
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <button class="btn btn-rose btn-sm" onclick="showEconScenario('inflation')">🔥 จำลองภาวะเงินเฟ้อ (เงินล้นระบบ)</button>
+            <button class="btn btn-primary btn-sm" onclick="showEconScenario('deflation')">❄️ จำลองภาวะเงินฝืด (เศรษฐกิจซบเซา)</button>
+          </div>
+          <div id="econSimOutput" class="surface-alt" style="padding:14px;">กดเลือกสถานการณ์ด้านบนเพื่อดูเครื่องมือแก้ไขของ ธปท. และรัฐบาล</div>
+        </div>
+      `;
+    }
+
+    function showEconScenario(type) {
+      document.getElementById("econSimOutput").innerHTML = type === "inflation"
+        ? `<strong>🔥 เมื่อเกิดภาวะเงินเฟ้อ (ต้องลดปริมาณเงินในระบบ):</strong><br>• <b>นโยบายการเงิน (ธปท.):</b> ขึ้นอัตราดอกเบี้ยนโยบาย, ขายพันธบัตรรัฐบาลเพื่อดึงเงินกลับ, เพิ่มอัตราเงินสดสำรองตามกฎหมาย<br>• <b>นโยบายการคลัง (รัฐบาล):</b> จัดทำงบประมาณเกินดุล (ลดรายจ่ายภาครัฐ + เพิ่มอัตราภาษี)`
+        : `<strong>❄️ เมื่อเกิดภาวะเงินฝืด (ต้องอัดฉีดเงินเข้าระบบ):</strong><br>• <b>นโยบายการเงิน (ธปท.):</b> ลดอัตราดอกเบี้ยนโยบาย, ซื้อพันธบัตรรัฐบาลคืนจากประชาชน, ลดอัตราเงินสดสำรองตามกฎหมาย<br>• <b>นโยบายการคลัง (รัฐบาล):</b> จัดทำงบประมาณขาดดุล (เพิ่มรายจ่ายลงทุนภาครัฐ + ลดภาษี)`;
+    }
+
+    function renderSocHistoryTab() {
+      document.getElementById("socTab-history").innerHTML = `
+        <div class="card" style="padding:16px;">
+          <h3 style="margin:0 0 10px;">📅 ไทม์ไลน์คู่ขนาน (ประวัติศาสตร์ไทย &harr; ประวัติศาสตร์สากลร่วมสมัย)</h3>
+          ${SOCIAL_SEED.timeline.map(t => `
+            <div class="surface-alt" style="padding:12px; margin-bottom:8px;">
+              <div class="stat-pill" style="background:var(--accent-soft); color:var(--accent); margin-bottom:6px;">${t.era}</div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:0.85rem;">
+                <div><strong>🇹🇭 เหตุการณ์ในไทย:</strong> ${t.thai}</div>
+                <div><strong>🌍 เหตุการณ์ร่วมสมัยในโลก:</strong> ${t.world}</div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderSocSwipeTab() {
+      const card = SOCIAL_SEED.quickCards[socQuickIdx % SOCIAL_SEED.quickCards.length];
+      document.getElementById("socTab-swipe").innerHTML = `
+        <div class="card" style="padding:18px; text-align:center;">
+          <span class="stat-pill">📱 Quick Fact Swipe (${(socQuickIdx % SOCIAL_SEED.quickCards.length) + 1}/${SOCIAL_SEED.quickCards.length})</span>
+          <div class="exam-font" style="font-size:1.1rem; font-weight:700; margin:16px 0;">${card.q}</div>
+          <div id="socQuickAnsBox" class="hidden surface-alt exam-font" style="padding:12px; color:var(--emerald); font-weight:700; margin-bottom:12px;">💡 ${card.a}</div>
+          <div style="display:flex; justify-content:center; gap:8px;">
+            <button class="btn" onclick="document.getElementById('socQuickAnsBox').classList.remove('hidden')">👁️ เปิดคำตอบ</button>
+            <button class="btn btn-primary" onclick="socQuickIdx++; renderSocSwipeTab()">การ์ดถัดไป ▶</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== 14. VIEW 7: SPECIALIZED THAI LANGUAGE (4 ROOMS) ====================
+    let thaiReadIdx = 0;
+
+    function renderThaiHub() {
+      renderThaiReadingTab();
+      renderThaiUsageTab();
+      renderThaiFallacyTab();
+      renderThaiPairsTab();
+    }
+
+    function switchThaiTab(tab, btn) {
+      document.querySelectorAll(".thai-pane").forEach(p => p.classList.add("hidden"));
+      document.getElementById("thaiTab-" + tab).classList.remove("hidden");
+      document.querySelectorAll(".thai-tab-btn").forEach(b => b.classList.remove("btn-primary"));
+      if (btn) btn.classList.add("btn-primary");
+      else document.querySelector(`.thai-tab-btn[data-t="${tab}"]`)?.classList.add("btn-primary");
+    }
+
+    function renderThaiReadingTab(evLine = null) {
+      const tr = THAI_SEED.reading;
+      const qObj = tr.questions[thaiReadIdx % tr.questions.length];
+      document.getElementById("thaiTab-reading").innerHTML = `
+        <div class="reading-split-grid">
+          <div class="card" style="padding:14px;">
+            <strong style="color:var(--accent);">${tr.title}</strong>
+            <div class="passage-box exam-font" style="margin-top:8px;">
+              ${tr.lines.map((l, i) => `<div style="margin-bottom:8px;"><span class="line-num">${i + 1}</span><span class="${evLine === i ? "evidence-active" : ""}">${l}</span></div>`).join("")}
+            </div>
+          </div>
+          <div class="card" style="padding:14px;">
+            <div class="exam-font" style="font-weight:700; margin-bottom:10px;">${qObj.q}</div>
+            ${qObj.choices.map((c, idx) => `<div class="choice-row"><button class="choice-btn exam-font" onclick="checkThaiReading('${idx + 1}')">${idx + 1}. ${c}</button></div>`).join("")}
+            <div id="thaiReadFb" style="margin-top:8px;"></div>
+            <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="thaiReadIdx++; renderThaiReadingTab()">ข้อถัดไป ▶</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkThaiReading(num) {
+      const qObj = THAI_SEED.reading.questions[thaiReadIdx % THAI_SEED.reading.questions.length];
+      const ok = num === qObj.ans;
+      renderThaiReadingTab(qObj.evidenceLine);
+      document.getElementById("thaiReadFb").innerHTML = `
+        <div class="surface-alt" style="padding:10px; border-color:${ok ? "#6ee7b7" : "#fda4af"};">
+          <strong style="color:${ok ? "var(--emerald)" : "var(--rose)"};">${ok ? "🎉 ถูกต้อง!" : "❌ ระวังการตีความเกินตัวบท"}</strong>
+          <div style="font-size:0.84rem; margin-top:4px;">🔍 ไฮไลต์ประโยคหลักฐานบรรทัดที่ ${qObj.evidenceLine + 1} แล้ว: ${qObj.exp}</div>
+        </div>
+      `;
+    }
+
+    function renderThaiUsageTab() {
+      document.getElementById("thaiTab-usage").innerHTML = THAI_SEED.usage.map((u, idx) => `
+        <div class="card" style="padding:16px; margin-bottom:10px;">
+          <span class="stat-pill" style="background:var(--amber-soft); color:var(--amber); margin-bottom:6px;">หมวด: ${u.type}</span>
+          <div class="exam-font" style="font-weight:700; margin-bottom:8px;">${u.prompt}</div>
+          ${u.choices.map((c, ci) => `<div class="choice-row"><button class="choice-btn exam-font" onclick="document.getElementById('thaiUfb_${idx}').innerHTML='<div class=surface-alt style=padding:10px;><b>${String(ci+1)===u.ans ? "✅ ถูกต้อง!" : "❌ เฉลยข้อ " + u.ans}</b>: ${u.exp}</div>'">${ci + 1}. ${c}</button></div>`).join("")}
+          <div id="thaiUfb_${idx}"></div>
+        </div>
+      `).join("");
+    }
+
+    function renderThaiFallacyTab() {
+      const f = THAI_SEED.fallacy[0];
+      document.getElementById("thaiTab-fallacy").innerHTML = `
+        <div class="card" style="padding:16px;">
+          <div class="exam-font" style="font-weight:700; margin-bottom:10px;">${f.prompt}</div>
+          ${f.choices.map((c, ci) => `<div class="choice-row"><button class="choice-btn exam-font" onclick="document.getElementById('thaiFfb').innerHTML='<div class=surface-alt style=padding:10px;><b>${String(ci+1)===f.ans ? "✅ จับตรรกะวิบัติได้แม่น!" : "❌ เฉลยข้อ " + f.ans}</b>: ${f.exp}</div>'">${ci + 1}. ${c}</button></div>`).join("")}
+          <div id="thaiFfb"></div>
+        </div>
+      `;
+    }
+
+    function renderThaiPairsTab() {
+      document.getElementById("thaiTab-pairs").innerHTML = THAI_SEED.confusionPairs.map(p => `
+        <div class="card" style="padding:14px; margin-bottom:10px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:6px;">
+            <div class="surface-alt" style="padding:10px; border-color:#fda4af;"><strong style="color:var(--rose);">❌ มักเขียน/ใช้ผิด:</strong><div class="exam-font">${p.wrong}</div></div>
+            <div class="surface-alt" style="padding:10px; border-color:#6ee7b7;"><strong style="color:var(--emerald);">✅ ที่ถูกต้อง:</strong><div class="exam-font">${p.right}</div></div>
+          </div>
+          <div style="font-size:0.82rem; color:var(--muted);">💡 ${p.note}</div>
+        </div>
+      `).join("");
+    }
+
+    // ==================== 15. VIEW 8: DUAL-MODE MOCK TEST & BACK-TO-BACK MARATHON ====================
+    let mockLobbySubj = "math";
+    let selectedMockSetId = "ms_math";
+    let marathonQueue = [];
+    let mockSession = { active: false, subj: "math", mode: "interactive", items: [], answers: {}, flags: new Set(), idx: 0, remainSec: 5400, interval: null };
+
+    function renderMockLobby() {
+      document.getElementById("mockSubjectPills").innerHTML = Object.values(CURRICULUM).map(s => `
+        <button class="btn btn-sm ${mockLobbySubj === s.id ? "btn-primary" : ""}" onclick="selectMockLobbySubject('${s.id}')">${s.tabLabel}</button>
+      `).join("");
+
+      const subj = CURRICULUM[mockLobbySubj];
+      document.getElementById("mockLobbyTitle").textContent = `📝 ขั้นตอนที่ 1: เลือกชุดข้อสอบ Mock Test (${subj.name})`;
+      document.getElementById("mockScoringSpec").textContent = subj.specText;
+
+      const sets = state.mockSets.filter(m => m.subject === mockLobbySubj);
+      if (!sets.some(m => m.id === selectedMockSetId) && sets.length) selectedMockSetId = sets[0].id;
+
+      document.getElementById("mockSetGrid").innerHTML = sets.map(m => `
+        <div class="surface-alt" style="padding:12px 14px; cursor:pointer; border-color:${m.id === selectedMockSetId ? "var(--accent)" : "var(--border-soft)"}; background:${m.id === selectedMockSetId ? "var(--accent-soft)" : "var(--surface-alt)"};" onclick="selectMockSetCard('${m.id}', '${m.title}')">
+          <div style="font-weight:700; font-size:0.94rem;">${m.title}</div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">${m.pdfUrl ? "📄 มีไฟล์ PDF แนบ" : `🎲 สุ่มจัดชุดตามเกณฑ์จริง ${subj.totalQ} ข้อ`}</div>
+        </div>
+      `).join("");
+
+      const sel = sets.find(m => m.id === selectedMockSetId);
+      if (sel) document.getElementById("selectedMockSetLabel").textContent = sel.title;
+      renderMockTrendChart();
+    }
+
+    function selectMockLobbySubject(sid) { mockLobbySubj = sid; renderMockLobby(); }
+    function selectMockSetCard(id, title) { selectedMockSetId = id; renderMockLobby(); }
+
+    function renderMockTrendChart() {
+      const subj = CURRICULUM[mockLobbySubj];
+      document.getElementById("mockTrendSubjName").textContent = subj.name;
+      const hist = state.mockHistory[mockLobbySubj] || [];
+      const wrap = document.getElementById("mockTrendSvgWrap");
+      if (!hist.length) {
+        document.getElementById("mockDeltaBadge").textContent = "ยังไม่มีประวัติสอบ";
+        wrap.innerHTML = `<div class="surface-alt" style="padding:18px; text-align:center; color:var(--muted); font-size:0.84rem;">เริ่มสอบ Mock รอบแรกเพื่อสร้างกราฟพัฒนาการ</div>`;
+        return;
+      }
+      const last = hist[hist.length - 1];
+      const prev = hist.length > 1 ? hist[hist.length - 2] : null;
+      const delta = prev ? last.score - prev.score : 0;
+      document.getElementById("mockDeltaBadge").textContent = prev ? `${delta >= 0 ? "📈 ดีขึ้น +" : "📉 ลดลง "}${delta} คะแนน (${prev.score} → ${last.score})` : `ล่าสุด ${last.score} คะแนน`;
+
+      const W = 540, H = 160, pad = 32;
+      const pts = hist.map((h, i) => {
+        const x = hist.length === 1 ? W / 2 : pad + (i / (hist.length - 1)) * (W - pad * 2);
+        const y = H - pad - (h.score / 100) * (H - pad * 2);
+        return { x, y, ...h };
+      });
+      const poly = pts.map(p => `${p.x},${p.y}`).join(" ");
+      wrap.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${pts.length > 1 ? `<polyline fill="none" stroke="#2563eb" stroke-width="3" points="${poly}"/>` : ""}${pts.map((p, idx) => `<circle cx="${p.x}" cy="${p.y}" r="5" fill="#2563eb"/><text x="${p.x}" y="${p.y - 10}" font-size="11" font-weight="bold" text-anchor="middle">${p.score}</text><text x="${p.x}" y="${H - 8}" font-size="10" fill="#64748b" text-anchor="middle">#${idx + 1}</text>`).join("")}</svg>`;
+    }
+
+    function startBackToBackMarathon() {
+      const s1 = document.getElementById("marSubj1").value;
+      const s2 = document.getElementById("marSubj2").value;
+      const s3 = document.getElementById("marSubj3").value;
+      marathonQueue = [s1, s2, s3].filter(x => x && x !== "none");
+      closeModal("marathonSetupModal");
+      switchView("mock");
+      mockLobbySubj = marathonQueue.shift();
+      toast(`🏃‍♂️ เริ่มซ้อมมาราธอน! เหลือคิวอีก ${marathonQueue.length} วิชาถัดไป`);
+      startMockExam("interactive");
+    }
+
+    function startNextMarathonSubject() {
+      if (!marathonQueue.length) return;
+      mockLobbySubj = marathonQueue.shift();
+      document.getElementById("mockReviewCard").classList.add("hidden");
+      startMockExam("interactive");
+    }
+
+    let tempMockPdf = "";
+    function openCreateMockModal() { tempMockPdf = ""; document.getElementById("newMockTitleInput").value = ""; document.getElementById("newMockKeysInput").value = ""; openModal("createMockModal"); }
+    function handleNewMockPdf(e) { const f = e.target.files[0]; if (f) { tempMockPdf = URL.createObjectURL(f); document.getElementById("newMockPdfLabel").textContent = `✅ แนบไฟล์: ${f.name}`; } }
+    function saveNewMockSet() {
+      const title = document.getElementById("newMockTitleInput").value.trim() || `ชุดข้อสอบ ${CURRICULUM[mockLobbySubj].shortName}`;
+      const keys = document.getElementById("newMockKeysInput").value.split(",").map(x => x.trim()).filter(Boolean);
+      const id = "ms_" + Date.now();
+      state.mockSets.push({ id, subject: mockLobbySubj, title, pdfUrl: tempMockPdf, keys });
+      selectedMockSetId = id;
+      saveAppState();
+      closeModal("createMockModal");
+      renderMockLobby();
+    }
+
+    function startMockExam(mode, customPool = null) {
+      const subj = CURRICULUM[mockLobbySubj];
+      const setObj = state.mockSets.find(m => m.id === selectedMockSetId) || {};
+      let items = [];
+      if (customPool) items = customPool;
+      else if (setObj.keys && setObj.keys.length) items = setObj.keys.map((k, i) => ({ id: "mk_" + i, prompt: `ข้อที่ ${i + 1} (ดูโจทย์จากเอกสารแนบ)`, choices: ["1", "2", "3", "4", "5"], answer: k, chapterIdx: i % subj.chapters.length }));
+      else {
+        const bank = state.questions.filter(q => q.subject === mockLobbySubj);
+        for (let i = 0; i < Math.min(subj.totalQ, 12); i++) {
+          const base = bank[i % Math.max(1, bank.length)] || STARTER_QUESTIONS[0];
+          items.push({ ...base, id: `${base.id}_m${i}` });
+        }
+      }
+
+      mockSession = { active: true, subj: mockLobbySubj, mode, items, answers: {}, flags: new Set(), idx: 0, remainSec: subj.examMins * 60, interval: null };
+      document.getElementById("mockLobbyWrap").classList.add("hidden");
+      document.getElementById("mockReviewCard").classList.add("hidden");
+      document.getElementById("mockActiveArena").classList.remove("hidden");
+      document.getElementById("mockArenaTitle").textContent = `MOCK: ${subj.name}`;
+
+      if (mode === "interactive") {
+        document.getElementById("mockMode1Container").classList.remove("hidden");
+        document.getElementById("mockMode2Container").classList.add("hidden");
+        renderMockInteractiveQ();
+      } else {
+        document.getElementById("mockMode1Container").classList.add("hidden");
+        document.getElementById("mockMode2Container").classList.remove("hidden");
+        renderMockSplitOmr(setObj.pdfUrl);
+      }
+
+      mockSession.interval = setInterval(() => {
+        mockSession.remainSec--;
+        document.getElementById("mockClockDisplay").textContent = `⏳ ${fmtTime(Math.max(0, mockSession.remainSec))}`;
+        if (mockSession.remainSec <= 0) submitMockExam();
+      }, 1000);
+    }
+
+    function confirmExitMockExam() {
+      clearInterval(mockSession.interval);
+      mockSession.active = false;
+      closeModal("exitMockConfirmModal");
+      document.getElementById("mockActiveArena").classList.add("hidden");
+      document.getElementById("mockLobbyWrap").classList.remove("hidden");
+    }
+
+    function renderMockInteractiveQ() {
+      const q = mockSession.items[mockSession.idx];
+      document.getElementById("mockNavBar").innerHTML = mockSession.items.map((_, i) => `<button class="btn btn-sm mono ${i === mockSession.idx ? "btn-primary" : mockSession.answers[i] ? "btn-soft-emerald" : ""}" style="min-height:32px; padding:0;" onclick="jumpMockQ(${i})">${i + 1}</button>`).join("");
+      document.getElementById("mockQTitle").textContent = `ข้อที่ ${mockSession.idx + 1} / ${mockSession.items.length}`;
+      const pEl = document.getElementById("mockQPrompt");
+      pEl.innerHTML = renderExamText(q.prompt);
+      applyKaTeXToElement(pEl);
+      const area = document.getElementById("mockQInputArea");
+      area.innerHTML = (q.choices?.length ? q.choices : ["1", "2", "3", "4", "5"]).map((c, idx) => {
+        const num = String(idx + 1);
+        return `<div class="choice-row"><button class="choice-btn exam-font ${mockSession.answers[mockSession.idx] === num ? "selected" : ""}" onclick="mockSession.answers[${mockSession.idx}]='${num}'; renderMockInteractiveQ();"><span class="mono" style="width:26px; height:26px; border-radius:999px; border:1px solid var(--border); display:grid; place-items:center; font-size:0.78rem;">${num}</span><span>${renderExamText(c)}</span></button></div>`;
+      }).join("");
+      applyKaTeXToElement(area);
+    }
+
+    function jumpMockQ(i) { if (i >= 0 && i < mockSession.items.length) { mockSession.idx = i; renderMockInteractiveQ(); } }
+    function toggleMockFlag() { if (mockSession.flags.has(mockSession.idx)) mockSession.flags.delete(mockSession.idx); else mockSession.flags.add(mockSession.idx); renderMockInteractiveQ(); }
+
+    function renderMockSplitOmr(pdfUrl) {
+      const iframe = document.getElementById("mockPdfIframe");
+      const ph = document.getElementById("mockPdfPlaceholder");
+      if (pdfUrl) { iframe.src = pdfUrl; iframe.classList.remove("hidden"); ph.classList.add("hidden"); }
+      else { iframe.classList.add("hidden"); ph.classList.remove("hidden"); }
+      document.getElementById("omrVerticalList").innerHTML = mockSession.items.map((_, i) => `
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:6px 10px; border-bottom:1px solid var(--border-soft);">
+          <strong class="mono" style="width:36px;">#${i + 1}</strong>
+          <div style="display:flex; gap:6px;">${["1", "2", "3", "4", "5"].map(n => `<button class="omr-bubble mono ${mockSession.answers[i] === n ? "selected" : ""}" onclick="mockSession.answers[${i}]='${n}'; renderMockSplitOmr('${pdfUrl || ""}');">${n}</button>`).join("")}</div>
+        </div>
+      `).join("");
+    }
+
+    let lastMissedMockItems = [];
+    function submitMockExam() {
+      clearInterval(mockSession.interval);
+      mockSession.active = false;
+      let correct = 0;
+      lastMissedMockItems = [];
+      mockSession.items.forEach((q, i) => {
+        if ((mockSession.answers[i] || "") === String(q.answer)) correct++;
+        else lastMissedMockItems.push(q);
+      });
+      const score = Math.round((correct / mockSession.items.length) * 100);
+      const cond = document.getElementById("mockConditionSelect").value;
+      if (!state.mockHistory[mockSession.subj]) state.mockHistory[mockSession.subj] = [];
+      state.mockHistory[mockSession.subj].push({ date: new Date().toISOString().slice(0, 10), score, condition: cond });
+      saveAppState();
+
+      document.getElementById("mockActiveArena").classList.add("hidden");
+      document.getElementById("mockReviewCard").classList.remove("hidden");
+      document.getElementById("nextMarathonBtn").classList.toggle("hidden", marathonQueue.length === 0);
+      document.getElementById("mockScoreSummaryCards").innerHTML = `
+        <div class="surface-alt" style="padding:12px;"><div style="font-size:0.76rem; color:var(--muted);">คะแนนที่ได้</div><div class="mono" style="font-size:1.5rem; font-weight:700; color:var(--accent);">${score} / 100</div></div>
+        <div class="surface-alt" style="padding:12px;"><div style="font-size:0.76rem; color:var(--muted);">ตอบถูก</div><div class="mono" style="font-size:1.3rem; font-weight:700; color:var(--emerald);">${correct} / ${mockSession.items.length} ข้อ</div></div>
+        <div class="surface-alt" style="padding:12px;"><div style="font-size:0.76rem; color:var(--muted);">สภาพวันสอบ</div><div style="font-size:0.95rem; font-weight:700; margin-top:4px;">${cond}</div></div>
+      `;
+      document.getElementById("mockItemReviewList").innerHTML = mockSession.items.map((q, i) => {
+        const u = mockSession.answers[i] || "ข้าม";
+        const ok = u === String(q.answer);
+        return `
+          <div class="surface-alt" style="padding:10px 12px; border-color:${ok ? "#6ee7b7" : "#fda4af"};">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>ข้อที่ ${i + 1}: ${ok ? "✅ ถูก" : `❌ ผิด (ตอบ ${u} • เฉลย ${q.answer})`}</strong>
+              ${!ok ? `<button class="btn btn-soft-rose btn-sm" onclick="openQuickTrapModal('${mockSession.subj}')">+ จดจุดตกม้าตายข้อนี้</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function retakeMissedMockQuestions() {
+      if (!lastMissedMockItems.length) { toast("🎉 ไม่มีข้อผิดในรอบนี้!"); return; }
+      startMockExam("interactive", lastMissedMockItems);
+    }
+
+    function closeMockReview() { document.getElementById("mockReviewCard").classList.add("hidden"); document.getElementById("mockLobbyWrap").classList.remove("hidden"); renderMockLobby(); }
+
+    // ==================== 16. RAPID BATCH IMPORT & SUBJECT-SPECIFIC SHARE PACK ====================
+    let batchQueue = [];
+
+    function openImportModal(tab = "batch") {
+      switchImportTab(tab);
+      openModal("importShareModal");
+    }
+
+    function switchImportTab(tab, btn) {
+      document.querySelectorAll(".imp-pane").forEach(p => p.classList.add("hidden"));
+      document.getElementById("impPane-" + tab).classList.remove("hidden");
+      document.querySelectorAll(".imp-tab-btn").forEach(b => b.classList.remove("btn-primary"));
+      if (btn) btn.classList.add("btn-primary");
+      else document.querySelector(`.imp-tab-btn[data-t="${tab}"]`)?.classList.add("btn-primary");
+    }
+
+    function handleMultiImageBatch(e) {
+      const files = Array.from(e.target.files);
+      files.forEach((f, idx) => {
+        compressImageFile(f, (url) => {
+          batchQueue.push({ url, subject: "math", chapterIdx: 0, diff: 2, answer: "1" });
+          renderBatchImageQueue();
+        });
+      });
+    }
+
+    function renderBatchImageQueue() {
+      const list = document.getElementById("batchImageQueueList");
+      document.getElementById("saveAllBatchBtn").classList.toggle("hidden", batchQueue.length === 0);
+      list.innerHTML = batchQueue.map((item, i) => `
+        <div class="surface-alt" style="padding:8px; display:flex; align-items:center; gap:8px;">
+          <img src="${item.url}" style="width:52px; height:52px; object-fit:cover; border-radius:8px;">
+          <select style="min-height:32px; font-size:0.78rem;" onchange="batchQueue[${i}].subject=this.value">
+            ${Object.values(CURRICULUM).map(s => `<option value="${s.id}">${s.shortName}</option>`).join("")}
+          </select>
+          <select style="min-height:32px; font-size:0.78rem;" onchange="batchQueue[${i}].answer=this.value">
+            <option value="1">เฉลย 1</option><option value="2">เฉลย 2</option><option value="3">เฉลย 3</option><option value="4">เฉลย 4</option><option value="5">เฉลย 5</option>
+          </select>
+        </div>
+      `).join("");
+    }
+
+    async function saveBatchImageQueue() {
+      for (const item of batchQueue) {
+        const imgKey = "prob_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+        await idbPutImage(imgKey, item.url);
+        state.questions.unshift({
+          id: "q_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+          subject: item.subject, chapterIdx: item.chapterIdx, diff: item.diff, format: "mcq", isNew: true,
+          prompt: "พิจารณาโจทย์จากรูปภาพด้านล่าง", probImgKey: imgKey,
+          choices: ["ตัวเลือก 1", "ตัวเลือก 2", "ตัวเลือก 3", "ตัวเลือก 4", "ตัวเลือก 5"],
+          answer: item.answer, solution: "บันทึกจากคิวนำเข้าหลายรูป"
+        });
+      }
+      batchQueue = [];
+      saveAppState();
+      renderBatchImageQueue();
+      closeModal("importShareModal");
+      toast("✅ นำเข้าโจทย์จากรูปภาพทั้งหมดเข้าคลังแล้ว!");
+    }
+
+    function importBulkJsonQuestions() {
+      try {
+        const arr = JSON.parse(document.getElementById("bulkJsonTextarea").value.trim());
+        if (!Array.isArray(arr)) throw new Error();
+        arr.forEach((item, i) => {
+          state.questions.unshift({
+            id: "q_imp_" + Date.now() + "_" + i,
+            subject: CURRICULUM[item.subject] ? item.subject : "math",
+            chapterIdx: Number(item.chapterIdx) || 0,
+            diff: Number(item.diff) || 2,
+            format: item.format || "mcq",
+            isNew: true,
+            prompt: item.prompt || "",
+            choices: item.choices || ["1", "2", "3", "4", "5"],
+            answer: String(item.answer || "1"),
+            solution: item.solution || ""
+          });
+        });
+        saveAppState();
+        closeModal("importShareModal");
+        toast(`📥 นำเข้าโจทย์สำเร็จ ${arr.length} ข้อ!`);
+      } catch (e) {
+        toast("❌ รูปแบบ JSON ไม่ถูกต้อง");
+      }
+    }
+
+    function exportFriendSharePack() {
+      const targetSubj = document.getElementById("sharePackSubjectSelect").value;
+      const qs = targetSubj === "all" ? state.questions : state.questions.filter(q => q.subject === targetSubj);
+      const payload = {
+        packType: "SciMathVault_SharePack",
+        subject: targetSubj,
+        questions: qs,
+        engVocabList: (targetSubj === "all" || targetSubj === "eng") ? state.engVocabList : []
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `SciMathVault_SharePack_${targetSubj}.json`;
+      a.click();
+      toast("📤 สร้างไฟล์ Share Pack เรียบร้อย ส่งให้เพื่อนนำเข้าได้เลย!");
+    }
+
+    // ==================== INITIALIZATION ====================
+    window.addEventListener("DOMContentLoaded", async () => {
+      await initIndexedDB();
+      loadAppState();
+      renderCountdowns();
+      switchView("home");
+    });
+  </script>
+</body>
+</html>
