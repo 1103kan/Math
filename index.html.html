@@ -1,0 +1,2521 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SciMathVault" />
+  <meta name="theme-color" content="#F8F6F0" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231E293B'/%3E%3Ctext x='90' y='118' font-family='sans-serif' font-size='88' font-weight='bold' fill='%23F8F6F0' text-anchor='middle'%3E%E2%88%91%3C/text%3E%3C/svg%3E" />
+  <title>SciMathVault — A-Level & TPAT 1 Mastery Studio</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" onload="if(window.renderMath) window.renderMath();"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="if(window.renderMath) window.renderMath();"></script>
+
+  <style>
+    :root, [data-theme="paper"] {
+      --bg: #F8F6F0;
+      --surface: #FFFFFF;
+      --surface-alt: #F1EFE8;
+      --border: #E2DFD5;
+      --text: #1E293B;
+      --muted: #64748B;
+      --accent: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --emerald: #047857;
+      --emerald-soft: #ECFDF5;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --rose: #BE123C;
+      --rose-soft: #FFF1F2;
+      --shadow: 0 2px 10px rgba(30, 41, 59, 0.05);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-alt: #0B1120;
+      --border: #334155;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --accent: #60A5FA;
+      --accent-soft: #172554;
+      --emerald: #34D399;
+      --emerald-soft: #064E3B;
+      --amber: #FBBF24;
+      --amber-soft: #451A03;
+      --rose: #FB7185;
+      --rose-soft: #4C0519;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+    .surface-alt {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+      user-select: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background-color: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF; }
+    .btn-emerald { background-color: #047857; border-color: #047857; color: #FFFFFF; }
+    .btn-amber { background-color: #D97706; border-color: #D97706; color: #FFFFFF; }
+    .btn-rose { background-color: #BE123C; border-color: #BE123C; color: #FFFFFF; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 10px; }
+
+    input[type="text"], input[type="number"], input[type="date"], select, textarea {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: -1px;
+    }
+
+    /* Choice buttons & Strike-through for Bio & TPAT 1 */
+    .choice-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .choice-btn {
+      flex: 1;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.12s;
+    }
+    .choice-btn.selected {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      font-weight: 600;
+    }
+    .choice-btn.struck {
+      opacity: 0.42;
+      text-decoration: line-through;
+      background-color: var(--surface-alt);
+    }
+    .choice-btn.correct-reveal {
+      border-color: #059669;
+      background-color: var(--emerald-soft);
+    }
+    .choice-btn.wrong-reveal {
+      border-color: #E11D48;
+      background-color: var(--rose-soft);
+    }
+    .strike-toggle-btn {
+      width: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .strike-toggle-btn.active {
+      background-color: var(--rose-soft);
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+
+    /* 6-Digit Grid-In Answer Box (____.__) */
+    .gridin-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background-color: var(--surface-alt);
+    }
+    .gridin-digit {
+      width: 42px;
+      height: 50px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+      font-weight: 700;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      padding: 0;
+    }
+
+    /* Periodic Table Grid */
+    .ptable-grid {
+      display: grid;
+      grid-template-columns: repeat(18, minmax(44px, 1fr));
+      gap: 3px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .pt-cell {
+      border: 1px solid #334155;
+      background: #FFFFFF;
+      color: #0F172A;
+      border-radius: 4px;
+      padding: 3px 2px;
+      text-align: center;
+      line-height: 1.1;
+      font-size: 10px;
+    }
+    .pt-cell .num { font-size: 8.5px; text-align: left; padding-left: 2px; }
+    .pt-cell .sym { font-size: 13px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .pt-cell .mass { font-size: 8.5px; color: #334155; }
+
+    /* Study Heatmap */
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(14, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .heat-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== STICKY HEADER & COUNTDOWN BAR ==================== -->
+  <header class="sticky top-0 z-40 border-b backdrop-blur-md" style="background-color: color-mix(in srgb, var(--surface) 94%, transparent); border-color: var(--border);">
+    <div class="max-w-6xl mx-auto px-3 py-2.5">
+      <!-- Top Row: Brand, Countdowns, Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchView('dashboard')">
+          <div class="w-9 h-9 rounded-xl bg-slate-900 text-amber-50 flex items-center justify-center font-bold text-lg mono shadow-sm">∑</div>
+          <div>
+            <div class="font-bold text-base leading-tight">SciMathVault <span class="text-xs font-semibold px-2 py-0.5 rounded-full" style="background:var(--accent-soft); color:var(--accent);">5 วิชา</span></div>
+            <div class="text-[11px]" style="color:var(--muted);">A-Level &amp; TPAT 1 Mastery Studio</div>
+          </div>
+        </div>
+
+        <!-- Live Exam Countdowns -->
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <div class="px-2.5 py-1 rounded-full border flex items-center gap-1.5" style="background:var(--surface-alt); border-color:var(--border);">
+            <span>🧠 TPAT 1:</span>
+            <input type="date" id="tpatDateInput" class="!w-auto !py-0 !px-1 !text-xs !border-0 !bg-transparent font-semibold mono" onchange="updateTpatDate(this.value)">
+            <span id="tpatDaysLeft" class="font-bold mono px-1.5 py-0.5 rounded-full" style="background:var(--amber-soft); color:var(--amber);">-- วัน</span>
+          </div>
+          <div class="px-2.5 py-1 rounded-full border font-medium" style="background:var(--surface-alt); border-color:var(--border);" title="เสาร์ 13 มี.ค. 2570: ชีววิทยา & ฟิสิกส์">
+            📅 13 มี.ค. 70 (Bio/Phy): <strong id="alevelD1Left" class="mono" style="color:var(--accent);">-- วัน</strong>
+          </div>
+          <div class="px-2.5 py-1 rounded-full border font-medium" style="background:var(--surface-alt); border-color:var(--border);" title="อาทิตย์ 14 มี.ค. 2570: คณิต 1 & เคมี">
+            📅 14 มี.ค. 70 (Math1/Chem): <strong id="alevelD2Left" class="mono" style="color:var(--accent);">-- วัน</strong>
+          </div>
+        </div>
+
+        <!-- Quick Utility Buttons -->
+        <div class="flex items-center gap-1.5">
+          <button class="btn btn-sm" id="themeToggleBtn" onclick="toggleTheme()" title="สลับธีมกระดาษข้อสอบ / กลางคืน">📄 กระดาษสอบ</button>
+          <button class="btn btn-sm" onclick="exportBackupJSON()" title="สำรองข้อมูลเป็นไฟล์ .json ลง iPad Files">💾 สำรอง</button>
+          <label class="btn btn-sm m-0 cursor-pointer" title="กู้คืนข้อมูลจากไฟล์ .json">
+            📂 กู้คืน
+            <input type="file" accept=".json" class="hidden" onchange="importBackupJSON(event)">
+          </label>
+          <button class="btn btn-primary btn-sm" onclick="openQuickAddModal()">+ เพิ่มโจทย์ / แปะรูป</button>
+        </div>
+      </div>
+
+      <!-- 5-Subject Switcher Tabs -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 mt-2.5" id="subjectTabBar"></div>
+
+      <!-- 5 Main Navigation Views -->
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar mt-2 pt-2 border-t" style="border-color:var(--border);" id="mainNavBar">
+        <button class="btn btn-sm nav-pill" data-view="dashboard" onclick="switchView('dashboard')">🏠 หน้าหลัก &amp; ภารกิจวันนี้</button>
+        <button class="btn btn-sm nav-pill" data-view="practice" onclick="switchView('practice')">📝 โหมดฝึกทำโจทย์</button>
+        <button class="btn btn-sm nav-pill" data-view="exam" onclick="switchView('exam')">⏱️ จำลองสนามสอบจริง</button>
+        <button class="btn btn-sm nav-pill" data-view="review" onclick="switchView('review')">📖 อ่านทวน &amp; ชีทสรุป 1 แผ่น</button>
+        <button class="btn btn-sm nav-pill" data-view="analytics" onclick="switchView('analytics')">📊 วิเคราะห์รายบท &amp; เป้า TCAS</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-6xl mx-auto px-3 pt-4">
+
+    <!-- ==================== VIEW 1: DASHBOARD & DAILY 3-STEP MISSION ==================== -->
+    <section id="view-dashboard" class="view-section space-y-4">
+      <!-- Daily 3-Step Mission -->
+      <div class="card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full" style="background:var(--accent-soft); color:var(--accent);">DAILY 3-STEP MISSION</span>
+            <h2 class="text-lg font-bold mt-1">🎯 ภารกิจแนะนำวันนี้ (จัดคิวอัตโนมัติรวม 5 วิชา)</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="streakBadge" class="px-3 py-1 rounded-full text-xs font-bold mono" style="background:var(--amber-soft); color:var(--amber);">🔥 Streak: 1 วันติด</span>
+            <button class="btn btn-sm" onclick="simulateNextDay()" title="จำลองข้าม +1 วันเพื่อทดสอบ Spaced Repetition">⏩ จำลอง +1 วัน</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="dailyMissionCards"></div>
+      </div>
+
+      <!-- Quick Launch Simulators & Mental Check -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="card p-4 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold" style="color:var(--rose);">EXAM-DAY BACK-TO-BACK</div>
+            <h3 class="font-bold text-base mt-0.5">📅 ซ้อมวันสอบจริง Day 1 (13 มี.ค.)</h3>
+            <p class="text-xs mt-1" style="color:var(--muted);">สอบ <b>Bio (90 นาที)</b> &rarr; พักเบรก &rarr; ต่อด้วย <b>Phy (90 นาที)</b> เช็กอาการสมองล้าวิชาที่สอง</p>
+          </div>
+          <button class="btn btn-rose btn-sm mt-3 w-full" onclick="startBackToBackExam(1)">🚀 เริ่มซ้อม Day 1 (Bio &rarr; Phy)</button>
+        </div>
+
+        <div class="card p-4 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold" style="color:var(--accent);">EXAM-DAY BACK-TO-BACK</div>
+            <h3 class="font-bold text-base mt-0.5">📅 ซ้อมวันสอบจริง Day 2 (14 มี.ค.)</h3>
+            <p class="text-xs mt-1" style="color:var(--muted);">สอบ <b>Math 1 (90 นาที)</b> &rarr; พักเบรก &rarr; ต่อด้วย <b>Chem (90 นาที)</b> พร้อมช่องฝนอัตนัยจริง</p>
+          </div>
+          <button class="btn btn-primary btn-sm mt-3 w-full" onclick="startBackToBackExam(2)">🚀 เริ่มซ้อม Day 2 (Math 1 &rarr; Chem)</button>
+        </div>
+
+        <div class="card p-4 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold" style="color:var(--emerald);">NO-PAPER MENTAL DRILL</div>
+            <h3 class="font-bold text-base mt-0.5">⚡ ทวนจุดตาย 5 นาที (ไม่ทดเลข)</h3>
+            <p class="text-xs mt-1" style="color:var(--muted);">สุ่มการ์ดจุดตายและข้อที่เคยทำผิด จับเวลาคิดในใจ 15 วินาทีต่อใบ ก่อนพลิกดูคีย์เวิร์ดปลดล็อก</p>
+          </div>
+          <button class="btn btn-emerald btn-sm mt-3 w-full" onclick="openMentalFlashcardModal()">🧠 เปิดแฟลชการ์ด 15 วินาที</button>
+        </div>
+      </div>
+
+      <!-- Spaced Repetition Due Queue & GitHub-Style Study Heatmap -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <div class="card p-4 lg:col-span-2">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="font-bold text-base">🔁 คิวทบทวน 3-Strike Mastery ที่ครบกำหนดวันนี้ (<span id="srQueueTotal">0</span> ข้อ)</h3>
+            <button class="btn btn-sm btn-primary" onclick="launchPracticePreset('sr')">ลุยคิวทบทวนทั้งหมด &rarr;</button>
+          </div>
+          <p class="text-xs mb-3" style="color:var(--muted);">กฎชนะ 3 รอบติด (<span class="mono">1 วัน &rarr; 4 วัน &rarr; 10 วัน</span>): ต้องทำได้ <b>✅ ชัวร์ + ทันเวลา</b> ครบ 3 ครั้งติดกันถึงจะปลดล็อกเป็น 🟢🟢🟢</p>
+          <div id="srQueuePreviewList" class="space-y-2 max-h-60 overflow-y-auto"></div>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-bold text-base">🟩 วินัยรายวัน (28 วันล่าสุด)</h3>
+            <span id="totalSolvedAllTime" class="text-xs font-bold mono" style="color:var(--emerald);">รวม 0 ข้อ</span>
+          </div>
+          <div class="heatmap-grid mt-3" id="studyHeatmapGrid"></div>
+          <div class="flex items-center justify-between text-[11px] mt-3" style="color:var(--muted);">
+            <span>น้อย</span>
+            <div class="flex gap-1">
+              <span class="w-3 h-3 rounded-sm border" style="background:var(--surface-alt); border-color:var(--border);"></span>
+              <span class="w-3 h-3 rounded-sm bg-emerald-200"></span>
+              <span class="w-3 h-3 rounded-sm bg-emerald-400"></span>
+              <span class="w-3 h-3 rounded-sm bg-emerald-600"></span>
+            </div>
+            <span>มาก (10+ ข้อ/วัน)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: REALISTIC PRACTICE MODE (NO CANVAS) ==================== -->
+    <section id="view-practice" class="view-section hidden space-y-3">
+      <!-- Filter Bar -->
+      <div class="card p-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+          <select id="pracChapterFilter" onchange="applyPracticeFilters()"></select>
+          <select id="pracDiffFilter" onchange="applyPracticeFilters()">
+            <option value="all">ทุกระดับความยาก (Lv.1 – Lv.4)</option>
+            <option value="1">Lv.1 พื้นฐานวัดคอนเซป</option>
+            <option value="2">Lv.2 หลายคอนเซปในบทเดียว</option>
+            <option value="3">Lv.3 เริ่มยากขึ้น / ประยุกต์ผสมบท</option>
+            <option value="4">Lv.4 แนวข้อสอบจริง A-Level / TPAT 1</option>
+          </select>
+          <select id="pracModeFilter" onchange="applyPracticeFilters()">
+            <option value="all">โหมดฝึกทั่วไป (ทั้งหมด)</option>
+            <option value="sr">🎯 เฉพาะคิวทบทวน 3-Strike วันนี้</option>
+            <option value="overtime">⚡ แก้มือข้อ "ถูกแต่ช้า" (Speed-Up)</option>
+            <option value="rusty">🧹 เคาะสนิมบทที่ไม่ได้แตะ &gt; 7 วัน</option>
+          </select>
+          <div class="flex gap-1.5">
+            <button class="btn btn-sm flex-1" onclick="prevPracticeQ()">◀ ก่อนหน้า</button>
+            <span id="pracCounterBadge" class="px-3 py-1.5 rounded-xl border text-xs font-bold mono flex items-center" style="border-color:var(--border);">1 / 1</span>
+            <button class="btn btn-sm flex-1" onclick="nextPracticeQ()">ถัดไป ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pre-Flight Trap Check Banner (5-second warning before starting chapter) -->
+      <div id="preflightTrapBanner" class="hidden card p-4 border-2" style="border-color:var(--rose); background:var(--rose-soft);">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold uppercase" style="color:var(--rose);">🚨 PRE-FLIGHT TRAP CHECK — อ่านเตือนจุดตายประจำบทก่อนเริ่มจับเวลา</div>
+            <div id="preflightTrapContent" class="text-sm font-medium mt-1"></div>
+          </div>
+          <button class="btn btn-rose btn-sm" onclick="dismissPreflightTrap()">รับทราบ &amp; เริ่มจับเวลา (<span id="preflightSec" class="mono">5</span>s)</button>
+        </div>
+      </div>
+
+      <!-- Main Realistic Exam Question Workspace (Clean, No Fullscreen Canvas) -->
+      <div class="card p-4 sm:p-5">
+        <!-- Timer & Realistic Exam Cover Pop-up Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b" style="border-color:var(--border);">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="pracTimerPill" class="px-3 py-1.5 rounded-xl font-bold text-sm mono" style="background:var(--emerald-soft); color:var(--emerald);">⏱️ 00:00 / เกณฑ์ 03:00</span>
+            <button class="btn btn-sm" id="pracPauseBtn" onclick="togglePracticeTimer()">⏸️ หยุดเวลา (Space)</button>
+            <button class="btn btn-sm" onclick="resetPracticeTimer()">🔄 รีเซ็ตเวลา (00:00)</button>
+          </div>
+
+          <!-- Subject-Specific Realistic Exam Cover Buttons (NO extra helpers for Math 1) -->
+          <div class="flex flex-wrap items-center gap-1.5" id="subjectExamCoverTools"></div>
+        </div>
+
+        <!-- Question Metadata Badges -->
+        <div class="flex flex-wrap items-center gap-1.5 mb-3" id="pracMetaBadges"></div>
+
+        <!-- Question Prompt & Optional Image -->
+        <div class="p-4 rounded-2xl border text-base sm:text-[17px] leading-relaxed mb-4" style="background:var(--surface-alt); border-color:var(--border);">
+          <div id="pracPromptText"></div>
+          <div id="pracPromptImageWrap" class="mt-3"></div>
+        </div>
+
+        <!-- Answer Input Area (MCQ 1-5 with Strike-Through OR 6-Digit Grid-In Box) -->
+        <div id="pracAnswerInputArea" class="mb-4"></div>
+
+        <!-- Submit / Check Button -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs" style="color:var(--muted);">💡 คีย์ลัด iPad Keyboard: กด <kbd class="px-1.5 py-0.5 border rounded mono">1-5</kbd> เลือกช้อยส์ • <kbd class="px-1.5 py-0.5 border rounded mono">Space</kbd> หยุดเวลา • <kbd class="px-1.5 py-0.5 border rounded mono">Enter</kbd> ตรวจคำตอบ</div>
+          <button class="btn btn-primary px-6 py-2.5 text-base" onclick="checkPracticeAnswer()">👁️ ตรวจคำตอบ &amp; ดูเฉลย</button>
+        </div>
+
+        <!-- Post-Answer Solution & 3-Strike SR Tagging -->
+        <div id="pracSolutionPanel" class="hidden mt-5 pt-4 border-t" style="border-color:var(--border);">
+          <div id="pracResultHeader" class="mb-3"></div>
+          <div class="p-4 rounded-2xl border mb-3" style="background:var(--surface-alt); border-color:var(--border);">
+            <div class="font-bold text-sm mb-1">📘 เฉลยละเอียด:</div>
+            <div id="pracSolutionText" class="text-sm sm:text-base"></div>
+            <div id="pracSolutionImgWrap" class="mt-2"></div>
+
+            <!-- 1-Line Unlock Keyword Editor -->
+            <div class="mt-3 pt-3 border-t" style="border-color:var(--border);">
+              <label class="text-xs font-bold block mb-1" style="color:var(--accent);">🔑 คีย์เวิร์ดปลดล็อกข้อนี้ 1 บรรทัด (บันทึกอัตโนมัติสำหรับทวนรอบหน้า):</label>
+              <input type="text" id="pracUnlockKeywordInput" placeholder="เช่น อย่าลืมเปลี่ยน °C เป็นเคลวิน หรือ เช็กตัวส่วนห้ามเป็น 0..." oninput="saveQuestionKeyword(this.value)">
+            </div>
+          </div>
+
+          <!-- 3-Level Confidence Rating -->
+          <div class="p-3.5 rounded-2xl border" style="border-color:var(--border);">
+            <div class="font-bold text-sm mb-2">บันทึกผลเข้าสู่ระบบทบทวน 3-Strike Mastery (<span id="pracStrikeStatusText" class="mono">⚪⚪⚪</span>):</div>
+            <div class="flex flex-wrap gap-2">
+              <button class="btn btn-emerald" onclick="submitPracticeConfidence('confident')">✅ ชัวร์มาก (เลื่อนขั้น 3-Strike)</button>
+              <button class="btn btn-amber" onclick="submitPracticeConfidence('hesitant')">⚠️ ถูกแต่ยังลังเล / คิดช้า (ทวนพรุ่งนี้)</button>
+              <button class="btn btn-rose" onclick="document.getElementById('pracErrorTagBox').classList.remove('hidden')">❌ ทำผิด (ระบุสาเหตุ)</button>
+            </div>
+
+            <!-- Error Cause Tagging -->
+            <div id="pracErrorTagBox" class="hidden mt-3 pt-3 border-t" style="border-color:var(--border);">
+              <div class="text-xs font-bold mb-2" style="color:var(--rose);">เลือกสาเหตุที่ทำผิด (เพื่อแปลงเป็นคะแนนรั่วไหลในหน้าวิเคราะห์):</div>
+              <div class="flex flex-wrap gap-2 mb-2.5">
+                <button class="btn btn-sm error-tag-btn" data-tag="forget" onclick="selectPracticeErrorTag('forget', this)">1. ลืมสูตร / จำเนื้อหาสลับ</button>
+                <button class="btn btn-sm error-tag-btn" data-tag="careless" onclick="selectPracticeErrorTag('careless', this)">2. คิดเลข / ดุลสมการสะเพร่า</button>
+                <button class="btn btn-sm error-tag-btn" data-tag="trapped" onclick="selectPracticeErrorTag('trapped', this)">3. โดนคำลวง / ตีความผิด</button>
+              </div>
+              <button class="btn btn-rose btn-sm" onclick="submitPracticeConfidence('wrong')">💾 ยืนยันข้อผิด &amp; ส่งเข้าคิวซ่อมพรุ่งนี้</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: EXAM-DAY SIMULATOR (SINGLE & 2-SUBJECT BACK-TO-BACK) ==================== -->
+    <section id="view-exam" class="view-section hidden space-y-4">
+      <!-- Lobby -->
+      <div id="examLobbyCard" class="card p-5">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full" style="background:var(--accent-soft); color:var(--accent);">REALISTIC EXAM SIMULATOR</span>
+        <h2 class="text-xl font-bold mt-1" id="examLobbyHeadline">⏱️ จำลองสนามสอบจริง</h2>
+        <p class="text-sm mt-1" style="color:var(--muted);" id="examLobbySubtext"></p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
+          <div class="p-4 rounded-2xl border" style="background:var(--surface-alt); border-color:var(--border);">
+            <div class="font-bold text-sm">1. สอบเดี่ยวเต็มรูปแบบ (วิชานี้)</div>
+            <p class="text-xs mt-1 mb-3" style="color:var(--muted);">จับเวลาจริงพร้อมแถบแบ่งพาร์ท ปรนัย/อัตนัย เสียงเตือน 30/15/5 นาที และตัวจับสถิติเปลี่ยนช้อยส์</p>
+            <button class="btn btn-primary w-full" onclick="startSingleExam()">🚀 เริ่มสอบวิชานี้</button>
+          </div>
+          <div class="p-4 rounded-2xl border" style="background:var(--surface-alt); border-color:var(--border);">
+            <div class="font-bold text-sm">2. ซ้อมวันสอบจริง Day 1 (13 มี.ค. 70)</div>
+            <p class="text-xs mt-1 mb-3" style="color:var(--muted);">สอบ <b>Bio (90 นาที)</b> ต่อด้วย <b>Phy (90 นาที)</b> วัดความอึดและเปรียบเทียบความแม่นยำวิชาที่ 2</p>
+            <button class="btn btn-rose w-full" onclick="startBackToBackExam(1)">📅 เริ่ม Day 1 (Bio &rarr; Phy)</button>
+          </div>
+          <div class="p-4 rounded-2xl border" style="background:var(--surface-alt); border-color:var(--border);">
+            <div class="font-bold text-sm">3. ซ้อมวันสอบจริง Day 2 (14 มี.ค. 70)</div>
+            <p class="text-xs mt-1 mb-3" style="color:var(--muted);">สอบ <b>Math 1 (90 นาที)</b> ต่อด้วย <b>Chem (90 นาที)</b> ครบทั้งปรนัยและช่องฝนอัตนัย 6 หลัก</p>
+            <button class="btn btn-emerald w-full" onclick="startBackToBackExam(2)">📅 เริ่ม Day 2 (Math 1 &rarr; Chem)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Exam Workspace -->
+      <div id="examActiveBox" class="hidden space-y-3">
+        <!-- Proctor & Timer Bar -->
+        <div class="card p-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="examSubjectStageBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white">วิชาสอบ</span>
+              <span id="examPartPacingBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold" style="background:var(--accent-soft); color:var(--accent);">พาร์ทที่ 1</span>
+              <span id="proctorAlertBanner" class="hidden px-2.5 py-1 rounded-lg text-xs font-bold animate-pulse" style="background:var(--rose-soft); color:var(--rose);">📢 กรรมการคุมสอบแจ้งเตือนเวลา!</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button class="btn btn-sm" id="examSoundToggleBtn" onclick="toggleExamSound()">🔔 เสียงเตือน: เปิด</button>
+              <span id="examCountdownClock" class="px-3 py-1 rounded-xl font-bold text-base mono" style="background:var(--amber-soft); color:var(--amber);">⏳ 90:00</span>
+              <button class="btn btn-sm" id="examFlagBtn" onclick="toggleExamFlag()">🚩 ปักธงข้าม</button>
+              <button class="btn btn-emerald btn-sm" onclick="finishCurrentExamStage()">📩 ส่งกระดาษคำตอบ</button>
+            </div>
+          </div>
+
+          <!-- Navigator Grid -->
+          <div class="grid grid-cols-10 sm:grid-cols-15 gap-1.5 mt-3" id="examNavGrid"></div>
+        </div>
+
+        <!-- Exam Question Card -->
+        <div class="card p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="font-bold text-base" id="examQHeader">ข้อที่ 1</div>
+            <div class="flex gap-1.5" id="examCoverPopupsRow"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl border text-base sm:text-[17px] leading-relaxed mb-4" style="background:var(--surface-alt); border-color:var(--border);">
+            <div id="examQPrompt"></div>
+            <div id="examQImgWrap" class="mt-3"></div>
+          </div>
+
+          <div id="examAnswerWidget" class="mb-4"></div>
+
+          <div class="flex justify-between">
+            <button class="btn" onclick="jumpExamQ(examState.currentIdx - 1)">◀ ข้อก่อนหน้า</button>
+            <button class="btn btn-primary" onclick="jumpExamQ(examState.currentIdx + 1)">ข้อถัดไป ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post-Exam Diagnostic Report -->
+      <div id="examReportCard" class="hidden card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl font-bold">📊 รายงานวิเคราะห์ผลสอบ &amp; พฤติกรรมในห้องสอบ</h2>
+          <button class="btn btn-primary btn-sm" onclick="resetExamToLobby()">🔄 กลับหน้าเลือกชุดสอบ</button>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="examReportSummaryCards"></div>
+        <div id="examDiagnosticDetails" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: REVIEW MODE & 1-PAGE CHEAT SHEETS ==================== -->
+    <section id="view-review" class="view-section hidden space-y-4">
+      <div class="card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full" style="background:var(--emerald-soft); color:var(--emerald);">REVIEW MODE (แยกจากโหมดทำโจทย์)</span>
+            <h2 class="text-lg font-bold mt-1">📖 ชีทสรุป 1 แผ่น &amp; คลังจุดตายประจำบท</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="reviewChapterSelect" class="!w-auto min-w-[230px]" onchange="loadReviewChapter()"></select>
+            <button class="btn btn-emerald btn-sm" onclick="openMentalFlashcardModal()">⚡ ทวนจุดตาย 5 นาที</button>
+          </div>
+        </div>
+
+        <!-- 1-Page Cheat Sheet Uploader with Auto-Compression -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div>
+            <div class="font-bold text-sm mb-1.5">🖼️ รูปภาพชีทสรุป 1 แผ่น (บีบอัดขนาดอัตโนมัติสำหรับ iPad):</div>
+            <div id="cheatSheetDropZone" class="border-2 border-dashed rounded-2xl p-4 text-center cursor-pointer transition hover:opacity-80" style="border-color:var(--accent); background:var(--surface-alt);" onclick="document.getElementById('cheatSheetFileInput').click()">
+              <div class="text-sm font-semibold" style="color:var(--accent);">📸 แตะเลือกรูป, ลากวาง หรือกด Paste (Ctrl+V) รูปจาก GoodNotes</div>
+              <div class="text-xs mt-1" style="color:var(--muted);">ระบบย่อขนาดไฟล์ให้อัตโนมัติ เก็บได้หลายร้อยแผ่นโดยไม่เปลืองพื้นที่ Safari</div>
+              <input type="file" id="cheatSheetFileInput" accept="image/*" class="hidden" onchange="handleCheatSheetUpload(event)">
+            </div>
+            <div id="cheatSheetPreviewWrap" class="mt-3"></div>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="font-bold text-sm block mb-1">✍️ โน้ตสรุปสูตรลัด / กลไก / ข้อยกเว้นของบทนี้:</label>
+              <textarea id="reviewNotesTextarea" rows="5" placeholder="จดสรุปหัวใจสำคัญของบทนี้ไว้เปิดทวนก่อนสอบ..."></textarea>
+              <button class="btn btn-primary btn-sm mt-2" onclick="saveReviewChapterNotes()">💾 บันทึกชีทสรุปบทนี้</button>
+            </div>
+
+            <!-- Chapter Trap Vault Editor -->
+            <div class="p-3.5 rounded-2xl border" style="background:var(--rose-soft); border-color:var(--rose);">
+              <div class="font-bold text-sm mb-1.5" style="color:var(--rose);">🚨 คลังจุดตายของบทนี้ (จะเด้งเตือนอัตโนมัติก่อนเริ่มทำโจทย์):</div>
+              <div id="chapterTrapList" class="space-y-1.5 text-sm mb-2"></div>
+              <div class="flex gap-1.5">
+                <input type="text" id="newChapterTrapInput" placeholder="เพิ่มจุดตายใหม่ เช่น ลืมกลับเครื่องหมายอสมการ...">
+                <button class="btn btn-rose btn-sm shrink-0" onclick="addChapterTrap()">+ เพิ่ม</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: ANALYTICS & TCAS SCORE SIMULATOR ==================== -->
+    <section id="view-analytics" class="view-section hidden space-y-4">
+      <!-- TCAS Composite Weight Simulator -->
+      <div class="card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full" style="background:var(--accent-soft); color:var(--accent);">TCAS WEIGHT SIMULATOR</span>
+            <h2 class="text-lg font-bold mt-1">🎓 จำลองคะแนนรวมตามค่าน้ำหนักคณะเป้าหมาย (เช่น กสพท / วิศวะ / วิทย์)</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold">เป้าคะแนนรวมขั้นต่ำ:</span>
+            <input type="number" id="tcasCutoffInput" class="!w-20 mono font-bold" value="58" min="10" max="100" onchange="saveTcasWeights()">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-3" id="tcasWeightInputsRow"></div>
+        <div id="tcasCompositeResultBox" class="p-3.5 rounded-2xl border text-sm" style="background:var(--surface-alt); border-color:var(--border);"></div>
+      </div>
+
+      <!-- Subject Projected Score Range & Score Leak Breakdown -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="card p-4">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="font-bold text-base">📈 พยากรณ์คะแนน <span id="anaSubjectName">วิชานี้</span> (ให้น้ำหนัก Lv.3–4)</h3>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-semibold">เป้าวิชา:</span>
+              <input type="number" id="subjTargetScoreInput" class="!w-16 !py-1 mono font-bold" value="65" min="10" max="100" onchange="updateSubjectTargetScore(this.value)">
+            </div>
+          </div>
+          <div id="projectedScoreBox" class="p-3.5 rounded-xl border text-sm" style="background:var(--accent-soft); border-color:var(--accent);"></div>
+          <div id="bioMultiStatementStatBox" class="hidden mt-2.5 p-3 rounded-xl border text-xs" style="background:var(--amber-soft); border-color:var(--amber);"></div>
+        </div>
+
+        <div class="card p-4">
+          <h3 class="font-bold text-base mb-2">💧 คะแนนที่รั่วไหล (Score Leak Breakdown)</h3>
+          <p class="text-xs mb-2.5" style="color:var(--muted);">แปลงข้อผิดพลาดและเวลาที่ทำเกินเกณฑ์เป็นตัวเลขคะแนนที่เสียไปจริงในข้อสอบ 100 คะแนน</p>
+          <div id="scoreLeakBars" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- 72-Chapter Mastery Matrix -->
+      <div class="card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="font-bold text-base">📋 ตารางสรุปความแม่นยำรายบท + เมทริกซ์ระดับความยาก (Lv.1 – Lv.4)</h3>
+            <p class="text-xs" style="color:var(--muted);">แสดง % แม่นยำรวม, เวลาเฉลี่ย, % แยกตามระดับความยาก, หลอดกันสนิมเกาะ (&gt;7 วันเตือนสีส้ม) และป้ายกลยุทธ์ ROI</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b-2" style="border-color:var(--border);">
+                <th class="py-2 px-2">บทเรียน / หมวด</th>
+                <th class="py-2 px-2 text-center">แม่นรวม</th>
+                <th class="py-2 px-2 text-center">เวลาเฉลี่ย</th>
+                <th class="py-2 px-2">แยกตามระดับ (Lv.1 &rarr; Lv.4)</th>
+                <th class="py-2 px-2">ความสดความจำ</th>
+                <th class="py-2 px-2">กลยุทธ์ ROI &amp; ซ่อมจุดอ่อน</th>
+              </tr>
+            </thead>
+            <tbody id="chapterMasteryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Quick Paste Question Modal (+ เพิ่มโจทย์ / แปะรูปใน 10 วิ) -->
+  <div id="quickAddModal" class="modal-backdrop">
+    <div class="card max-w-2xl w-full max-h-[92vh] overflow-y-auto p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-bold">⚡ เพิ่มโจทย์ / แปะรูปแคปจาก GoodNotes ใน 10 วินาที</h3>
+        <button class="btn btn-sm" onclick="closeModal('quickAddModal')">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-2.5">
+        <div>
+          <label class="text-xs font-bold block mb-1">วิชา</label>
+          <select id="qaSubjectSelect" onchange="populateQuickAddChapters()"></select>
+        </div>
+        <div>
+          <label class="text-xs font-bold block mb-1">บทเรียน / หมวด</label>
+          <select id="qaChapterSelect"></select>
+        </div>
+        <div>
+          <label class="text-xs font-bold block mb-1">ระดับความยาก</label>
+          <select id="qaDiffSelect">
+            <option value="1">Lv.1 พื้นฐานวัดคอนเซป</option>
+            <option value="2">Lv.2 หลายคอนเซปในบทเดียว</option>
+            <option value="3">Lv.3 ยากขึ้น / ประยุกต์ผสมบท</option>
+            <option value="4" selected>Lv.4 แนวข้อสอบจริง</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
+        <div>
+          <label class="text-xs font-bold block mb-1">รูปแบบคำตอบ</label>
+          <select id="qaFormatSelect" onchange="toggleQaFormatPlaceholder()">
+            <option value="mcq">ปรนัย 5 ตัวเลือก (1–5)</option>
+            <option value="gridin">อัตนัยเติมตัวเลข (____.__)</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-bold block mb-1">คำตอบที่ถูกต้อง *</label>
+          <input type="text" id="qaAnswerInput" placeholder="เช่น 3 หรือ 12.50">
+        </div>
+        <div class="flex items-end pb-2">
+          <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+            <input type="checkbox" id="qaMultiStatementCheck" class="!w-4 !h-4">
+            เป็นข้อสอบแนว ก. ข. ค. (Multi-Statement)
+          </label>
+        </div>
+      </div>
+
+      <!-- Paste / Upload Question Image -->
+      <div class="mb-3">
+        <label class="text-xs font-bold block mb-1">🖼️ รูปโจทย์ (กด Paste วางภาพจากคลิปบอร์ด หรือคลิกอัปโหลด) + ข้อความเสริม:</label>
+        <div class="border-2 border-dashed rounded-xl p-3 text-center text-xs cursor-pointer mb-2" style="border-color:var(--accent); background:var(--surface-alt);" onclick="document.getElementById('qaProbImgFile').click()">
+          📸 แตะอัปโหลดรูปโจทย์ หรือกด <b>Paste (Ctrl+V)</b> ขณะเปิดหน้าต่างนี้
+          <input type="file" id="qaProbImgFile" accept="image/*" class="hidden" onchange="handleQaImageFile(event, 'prob')">
+        </div>
+        <div id="qaProbImgPreview" class="mb-2"></div>
+        <textarea id="qaPromptInput" rows="2" placeholder="พิมพ์ข้อความโจทย์เพิ่มเติม (รองรับ LaTeX เช่น $E = mc^2$) หรือเว้นว่างหากดูจากรูป..."></textarea>
+      </div>
+
+      <!-- Solution & 1-Line Unlock Keyword -->
+      <div class="mb-3">
+        <label class="text-xs font-bold block mb-1">📘 เฉลย + คีย์เวิร์ดปลดล็อก 1 บรรทัด:</label>
+        <div class="flex gap-2 mb-2">
+          <button class="btn btn-sm" onclick="document.getElementById('qaSolImgFile').click()">📎 แนบรูปเฉลย</button>
+          <input type="file" id="qaSolImgFile" accept="image/*" class="hidden" onchange="handleQaImageFile(event, 'sol')">
+          <input type="text" id="qaKeywordInput" placeholder="🔑 คีย์เวิร์ดปลดล็อกข้อนี้ 1 บรรทัด...">
+        </div>
+        <div id="qaSolImgPreview" class="mb-2"></div>
+        <textarea id="qaSolutionInput" rows="2" placeholder="พิมพ์วิธีทำโดยย่อ..."></textarea>
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <button class="btn" onclick="closeModal('quickAddModal')">ยกเลิก</button>
+        <button class="btn btn-primary" onclick="saveQuickAddQuestion()">💾 บันทึกข้อสอบเข้าคลังทันที</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Physics Constants Exam Cover Modal -->
+  <div id="phyConstantsModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('phyConstantsModal')">
+    <div class="card max-w-lg w-full p-5">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-base font-bold">📋 หน้าปกค่าคงที่ A-Level ฟิสิกส์ (ฉบับข้อสอบจริง)</h3>
+        <button class="btn btn-sm" onclick="closeModal('phyConstantsModal')">✕</button>
+      </div>
+      <div class="p-3.5 rounded-xl border text-xs sm:text-sm space-y-1.5 mono" style="background:#FFFFFF; color:#0F172A; border-color:#CBD5E1;">
+        <div>• ความเร่งโน้มถ่วงของโลก: <b>g = 9.8 m/s²</b></div>
+        <div>• อัตราเร็วแสงในสุญญากาศ: <b>c = 3.0 × 10⁸ m/s</b></div>
+        <div>• ค่าคงที่ของพลังค์: <b>h = 6.63 × 10⁻³⁴ J·s</b></div>
+        <div>• ประจุของอิเล็กตรอน: <b>e = 1.60 × 10⁻¹⁹ C</b></div>
+        <div>• มวลของอิเล็กตรอน: <b>mₑ = 9.11 × 10⁻³¹ kg</b></div>
+        <div>• มวลของโปรตอน: <b>mₚ = 1.67 × 10⁻²⁷ kg</b></div>
+        <div>• ค่าคงที่คูลอมบ์: <b>k = 1/(4πε₀) = 8.99 × 10⁹ N·m²/C²</b></div>
+        <div>• ค่าคงที่แก๊สอุดมคติ: <b>R = 8.31 J/(mol·K)</b></div>
+        <div>• เลขอาโวกาโดร: <b>Nₐ = 6.02 × 10²³ mol⁻¹</b></div>
+        <div>• มวลอะตอมมาตรฐาน: <b>1 u = 931.5 MeV/c²</b></div>
+        <div>• ค่าตรีโกณมิติ: <b>sin 37° ≈ 0.60, cos 37° ≈ 0.80, sin 53° ≈ 0.80, cos 53° ≈ 0.60</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chemistry Black & White Periodic Table Exam Cover Modal -->
+  <div id="chemPeriodicModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('chemPeriodicModal')">
+    <div class="card max-w-4xl w-full p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div>
+          <h3 class="text-base font-bold">⚛️ ตารางธาตุฉบับหน้าปกข้อสอบเคมี A-Level</h3>
+          <div class="text-xs" style="color:var(--muted);">ค่าคงที่แก๊ส: <b class="mono">R = 0.0821 L·atm/(mol·K) = 8.314 J/(mol·K)</b> | <b class="mono">STP: 0°C (273.15 K), 1 atm</b></div>
+        </div>
+        <button class="btn btn-sm" onclick="closeModal('chemPeriodicModal')">✕</button>
+      </div>
+      <div class="ptable-grid" id="periodicTableContainer"></div>
+    </div>
+  </div>
+
+  <!-- TPAT 1 Data Sufficiency Standard Choices Modal -->
+  <div id="tpatDataSuffModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('tpatDataSuffModal')">
+    <div class="card max-w-lg w-full p-5">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-base font-bold">ℹ️ ตัวเลือกมาตรฐาน "ความเพียงพอของข้อมูล" (TPAT 1)</h3>
+        <button class="btn btn-sm" onclick="closeModal('tpatDataSuffModal')">✕</button>
+      </div>
+      <div class="space-y-2 text-xs sm:text-sm p-3.5 rounded-xl border" style="background:var(--surface-alt); border-color:var(--border);">
+        <div><b>ตัวเลือก 1:</b> ใช้ข้อมูล <b>ก. เพียงอย่างเดียว</b> ก็เพียงพอที่จะตอบคำถามได้ (ข้อมูล ข. ไม่เพียงพอ)</div>
+        <div><b>ตัวเลือก 2:</b> ใช้ข้อมูล <b>ข. เพียงอย่างเดียว</b> ก็เพียงพอที่จะตอบคำถามได้ (ข้อมูล ก. ไม่เพียงพอ)</div>
+        <div><b>ตัวเลือก 3:</b> ต้องใช้ข้อมูล <b>ทั้ง ก. และ ข. ร่วมกัน</b> จึงจะเพียงพอที่จะตอบคำถามได้</div>
+        <div><b>ตัวเลือก 4:</b> ใช้ข้อมูล <b>ก. หรือ ข. เพียงอย่างใดอย่างหนึ่ง</b> ก็เพียงพอที่จะตอบคำถามได้</div>
+        <div><b>ตัวเลือก 5:</b> ข้อมูลทั้ง ก. และ ข. <b>ยังไม่เพียงพอ</b> ที่จะตอบคำถามได้ ต้องหาข้อมูลเพิ่ม</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-Minute Quick Mental Flashcard Modal -->
+  <div id="mentalFlashcardModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('mentalFlashcardModal')">
+    <div class="card max-w-lg w-full p-5">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-bold px-2.5 py-1 rounded-full" style="background:var(--emerald-soft); color:var(--emerald);">⚡ ทวนจุดตาย 5 นาที (ไม่ทดเลข)</span>
+        <div class="flex items-center gap-2">
+          <span id="mentalTimerBadge" class="font-bold text-xs mono px-2.5 py-1 rounded-full" style="background:var(--amber-soft); color:var(--amber);">⏱️ 15s</span>
+          <button class="btn btn-sm" onclick="closeModal('mentalFlashcardModal')">✕</button>
+        </div>
+      </div>
+
+      <div id="mentalCardBody" class="p-4 rounded-2xl border min-h-[160px] flex flex-col justify-center" style="background:var(--surface-alt); border-color:var(--border);"></div>
+
+      <div class="flex justify-between gap-2 mt-4">
+        <button class="btn flex-1" onclick="revealMentalCardAnswer()">👁️ พลิกดูคีย์เวิร์ดเฉลย</button>
+        <button class="btn btn-primary flex-1" onclick="nextMentalCard()">การ์ดถัดไป ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Image Zoom Modal -->
+  <div id="imageZoomModal" class="modal-backdrop" onclick="closeModal('imageZoomModal')">
+    <div class="max-w-[95vw] max-h-[95vh] text-center">
+      <img id="zoomedImgTarget" class="max-w-full max-h-[88vh] rounded-xl shadow-2xl mx-auto" alt="ขยายภาพ">
+      <div class="text-white text-xs mt-2">แตะพื้นที่ว่างเพื่อปิด</div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 1. CURRICULUM & SUBJECT METADATA (72 CHAPTERS) ====================
+    const SUBJECTS = {
+      math: {
+        id: "math", short: "📐 คณิต 1", name: "คณิตศาสตร์ประยุกต์ 1",
+        targetSec: 180, targetLabel: "03:00", totalQ: 30, mcqCount: 25, examMins: 90,
+        examSpec: "30 ข้อ (ปรนัย 25 ข้อละ 3 คะแนน + อัตนัย 5 ข้อละ 5 คะแนน) • เวลา 90 นาที",
+        chapters: [
+          "บทที่ 1: เซต", "บทที่ 2: ตรรกศาสตร์", "บทที่ 3: จำนวนจริง", "บทที่ 4: ความสัมพันธ์และฟังก์ชัน",
+          "บทที่ 5: ฟังก์ชันเอกซ์โพเนนเชียลและลอการิทึม", "บทที่ 6: เรขาคณิตวิเคราะห์และภาคตัดกรวย",
+          "บทที่ 7: ฟังก์ชันตรีโกณมิติ", "บทที่ 8: เมทริกซ์", "บทที่ 9: เวกเตอร์ในสามมิติ",
+          "บทที่ 10: จำนวนเชิงซ้อน", "บทที่ 11: หลักการนับเบื้องต้นและความน่าจะเป็น",
+          "บทที่ 12: ลำดับและอนุกรม", "บทที่ 13: แคลคูลัสเบื้องต้น", "บทที่ 14: สถิติและการแจกแจงความน่าจะเป็น"
+        ],
+        weights: [2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 3, 2, 2, 2]
+      },
+      phy: {
+        id: "phy", short: "⚛️ ฟิสิกส์", name: "ฟิสิกส์",
+        targetSec: 180, targetLabel: "03:00", totalQ: 30, mcqCount: 25, examMins: 90,
+        examSpec: "30 ข้อ (ปรนัย 25 ข้อละ 3 คะแนน + อัตนัย 5 ข้อละ 5 คะแนน) • เวลา 90 นาที • ใช้ g = 9.8",
+        chapters: [
+          "บทที่ 1: ธรรมชาติและพัฒนาการทางฟิสิกส์", "บทที่ 2: การเคลื่อนที่แนวตรง", "บทที่ 3: แรงและกฎการเคลื่อนที่",
+          "บทที่ 4: สมดุลกล", "บทที่ 5: งานและพลังงาน", "บทที่ 6: โมเมนตัมและการชน",
+          "บทที่ 7: การเคลื่อนที่แนวโค้ง", "บทที่ 8: การเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย", "บทที่ 9: คลื่น",
+          "บทที่ 10: แสงเชิงคลื่น", "บทที่ 11: แสงเชิงรังสี", "บทที่ 12: เสียง",
+          "บทที่ 13: ไฟฟ้าสถิต", "บทที่ 14: ไฟฟ้ากระแส", "บทที่ 15: แม่เหล็กและไฟฟ้า",
+          "บทที่ 16: ความร้อนและแก๊ส", "บทที่ 17: ของแข็งและของไหล", "บทที่ 18: คลื่นแม่เหล็กไฟฟ้า",
+          "บทที่ 19: ฟิสิกส์อะตอม", "บทที่ 20: ฟิสิกส์นิวเคลียร์และฟิสิกส์อนุภาค"
+        ],
+        weights: [1, 2, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 1, 1, 1]
+      },
+      chem: {
+        id: "chem", short: "🧪 เคมี", name: "เคมี",
+        targetSec: 150, targetLabel: "02:30", totalQ: 35, mcqCount: 30, examMins: 90,
+        examSpec: "35 ข้อ (ปรนัย 30 ข้อละ 2.5 คะแนน + อัตนัย 5 ข้อละ 5 คะแนน) • เวลา 90 นาที",
+        chapters: [
+          "บทที่ 1: ความปลอดภัยและทักษะในปฏิบัติการเคมี", "บทที่ 2: อะตอมและสมบัติของธาตุ",
+          "บทที่ 3: พันธะเคมี", "บทที่ 4: โมลและสูตรเคมี", "บทที่ 5: สารละลาย",
+          "บทที่ 6: ปริมาณสัมพันธ์", "บทที่ 7: แก๊สและสมบัติของแก๊ส", "บทที่ 8: อัตราการเกิดปฏิกิริยาเคมี",
+          "บทที่ 9: สมดุลเคมี", "บทที่ 10: กรด-เบส", "บทที่ 11: เคมีไฟฟ้า",
+          "บทที่ 12: เคมีอินทรีย์", "บทที่ 13: พอลิเมอร์"
+        ],
+        weights: [1, 3, 3, 2, 3, 3, 2, 3, 3, 4, 3, 3, 2]
+      },
+      bio: {
+        id: "bio", short: "🧬 ชีวะ", name: "ชีววิทยา",
+        targetSec: 135, targetLabel: "02:15", totalQ: 40, mcqCount: 40, examMins: 90,
+        examSpec: "40 ข้อ (ปรนัย 5 ตัวเลือกทั้งหมด ข้อละ 2.5 คะแนน) • เวลา 90 นาที",
+        chapters: [
+          "บทที่ 1: เคมีที่เป็นพื้นฐานของสิ่งมีชีวิต", "บทที่ 2: เซลล์และการทำงานของเซลล์",
+          "บทที่ 3: โครโมโซมและสารพันธุกรรม", "บทที่ 4: การถ่ายทอดลักษณะทางพันธุกรรม",
+          "บทที่ 5: เทคโนโลยีทางดีเอ็นเอ", "บทที่ 6: วิวัฒนาการ",
+          "บทที่ 7: โครงสร้างและการเจริญเติบโตของพืชดอก", "บทที่ 8: การลำเลียงและการสังเคราะห์ด้วยแสง",
+          "บทที่ 9: การสืบพันธุ์และการตอบสนองของพืชดอก", "บทที่ 10: ระบบย่อยอาหารและระบบหมุนเวียนเลือด",
+          "บทที่ 11: ระบบน้ำเหลืองและระบบภูมิคุ้มกัน", "บทที่ 12: ระบบหายใจและระบบขับถ่าย",
+          "บทที่ 13: ระบบประสาทและอวัยวะรับความรู้สึก", "บทที่ 14: ระบบต่อมไร้ท่อและระบบสืบพันธุ์",
+          "บทที่ 15: การเคลื่อนที่และพฤติกรรมของสัตว์", "บทที่ 16: ความหลากหลายทางชีวภาพ",
+          "บทที่ 17: ระบบนิเวศและประชากร"
+        ],
+        weights: [2, 3, 3, 3, 2, 2, 2, 3, 2, 3, 2, 2, 3, 2, 2, 2, 2]
+      },
+      tpat1: {
+        id: "tpat1", short: "🧠 TPAT 1 เชาวน์", name: "TPAT 1 พาร์ทเชาวน์ปัญญา",
+        targetSec: 100, targetLabel: "01:40", totalQ: 45, mcqCount: 45, examMins: 75,
+        examSpec: "45 ข้อ (ปรนัย 5 ตัวเลือกทั้งหมด) • เวลา 75 นาที (เฉลี่ย 1 นาที 40 วินาที/ข้อ)",
+        chapters: [
+          "หมวด 1: อนุกรมตัวเลขและอนุกรมภาพ",
+          "หมวด 2: มิติสัมพันธ์และรูปคลี่-พับกล่อง",
+          "หมวด 3: ตรรกศาสตร์และเงื่อนไขสัญลักษณ์/ภาษา",
+          "หมวด 4: อุปมาอุปไมยและเหตุผลทางภาษา",
+          "หมวด 5: คณิตศาสตร์เชิงวิเคราะห์และโจทย์ปัญหาเชาวน์",
+          "หมวด 6: การวิเคราะห์ข้อมูล ตาราง และกราฟ",
+          "หมวด 7: ความเพียงพอของข้อมูล (Data Sufficiency)",
+          "หมวด 8: แบบรูปและความสัมพันธ์เชิงระบบ"
+        ],
+        weights: [6, 5, 6, 6, 7, 5, 5, 5]
+      }
+    };
+
+    const PERIODIC_ELEMENTS = [
+      [1,"H","1.01",1,1],[2,"He","4.00",1,18],
+      [3,"Li","6.94",2,1],[4,"Be","9.01",2,2],[5,"B","10.81",2,13],[6,"C","12.01",2,14],[7,"N","14.01",2,15],[8,"O","16.00",2,16],[9,"F","19.00",2,17],[10,"Ne","20.18",2,18],
+      [11,"Na","22.99",3,1],[12,"Mg","24.31",3,2],[13,"Al","26.98",3,13],[14,"Si","28.09",3,14],[15,"P","30.97",3,15],[16,"S","32.06",3,16],[17,"Cl","35.45",3,17],[18,"Ar","39.95",3,18],
+      [19,"K","39.10",4,1],[20,"Ca","40.08",4,2],[21,"Sc","44.96",4,3],[22,"Ti","47.87",4,4],[23,"V","50.94",4,5],[24,"Cr","52.00",4,6],[25,"Mn","54.94",4,7],[26,"Fe","55.85",4,8],[27,"Co","58.93",4,9],[28,"Ni","58.69",4,10],[29,"Cu","63.55",4,11],[30,"Zn","65.38",4,12],[31,"Ga","69.72",4,13],[32,"Ge","72.63",4,14],[33,"As","74.92",4,15],[34,"Se","78.97",4,16],[35,"Br","79.90",4,17],[36,"Kr","83.80",4,18],
+      [37,"Rb","85.47",5,1],[38,"Sr","87.62",5,2],[47,"Ag","107.87",5,11],[48,"Cd","112.41",5,12],[50,"Sn","118.71",5,14],[53,"I","126.90",5,17],[54,"Xe","131.29",5,18],
+      [55,"Cs","132.91",6,1],[56,"Ba","137.33",6,2],[78,"Pt","195.08",6,10],[79,"Au","196.97",6,11],[80,"Hg","200.59",6,12],[82,"Pb","207.2",6,14]
+    ];
+
+    // ==================== 2. STARTER 25+ REALISTIC QUESTIONS ACROSS ALL 5 SUBJECTS ====================
+    const STARTER_QUESTIONS = [
+      // MATH 1
+      { id: "q_m1", subject: "math", chapterIdx: 2, diff: 1, format: "mcq", multi: false, prompt: "จำนวนเต็ม $x$ ที่สอดคล้องกับอสมการ $\\frac{x^2 - 9}{x - 1} \\le 0$ และมีค่ามากกว่า $-5$ มีทั้งหมดกี่จำนวน", choices: ["2 จำนวน", "3 จำนวน", "4 จำนวน", "5 จำนวน", "6 จำนวน"], answer: "3", solution: "ช่วงคำตอบคือ $(-\\infty, -3] \\cup (1, 3]$ จำนวนเต็มที่มากกว่า $-5$ ได้แก่ $-4, -3, 2, 3$ รวม 4 จำนวน", keyword: "ห้ามคูณไขว้ตัวแปร และจุดโปร่งที่ x = 1" },
+      { id: "q_m2", subject: "math", chapterIdx: 4, diff: 2, format: "mcq", multi: false, prompt: "ผลบวกของคำตอบทั้งหมดของสมการ $\\log_2(x - 1) + \\log_2(x - 3) = 3$ เท่ากับข้อใด", choices: ["4", "5", "6", "7", "8"], answer: "2", solution: "$(x-1)(x-3) = 2^3 = 8 \\Rightarrow x^2 - 4x - 5 = 0 \\Rightarrow x = 5, -1$ แต่หลัง log ต้อง $> 0$ จึงใช้ได้เฉพาะ $x = 5$", keyword: "เช็กเงื่อนไขหลัง log > 0 ทุกครั้งก่อนตอบ!" },
+      { id: "q_m3", subject: "math", chapterIdx: 7, diff: 3, format: "mcq", multi: false, prompt: "กำหนด $A$ เป็นเมทริกซ์มิติ $3 \\times 3$ โดยที่ $\\det(A) = 4$ จงหาค่าของ $\\det(2A^{-1})$", choices: ["1", "2", "4", "8", "16"], answer: "2", solution: "$\\det(2A^{-1}) = 2^3 \\det(A^{-1}) = 8 \\times \\frac{1}{4} = 2$", keyword: "det(kA) = k^n det(A) เมื่อ n คือมิติของเมทริกซ์" },
+      { id: "q_m4", subject: "math", chapterIdx: 12, diff: 4, format: "gridin", multi: false, prompt: "จงหาพื้นที่ที่ปิดล้อมด้วยเส้นโค้ง $y = x^2 - 4x$ กับแกน $X$ ตั้งแต่ $x = 0$ ถึง $x = 4$ (ตอบเป็นทศนิยม 2 ตำแหน่ง)", choices: [], answer: "10.67", solution: "กราฟอยู่ใต้แกน X: $\\left|\\int_0^4 (x^2 - 4x)\\,dx\\right| = \\left|-\\frac{32}{3}\\right| = 10.67$", keyword: "พื้นที่ใต้แกน X ต้องใส่ค่าสัมบูรณ์ก่อนตอบ" },
+      { id: "q_m5", subject: "math", chapterIdx: 13, diff: 3, format: "gridin", multi: false, prompt: "ข้อมูลชุดหนึ่งมีส่วนเบี่ยงเบนมาตรฐานเท่ากับ $6$ หากปรับข้อมูลทุกตัวเป็น $y_i = -2.5x_i + 10$ ส่วนเบี่ยงเบนมาตรฐานใหม่เท่ากับเท่าใด", choices: [], answer: "15.00", solution: "$S_y = |-2.5| S_x = 2.5 \\times 6 = 15$", keyword: "S_y = |a|S_x ไม่คิดค่าคงที่ +b และต้องเป็นบวกเสมอ" },
+
+      // PHYSICS (g = 9.8)
+      { id: "q_p1", subject: "phy", chapterIdx: 1, diff: 1, format: "mcq", multi: false, prompt: "ปล่อยวัตถุให้ตกอย่างอิสระจากยอดตึกสูง $19.6\\text{ m}$ วัตถุจะตกถึงพื้นด้วยอัตราเร็วเท่าใด (ใช้ค่าคงที่จากหน้าปกข้อสอบ)", choices: ["9.8 m/s", "14.0 m/s", "19.6 m/s", "24.5 m/s", "39.2 m/s"], answer: "3", solution: "$v^2 = u^2 + 2gs = 0 + 2(9.8)(19.6) = (19.6)^2 \\Rightarrow v = 19.6\\text{ m/s}$", keyword: "ใช้ g = 9.8 m/s² ตามหน้าปกข้อสอบจริง" },
+      { id: "q_p2", subject: "phy", chapterIdx: 4, diff: 2, format: "mcq", multi: false, prompt: "วัตถุมวล $2\\text{ kg}$ เคลื่อนที่ด้วยอัตราเร็ว $10\\text{ m/s}$ เข้าชนสปริงที่มีค่านิจ $800\\text{ N/m}$ บนพื้นลื่น สปริงจะหดสั้นที่สุดกี่เซนติเมตร", choices: ["25 cm", "40 cm", "50 cm", "75 cm", "100 cm"], answer: "3", solution: "$\\frac{1}{2}mv^2 = \\frac{1}{2}kx^2 \\Rightarrow 2(100) = 800x^2 \\Rightarrow x = 0.5\\text{ m} = 50\\text{ cm}$", keyword: "ระวังหน่วยคำตอบถามเป็นเซนติเมตร (m -> cm)" },
+      { id: "q_p3", subject: "phy", chapterIdx: 9, diff: 3, format: "mcq", multi: false, prompt: "ในการทดลองสลิตเดี่ยวความกว้างช่อง $d$ หากเปลี่ยนไปใช้แสงความยาวคลื่นเพิ่มขึ้นเป็น $1.5$ เท่า ระยะห่างระหว่างแถบมืดที่ 1 ทั้งสองข้างของแถบสว่างกลางจะเป็นกี่เท่าของเดิม", choices: ["0.67 เท่า", "1.0 เท่า", "1.5 เท่า", "2.25 เท่า", "3.0 เท่า"], answer: "3", solution: "สลิตเดี่ยวแถบมืดที่ 1: $\\Delta y \\propto \\lambda$ เมื่อ $\\lambda$ เพิ่ม 1.5 เท่า ระยะห่างแถบมืดก็เพิ่ม 1.5 เท่า", keyword: "สลิตเดี่ยว d sinθ = nλ คือแถบมืด!" },
+      { id: "q_p4", subject: "phy", chapterIdx: 13, diff: 4, format: "gridin", multi: false, prompt: "ตัวต้านทาน $4\\,\\Omega$ และ $12\\,\\Omega$ ต่อขนานกัน แล้วนำไปต่ออนุกรมกับตัวต้านทาน $2\\,\\Omega$ และแบตเตอรี่ $15\\text{ V}$ (ไม่มีความต้านทานภายใน) กระแสไฟฟ้ารวมในวงจรมีค่ากี่แอมแปร์", choices: [], answer: "3.00", solution: "$R_{ขนาน} = \\frac{4\\times 12}{4+12} = 3\\,\\Omega \\Rightarrow R_{รวม} = 3 + 2 = 5\\,\\Omega \\Rightarrow I = \\frac{15}{5} = 3.00\\text{ A}$", keyword: "ยุบวงจรขนานก่อนบวกอนุกรม" },
+      { id: "q_p5", subject: "phy", chapterIdx: 15, diff: 3, format: "gridin", multi: false, prompt: "แก๊สอุดมคติบรรจุในภาชนะปิดปริมาตรคงที่ เดิมอุณหภูมิ $27^\\circ\\text{C}$ ความดัน $1.5\\text{ atm}$ เมื่อให้ความร้อนจนอุณหภูมิเป็น $127^\\circ\\text{C}$ ความดันใหม่จะเป็นกี่ $\\text{atm}$", choices: [], answer: "2.00", solution: "$T_1 = 300\\text{ K}, T_2 = 400\\text{ K} \\Rightarrow P_2 = 1.5 \\times \\frac{400}{300} = 2.00\\text{ atm}$", keyword: "ต้องเปลี่ยน °C เป็น เคลวิน (+273) เสมอ" },
+
+      // CHEMISTRY
+      { id: "q_c1", subject: "chem", chapterIdx: 1, diff: 1, format: "mcq", multi: false, prompt: "การจัดเรียงอิเล็กตรอนในสถานะพื้นของธาตุโครเมียม ($_{24}\\text{Cr}$) ข้อใดถูกต้อง", choices: ["[Ar] 4s² 3d⁴", "[Ar] 4s¹ 3d⁵", "[Ar] 4s² 3d⁵", "[Ar] 3d⁶", "[Ar] 4s¹ 3d⁴"], answer: "2", solution: "Cr (Z=24) บรรจุครึ่ง (Half-filled) ที่ระดับชั้นย่อย d เสถียรกว่า จึงเป็น [Ar] 4s¹ 3d⁵", keyword: "ข้อยกเว้น Cr = 4s¹ 3d⁵ และ Cu = 4s¹ 3d¹⁰" },
+      { id: "q_c2", subject: "chem", chapterIdx: 4, diff: 2, format: "mcq", multi: false, prompt: "ต้องการเตรียมสารละลาย $\\text{NaOH}$ เข้มข้น $0.25\\text{ mol/dm}^3$ ปริมาตร $400\\text{ cm}^3$ จากสารละลาย $\\text{NaOH}$ เข้มข้น $2.0\\text{ mol/dm}^3$ ต้องเติมน้ำกลั่นลงไปกี่ $\\text{cm}^3$", choices: ["50 cm³", "100 cm³", "250 cm³", "350 cm³", "400 cm³"], answer: "4", solution: "$C_1 V_1 = C_2 V_2 \\Rightarrow (2.0)V_1 = (0.25)(400) \\Rightarrow V_1 = 50\\text{ cm}^3$ เติมน้ำเพิ่ม $400 - 50 = 350\\text{ cm}^3$", keyword: "V₂ คือปริมาตรรวมสุดท้าย ต้องลบ V₁ ออกเพื่อหาน้ำที่เติมเพิ่ม" },
+      { id: "q_c3", subject: "chem", chapterIdx: 8, diff: 3, format: "mcq", multi: false, prompt: "ปฏิกิริยาสมดุล $\\text{CaCO}_3(s) \\rightleftharpoons \\text{CaO}(s) + \\text{CO}_2(g)$ หากเติมผง $\\text{CaCO}_3(s)$ เพิ่มลงในภาชนะปิดที่อุณหภูมิคงที่ ความเข้มข้นของแก๊ส $\\text{CO}_2$ จะเปลี่ยนแปลงอย่างไร", choices: ["เพิ่มขึ้น", "ลดลง", "คงที่เท่าเดิม", "เพิ่มขึ้นแล้วลดลง", "บอกไม่ได้"], answer: "3", solution: "ของแข็งบริสุทธิ์ (s) ไม่มีผลต่อภาวะสมดุลและค่า K ความเข้มข้นของ CO₂ จึงคงที่", keyword: "ของแข็ง (s) และของเหลวบริสุทธิ์ (l) ไม่รบกวนสมดุล" },
+      { id: "q_c4", subject: "chem", chapterIdx: 9, diff: 4, format: "gridin", multi: false, prompt: "สารละลายกรดซัลฟิวริก ($\\text{H}_2\\text{SO}_4$) เข้มข้น $0.005\\text{ mol/dm}^3$ แตกตัวสมบูรณ์ 2 ขั้น มีค่า $\\text{pH}$ เท่ากับเท่าใด", choices: [], answer: "2.00", solution: "$\\text{[H}^+\\text{]} = 2 \\times 0.005 = 0.01 = 10^{-2}\\text{ mol/dm}^3 \\Rightarrow \\text{pH} = 2.00$", keyword: "กรดไดโปรติก H₂SO₄ แตกตัวให้ H⁺ 2 เท่า" },
+      { id: "q_c5", subject: "chem", chapterIdx: 5, diff: 3, format: "gridin", multi: false, prompt: "เผาไหม้แก๊สมีเทน ($\\text{CH}_4$) จำนวน $3.2\\text{ g}$ อย่างสมบูรณ์ จะเกิดแก๊สคาร์บอนไดออกไซด์ ($\\text{CO}_2$) กี่กรัม (ดูมวลอะตอมจากตารางธาตุหน้าปก)", choices: [], answer: "8.80", solution: "$\\text{CH}_4 = 16\\text{ g/mol} \\Rightarrow 3.2/16 = 0.2\\text{ mol}$ เกิด $\\text{CO}_2$ $0.2 \\times 44 = 8.80\\text{ g}$", keyword: "ดุลสมการก่อนเทียบโมล CH₄ : CO₂ = 1 : 1" },
+
+      // BIOLOGY (Includes Multi-Statement ก. ข. ค. and Choice Strike-through)
+      { id: "q_b1", subject: "bio", chapterIdx: 1, diff: 1, format: "mcq", multi: false, prompt: "ในกระบวนการหายใจระดับเซลล์แบบใช้ออกซิเจน วัฏจักรเครบส์ (Krebs cycle) เกิดขึ้นที่บริเวณใดของไมโทคอนเดรีย", choices: ["เยื่อหุ้มชั้นนอก (Outer membrane)", "ช่องว่างระหว่างเยื่อหุ้ม (Intermembrane space)", "เยื่อหุ้มชั้นใน (Cristae)", "ของเหลวภายใน (Matrix)", "ไซโทซอล (Cytosol)"], answer: "4", solution: "Krebs cycle เกิดที่ Matrix ส่วนการถ่ายทอดอิเล็กตรอนเกิดที่ Cristae", keyword: "Krebs = Matrix | ETC = Cristae" },
+      { id: "q_b2", subject: "bio", chapterIdx: 3, diff: 2, format: "mcq", multi: false, prompt: "ชายตาปกติแต่งงานกับหญิงพาหะโรคตาบอดสี (ยีนด้อยบนโครโมโซม X) โอกาสที่ลูกชายจะเป็นโรคตาบอดสีคิดเป็นร้อยละเท่าใด", choices: ["ร้อยละ 0", "ร้อยละ 25", "ร้อยละ 50", "ร้อยละ 75", "ร้อยละ 100"], answer: "3", solution: "พ่อ $X^C Y \\times$ แม่ $X^C X^c$ ลูกชายมีจีโนไทป์ $X^C Y$ และ $X^c Y$ โอกาสเป็นโรค 1 ใน 2 ของลูกชาย = 50%", keyword: "ดูโจทย์ให้ดีว่าถาม 'ของลูกทั้งหมด (25%)' หรือ 'ของลูกชาย (50%)'" },
+      { id: "q_b3", subject: "bio", chapterIdx: 7, diff: 3, format: "mcq", multi: true, prompt: "พิจารณาข้อความเกี่ยวกับการสังเคราะห์ด้วยแสงของพืช C4 ต่อไปนี้:<br><b>ก.</b> ตรึง $\\text{CO}_2$ ครั้งแรกที่เซลล์ Mesophyll ด้วยเอนไซม์ RuBisCO<br><b>ข.</b> สารเสถียรตัวแรกที่เกิดขึ้นมีคาร์บอน 4 อะตอม คือ OAA<br><b>ค.</b> วัฏจักรคัลวิน (Calvin cycle) เกิดขึ้นภายในเซลล์ Bundle sheath<br>ข้อใดถูกต้องบ้าง", choices: ["ก. และ ข.", "ข. และ ค.", "ก. และ ค.", "ข. เพียงข้อเดียว", "ก. ข. และ ค."], answer: "2", solution: "ก. ผิด เพราะครั้งแรกรับด้วย PEP carboxylase ส่วน ข. และ ค. ถูกต้อง", keyword: "พืช C4: Mesophyll ใช้ PEP carboxylase | Bundle sheath ใช้ RuBisCO" },
+      { id: "q_b4", subject: "bio", chapterIdx: 11, diff: 4, format: "mcq", multi: true, prompt: "พิจารณาการลำเลียงแก๊สและกระบวนการที่หน่วยไต:<br><b>ก.</b> แก๊ส $\\text{CO}_2$ ส่วนใหญ่ในเลือดลำเลียงโดยจับกับฮีโมโกลบิน<br><b>ข.</b> การดูดกลับกลูโคสทั้งหมดเกิดขึ้นที่ท่อขดส่วนต้น (Proximal tubule)<br><b>ค.</b> ฮอร์โมน ADH กระตุ้นการดูดน้ำกลับที่ท่อขดส่วนปลายและท่อรวม<br>ข้อใดถูกต้อง", choices: ["ก. เท่านั้น", "ก. และ ข.", "ข. และ ค.", "ก. และ ค.", "ถูกทุกข้อ"], answer: "3", solution: "ก. ผิด เพราะ CO₂ ส่วนใหญ่ลำเลียงในรูป HCO₃⁻ ในพลาสมา ส่วน ข. และ ค. ถูก", keyword: "CO₂ ส่วนใหญ่ไปกับพลาสมาในรูป HCO₃⁻ ไม่ใช่เกาะ Hb" },
+      { id: "q_b5", subject: "bio", chapterIdx: 13, diff: 3, format: "mcq", multi: false, prompt: "ในรอบประจำเดือนปกติ 28 วัน ฮอร์โมนชนิดใดที่มีระดับพุ่งสูงขึ้นอย่างรวดเร็ว (Surge) เพื่อกระตุ้นให้เกิดการตกไข่ (Ovulation) ในวันที่ 14", choices: ["FSH", "LH", "Progesterone", "Prolactin", "Oxytocin"], answer: "2", solution: "LH surge เป็นตัวกระตุ้นให้เกิดการตกไข่จาก Graafian follicle", keyword: "LH surge = ตกไข่ (Ovulation)" },
+
+      // TPAT 1 IQ (8 Categories)
+      { id: "q_t1", subject: "tpat1", chapterIdx: 0, diff: 1, format: "mcq", multi: false, prompt: "จงหาตัวเลขถัดไปในอนุกรม: $2, \\quad 5, \\quad 11, \\quad 23, \\quad 47, \\quad ?$", choices: ["71", "83", "94", "95", "96"], answer: "4", solution: "รูปแบบคือ $\\times 2 + 1$: $47 \\times 2 + 1 = 95$ (หรือผลต่างเพิ่มทีละ 2 เท่า: +3, +6, +12, +24, +48)", keyword: "เช็กผลต่างชั้นแรกก่อน: 3, 6, 12, 24, 48" },
+      { id: "q_t2", subject: "tpat1", chapterIdx: 2, diff: 2, format: "mcq", multi: false, prompt: "กำหนดเงื่อนไข: 'นักศึกษาแพทย์ทุกคนต้องสอบผ่าน TPAT 1' และ 'นาย ก. สอบไม่ผ่าน TPAT 1' ข้อสรุปใดเป็นจริงแน่นอน", choices: ["นาย ก. ไม่ใช่นักศึกษาแพทย์", "นาย ก. เรียนคณะวิศวกรรมศาสตร์", "คนสอบผ่าน TPAT 1 ทุกคนเป็นนักศึกษาแพทย์", "นาย ก. สอบผ่าน A-Level", "สรุปแน่นอนไม่ได้"], answer: "1", solution: "กฎ Contrapositive: ถ้า $P \\rightarrow Q$ เป็นจริง แล้ว $\\sim Q \\rightarrow \\sim P$ เป็นจริงเสมอ", keyword: "P -> Q สมมูลกับ ~Q -> ~P เท่านั้น ห้ามกลับหน้าเป็นหลังตรงๆ" },
+      { id: "q_t3", subject: "tpat1", chapterIdx: 3, diff: 2, format: "mcq", multi: false, prompt: "<b>เข็มทิศ : ทิศทาง</b> สัมพันธ์กับข้อใดมากที่สุด", choices: ["นาฬิกา : เข็มวินาที", "บารอมิเตอร์ : ความกดอากาศ", "แผนที่ : การเดินทาง", "กล้องจุลทรรศน์ : ห้องทดลอง", "เทอร์โมมิเตอร์ : ปรอท"], answer: "2", solution: "ความสัมพันธ์แบบ 'เครื่องมือวัด : สิ่งที่วัดได้' (บารอมิเตอร์ใช้วัดความกดอากาศ)", keyword: "ตั้งประโยคเชื่อมความสัมพันธ์ให้ชัด: [ก] เป็นเครื่องมือวัด [ข]" },
+      { id: "q_t4", subject: "tpat1", chapterIdx: 6, diff: 4, format: "mcq", multi: false, prompt: "<b>[ความเพียงพอของข้อมูล]</b> กำหนด $x$ เป็นจำนวนเต็มบวก จงหาค่าของ $x$<br><b>ข้อมูล ก.:</b> $x^2 - 5x + 6 = 0$<br><b>ข้อมูล ข.:</b> $x$ เป็นจำนวนเฉพาะ", choices: ["ตัวเลือก 1 (ก. อย่างเดียวพอ)", "ตัวเลือก 2 (ข. อย่างเดียวพอ)", "ตัวเลือก 3 (ต้องใช้ ก. และ ข. ร่วมกัน)", "ตัวเลือก 4 (ก. หรือ ข. อย่างใดอย่างหนึ่งพอ)", "ตัวเลือก 5 (ยังไม่เพียงพอ)"], answer: "5", solution: "จาก ก. ได้ $x = 2$ หรือ $3$ และจาก ข. ทั้ง $2$ และ $3$ ต่างก็เป็นจำนวนเฉพาะทั้งคู่ จึงยังระบุค่าเดียวไม่ได้!", keyword: "ระวัง! 2 เป็นจำนวนเฉพาะคู่ตัวเดียว ทำให้ยังตอบไม่ได้แม้ใช้ร่วมกัน" },
+      { id: "q_t5", subject: "tpat1", chapterIdx: 4, diff: 3, format: "mcq", multi: false, prompt: "ร้านค้าติดป้ายลดราคาสินค้า $20\\%$ จากราคาป้าย แต่ยังคงได้กำไร $20\\%$ จากต้นทุน หากสินค้าชิ้นนี้มีต้นทุน $400$ บาท ราคาป้ายที่ติดไว้คือเท่าใด", choices: ["480 บาท", "500 บาท", "560 บาท", "600 บาท", "640 บาท"], answer: "4", solution: "ขายจริง = $400 \\times 1.20 = 480$ บาท ซึ่งเป็น $80\\%$ ของราคาป้าย $\\Rightarrow 480 / 0.8 = 600$ บาท", keyword: "ตั้งสมการราคาขายจริงเชื่อม 2 ฝั่ง: 0.8(ป้าย) = 1.2(ทุน)" }
+    ];
+
+    // ==================== 3. APPLICATION STATE & STORAGE ====================
+    const STORAGE_KEY = "scimathvault_5subj_master_v1";
+    let state = {
+      theme: "paper",
+      activeSubject: "math",
+      tpatDate: "2026-12-13",
+      dayOffset: 0,
+      questions: JSON.parse(JSON.stringify(STARTER_QUESTIONS)),
+      // srMap[qId] = { strikes: 0..3, stage: 0..2 (1d,4d,10d), nextDue: timestamp, overtime: bool }
+      srMap: {
+        "q_m1": { strikes: 0, stage: 0, nextDue: Date.now() - 3600000, overtime: false },
+        "q_b3": { strikes: 1, stage: 1, nextDue: Date.now() - 3600000, overtime: false },
+        "q_t4": { strikes: 0, stage: 0, nextDue: Date.now() - 3600000, overtime: true }
+      },
+      // statsMap[qId] = { attempts: 0, correct: 0, totalSec: 0, lastPlayed: timestamp }
+      statsMap: {
+        "q_m1": { attempts: 2, correct: 1, totalSec: 310, lastPlayed: Date.now() - 2 * 86400000 },
+        "q_p1": { attempts: 2, correct: 2, totalSec: 210, lastPlayed: Date.now() - 9 * 86400000 }, // >7d rusty!
+        "q_c1": { attempts: 1, correct: 1, totalSec: 95, lastPlayed: Date.now() - 1 * 86400000 },
+        "q_b3": { attempts: 2, correct: 1, totalSec: 240, lastPlayed: Date.now() - 1 * 86400000 },
+        "q_t1": { attempts: 2, correct: 2, totalSec: 130, lastPlayed: Date.now() - 8 * 86400000 }
+      },
+      errorTags: { forget: 2, careless: 1, trapped: 2 },
+      dailyActivity: {}, // "YYYY-MM-DD": count
+      cheatSheets: {},   // "math_0": { img: "", text: "" }
+      chapterTraps: {
+        "math_2": ["ห้ามคูณไขว้ตัวแปรในอสมการเด็ดขาด และต้องเช็กจุดโปร่งที่ตัวส่วนเป็น 0 เสมอ"],
+        "phy_1": ["ใช้ค่า g = 9.8 m/s² ตามหน้าปกข้อสอบจริง และกำหนดทิศบวก (+) ให้ชัดเจนตั้งแต่บรรทัดแรก"],
+        "chem_4": ["สูตร C₁V₁ = C₂V₂ ค่า V₂ คือปริมาตรรวมหลังเติมน้ำ ไม่ใช่ปริมาตรน้ำที่เติมเพิ่ม"],
+        "bio_7": ["พืช C4 ตรึง CO₂ ครั้งแรกที่ Mesophyll ด้วย PEP carboxylase แล้วส่งไป Calvin cycle ที่ Bundle sheath"],
+        "tpat1_6": ["ระวังเลข 2 เป็นจำนวนเฉพาะคู่ตัวเดียว มักใช้หลอกในข้อสอบความเพียงพอของข้อมูล"]
+      },
+      targetScores: { math: 65, phy: 65, chem: 65, bio: 70, tpat1: 70 },
+      tcasWeights: { tpat1: 10, math: 20, phy: 15, chem: 15, bio: 20, cutoff: 56 }
+    };
+
+    function todayISO(offsetDays = 0) {
+      const d = new Date(Date.now() + offsetDays * 86400000);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function simNow() {
+      return Date.now() + (state.dayOffset || 0) * 86400000;
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {}
+      if (!state.dailyActivity[todayISO()]) {
+        state.dailyActivity[todayISO(-1)] = state.dailyActivity[todayISO(-1)] || 4;
+        state.dailyActivity[todayISO(-2)] = state.dailyActivity[todayISO(-2)] || 6;
+        state.dailyActivity[todayISO()] = 2;
+      }
+      applyTheme(state.theme || "paper");
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast("⚠️ พื้นที่บันทึกใกล้เต็ม แนะนำกดปุ่ม 'สำรอง' เก็บไฟล์ไว้ใน iPad Files");
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-lg";
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    window.renderMath = function () {
+      if (window.renderMathInElement) {
+        try {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    };
+
+    // ==================== 4. THEME, COUNTDOWNS & BACKUP ====================
+    function applyTheme(themeName) {
+      state.theme = themeName;
+      document.documentElement.setAttribute("data-theme", themeName);
+      document.getElementById("themeToggleBtn").textContent = themeName === "dark" ? "🌙 กลางคืน" : "📄 กระดาษสอบ";
+    }
+
+    function toggleTheme() {
+      applyTheme(state.theme === "dark" ? "paper" : "dark");
+      saveAppState();
+    }
+
+    function updateTpatDate(val) {
+      if (!val) return;
+      state.tpatDate = val;
+      saveAppState();
+      renderHeaderCountdowns();
+    }
+
+    function renderHeaderCountdowns() {
+      const now = new Date();
+      document.getElementById("tpatDateInput").value = state.tpatDate || "2026-12-13";
+      const tpatTarget = new Date((state.tpatDate || "2026-12-13") + "T08:30:00");
+      const d1Target = new Date("2027-03-13T08:30:00");
+      const d2Target = new Date("2027-03-14T08:30:00");
+
+      const diffDays = (target) => Math.max(0, Math.ceil((target - now) / 86400000));
+      document.getElementById("tpatDaysLeft").textContent = `${diffDays(tpatTarget)} วัน`;
+      document.getElementById("alevelD1Left").textContent = `${diffDays(d1Target)} วัน`;
+      document.getElementById("alevelD2Left").textContent = `${diffDays(d2Target)} วัน`;
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `SciMathVault_5Subj_Backup_${todayISO()}.json`;
+      a.click();
+      showToast("💾 ดาวน์โหลดไฟล์สำรอง (.json) เรียบร้อย!");
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported.questions) throw new Error("Invalid format");
+          state = { ...state, ...imported };
+          saveAppState();
+          location.reload();
+        } catch (err) {
+          showToast("❌ ไฟล์สำรองข้อมูลไม่ถูกต้อง");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ==================== 5. NAVIGATION & SUBJECT SWITCHING ====================
+    let activeView = "dashboard";
+
+    function renderSubjectTabs() {
+      const bar = document.getElementById("subjectTabBar");
+      bar.innerHTML = Object.values(SUBJECTS).map(s => {
+        const isActive = s.id === state.activeSubject;
+        const count = s.chapters.length;
+        const unit = s.id === "tpat1" ? "หมวด" : "บท";
+        return `
+          <button onclick="selectSubject('${s.id}')" class="px-2.5 py-2 rounded-xl border text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 ${isActive ? 'shadow-sm' : 'opacity-75 hover:opacity-100'}"
+            style="background:${isActive ? 'var(--accent-soft)' : 'var(--surface)'}; border-color:${isActive ? 'var(--accent)' : 'var(--border)'}; color:${isActive ? 'var(--accent)' : 'var(--text)'};">
+            <span>${s.short}</span>
+            <span class="text-[11px] font-normal opacity-80">(${count} ${unit})</span>
+          </button>`;
+      }).join("");
+    }
+
+    function selectSubject(subjId) {
+      state.activeSubject = subjId;
+      saveAppState();
+      renderSubjectTabs();
+      populateSubjectDropdowns();
+
+      if (activeView === "practice") applyPracticeFilters(true);
+      if (activeView === "exam") updateExamLobby();
+      if (activeView === "review") loadReviewChapter();
+      if (activeView === "analytics") renderAnalyticsView();
+      window.renderMath();
+    }
+
+    function switchView(viewId) {
+      activeView = viewId;
+      document.querySelectorAll(".view-section").forEach(el => el.classList.add("hidden"));
+      document.getElementById("view-" + viewId).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-pill").forEach(btn => {
+        const isAct = btn.dataset.view === viewId;
+        btn.style.backgroundColor = isAct ? "var(--accent)" : "var(--surface)";
+        btn.style.borderColor = isAct ? "var(--accent)" : "var(--border)";
+        btn.style.color = isAct ? "#FFFFFF" : "var(--text)";
+      });
+
+      if (viewId === "dashboard") renderDashboardView();
+      if (viewId === "practice") applyPracticeFilters(true);
+      if (viewId === "exam") updateExamLobby();
+      if (viewId === "review") loadReviewChapter();
+      if (viewId === "analytics") renderAnalyticsView();
+      window.renderMath();
+    }
+
+    function populateSubjectDropdowns() {
+      const subj = SUBJECTS[state.activeSubject];
+      const opts = subj.chapters.map((name, idx) => `<option value="${idx}">${name}</option>`).join("");
+      document.getElementById("pracChapterFilter").innerHTML = `<option value="all">ทุกบทในวิชา ${subj.name} (${subj.chapters.length})</option>` + opts;
+      document.getElementById("reviewChapterSelect").innerHTML = opts;
+    }
+
+    // ==================== 6. VIEW 1: DASHBOARD, 3-STEP MISSION & HEATMAP ====================
+    function getDueSrQuestions() {
+      const now = simNow();
+      return state.questions.filter(q => {
+        const sr = state.srMap[q.id];
+        return sr && sr.strikes < 3 && sr.nextDue <= now;
+      });
+    }
+
+    function getRustyChapters() {
+      const now = simNow();
+      const rusty = [];
+      Object.values(SUBJECTS).forEach(subj => {
+        subj.chapters.forEach((chName, chIdx) => {
+          const chQs = state.questions.filter(q => q.subject === subj.id && q.chapterIdx === chIdx);
+          if (!chQs.length) return;
+          let latest = 0;
+          chQs.forEach(q => {
+            const lp = state.statsMap[q.id]?.lastPlayed || 0;
+            if (lp > latest) latest = lp;
+          });
+          if (latest > 0 && (now - latest) > 7 * 86400000) {
+            rusty.push({ subjId: subj.id, subjShort: subj.short, chIdx, chName, daysIdle: Math.floor((now - latest) / 86400000) });
+          }
+        });
+      });
+      return rusty;
+    }
+
+    function renderDashboardView() {
+      const dueSr = getDueSrQuestions();
+      const rusty = getRustyChapters();
+      const overtimeCount = state.questions.filter(q => state.srMap[q.id]?.overtime).length;
+
+      document.getElementById("srQueueTotal").textContent = dueSr.length;
+
+      // 3-Step Mission Cards
+      const missionHtml = `
+        <div class="p-3.5 rounded-2xl border flex flex-col justify-between" style="background:var(--rose-soft); border-color:var(--rose);">
+          <div>
+            <div class="text-xs font-bold" style="color:var(--rose);">ขั้นที่ 1 • เคลียร์คิวทบทวน 3-Strike</div>
+            <div class="font-bold text-base mt-1">${dueSr.length > 0 ? `มีโจทย์ค้างทวน ${dueSr.length} ข้อวันนี้` : '✅ เคลียร์คิวทบทวนวันนี้ครบแล้ว!'}</div>
+            <p class="text-xs mt-1" style="color:var(--muted);">สะสมชัยชนะ 3 รอบติด (1 &rarr; 4 &rarr; 10 วัน) เพื่อปลดล็อกเป็น 🟢🟢🟢</p>
+          </div>
+          <button class="btn btn-rose btn-sm mt-3 w-full" onclick="launchPracticePreset('sr')">🎯 ลุยคิวทบทวน (${dueSr.length} ข้อ)</button>
+        </div>
+
+        <div class="p-3.5 rounded-2xl border flex flex-col justify-between" style="background:var(--amber-soft); border-color:var(--amber);">
+          <div>
+            <div class="text-xs font-bold" style="color:var(--amber);">ขั้นที่ 2 • เคาะสนิมบทที่ไม่ได้แตะ &gt; 7 วัน</div>
+            <div class="font-bold text-base mt-1">${rusty.length > 0 ? `${rusty[0].subjShort}: ${rusty[0].chName.slice(0, 22)}...` : '🛡️ ทุกบทความจำยังสดใหม่!'}</div>
+            <p class="text-xs mt-1" style="color:var(--muted);">${rusty.length > 0 ? `ไม่ได้ทำโจทย์บทนี้มา ${rusty[0].daysIdle} วันแล้ว กดสุ่ม 3 ข้อเคาะสนิมทันที` : 'ยังไม่มีบทที่หลอดความจำตกเกณฑ์ 7 วัน'}</p>
+          </div>
+          <button class="btn btn-amber btn-sm mt-3 w-full" onclick="${rusty.length > 0 ? `launchRustyChapter('${rusty[0].subjId}', ${rusty[0].chIdx})` : `launchPracticePreset('all')`}">🧹 สุ่ม 3 ข้อเคาะสนิม</button>
+        </div>
+
+        <div class="p-3.5 rounded-2xl border flex flex-col justify-between" style="background:var(--emerald-soft); border-color:var(--emerald);">
+          <div>
+            <div class="text-xs font-bold" style="color:var(--emerald);">ขั้นที่ 3 • แก้มือข้อ "ถูกแต่ช้า" (Speed-Up)</div>
+            <div class="font-bold text-base mt-1">${overtimeCount > 0 ? `มีข้อทำเกินเกณฑ์เวลา ${overtimeCount} ข้อ` : '⚡ สปีดการทำโจทย์ดีเยี่ยม!'}</div>
+            <p class="text-xs mt-1" style="color:var(--muted);">ฝึกตัดขั้นตอนลัดและตัดสินใจให้ทันเกณฑ์เวลาห้องสอบจริง</p>
+          </div>
+          <button class="btn btn-emerald btn-sm mt-3 w-full" onclick="launchPracticePreset('overtime')">⚡ ซ้อมทำเวลา (${overtimeCount} ข้อ)</button>
+        </div>
+      `;
+      document.getElementById("dailyMissionCards").innerHTML = missionHtml;
+
+      // SR Queue List
+      const srListEl = document.getElementById("srQueuePreviewList");
+      if (!dueSr.length) {
+        srListEl.innerHTML = `<div class="p-3 rounded-xl text-xs text-center" style="background:var(--surface-alt); color:var(--muted);">ไม่มีข้อค้างในคิวทบทวนวันนี้ (ลองกดปุ่ม <b>⏩ จำลอง +1 วัน</b> ด้านบนเพื่อดูระบบนัดทวน)</div>`;
+      } else {
+        srListEl.innerHTML = dueSr.map(q => {
+          const subj = SUBJECTS[q.subject];
+          const sr = state.srMap[q.id];
+          const dots = renderStrikeDots(sr.strikes);
+          return `
+            <div class="p-2.5 rounded-xl border flex items-center justify-between gap-2 cursor-pointer hover:opacity-85" style="background:var(--surface-alt); border-color:var(--border);" onclick="jumpToSpecificQuestion('${q.id}')">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 text-xs font-bold">
+                  <span>${subj.short}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-slate-800 text-white mono">Lv.${q.diff}</span>
+                  <span>${dots}</span>
+                </div>
+                <div class="text-xs truncate mt-0.5" style="color:var(--muted);">${subj.chapters[q.chapterIdx]}</div>
+              </div>
+              <span class="btn btn-sm shrink-0">ทำข้อนี้ &rarr;</span>
+            </div>`;
+        }).join("");
+      }
+
+      // Heatmap & Streak
+      let streak = 0;
+      for (let i = 0; i < 60; i++) {
+        if ((state.dailyActivity[todayISO(-i)] || 0) > 0) streak++;
+        else if (i > 0) break;
+      }
+      document.getElementById("streakBadge").textContent = `🔥 Streak: ${Math.max(1, streak)} วันติด`;
+
+      let totalSolved = 0;
+      Object.values(state.dailyActivity).forEach(v => totalSolved += v);
+      document.getElementById("totalSolvedAllTime").textContent = `รวม ${totalSolved} ข้อ`;
+
+      const cells = [];
+      for (let i = 27; i >= 0; i--) {
+        const dKey = todayISO(-i);
+        const cnt = state.dailyActivity[dKey] || 0;
+        let bg = "var(--surface-alt)";
+        if (cnt >= 10) bg = "#059669";
+        else if (cnt >= 5) bg = "#34D399";
+        else if (cnt >= 1) bg = "#A7F3D0";
+        cells.push(`<div class="heat-cell" style="background:${bg};" title="${dKey}: ทำได้ ${cnt} ข้อ"></div>`);
+      }
+      document.getElementById("studyHeatmapGrid").innerHTML = cells.join("");
+    }
+
+    function simulateNextDay() {
+      state.dayOffset = (state.dayOffset || 0) + 1;
+      saveAppState();
+      renderDashboardView();
+      showToast(`⏩ จำลองเวลาข้าม +1 วัน (รวมเลื่อนเวลา ${state.dayOffset} วัน)`);
+    }
+
+    function renderStrikeDots(strikes) {
+      return [0, 1, 2].map(i => (i < strikes ? "🟢" : "⚪")).join("");
+    }
+
+    function launchPracticePreset(mode) {
+      if (mode === "sr") {
+        const due = getDueSrQuestions();
+        if (due.length) selectSubject(due[0].subject);
+      }
+      switchView("practice");
+      document.getElementById("pracModeFilter").value = mode;
+      applyPracticeFilters(false);
+    }
+
+    function launchRustyChapter(subjId, chIdx) {
+      selectSubject(subjId);
+      switchView("practice");
+      document.getElementById("pracChapterFilter").value = String(chIdx);
+      document.getElementById("pracModeFilter").value = "all";
+      applyPracticeFilters(true);
+    }
+
+    function jumpToSpecificQuestion(qId) {
+      const q = state.questions.find(x => x.id === qId);
+      if (!q) return;
+      selectSubject(q.subject);
+      switchView("practice");
+      document.getElementById("pracChapterFilter").value = "all";
+      document.getElementById("pracDiffFilter").value = "all";
+      document.getElementById("pracModeFilter").value = "all";
+      applyPracticeFilters(false);
+      const idx = pracQueue.findIndex(x => x.id === qId);
+      if (idx >= 0) { pracIdx = idx; renderPracticeQuestion(); }
+    }
+
+    // ==================== 7. VIEW 2: REALISTIC PRACTICE MODE ====================
+    let pracQueue = [];
+    let pracIdx = 0;
+    let pracTimerSec = 0;
+    let pracTimerRunning = true;
+    let pracSelectedChoice = null;
+    let pracStruckChoices = new Set();
+    let pracSelectedErrorTag = "forget";
+    let preflightCountdownTimer = null;
+
+    function formatMMSS(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    setInterval(() => {
+      if (activeView === "practice" && pracTimerRunning && document.getElementById("preflightTrapBanner").classList.contains("hidden")) {
+        pracTimerSec++;
+        updatePracticeTimerUI();
+      }
+    }, 1000);
+
+    function updatePracticeTimerUI() {
+      const subj = SUBJECTS[state.activeSubject];
+      const pill = document.getElementById("pracTimerPill");
+      pill.textContent = `⏱️ ${formatMMSS(pracTimerSec)} / เกณฑ์ ${subj.targetLabel}`;
+      if (pracTimerSec > subj.targetSec) {
+        pill.style.background = "var(--rose-soft)";
+        pill.style.color = "var(--rose)";
+      } else if (pracTimerSec >= subj.targetSec * 0.5) {
+        pill.style.background = "var(--amber-soft)";
+        pill.style.color = "var(--amber)";
+      } else {
+        pill.style.background = "var(--emerald-soft)";
+        pill.style.color = "var(--emerald)";
+      }
+    }
+
+    function togglePracticeTimer() {
+      pracTimerRunning = !pracTimerRunning;
+      document.getElementById("pracPauseBtn").textContent = pracTimerRunning ? "⏸️ หยุดเวลา (Space)" : "▶️ เดินเวลาต่อ (Space)";
+    }
+
+    function resetPracticeTimer() {
+      pracTimerSec = 0;
+      pracTimerRunning = true;
+      document.getElementById("pracPauseBtn").textContent = "⏸️ หยุดเวลา (Space)";
+      updatePracticeTimerUI();
+      showToast("🔄 รีเซ็ตเวลาของข้อนี้เป็น 00:00 แล้ว");
+    }
+
+    function applyPracticeFilters(showPreflight = true) {
+      const subjId = state.activeSubject;
+      const chVal = document.getElementById("pracChapterFilter").value;
+      const diffVal = document.getElementById("pracDiffFilter").value;
+      const modeVal = document.getElementById("pracModeFilter").value;
+      const now = simNow();
+
+      pracQueue = state.questions.filter(q => {
+        if (q.subject !== subjId) return false;
+        if (chVal !== "all" && String(q.chapterIdx) !== chVal) return false;
+        if (diffVal !== "all" && String(q.diff) !== diffVal) return false;
+        if (modeVal === "sr") {
+          const sr = state.srMap[q.id];
+          if (!sr || sr.strikes >= 3 || sr.nextDue > now) return false;
+        } else if (modeVal === "overtime") {
+          if (!state.srMap[q.id]?.overtime) return false;
+        } else if (modeVal === "rusty") {
+          const lp = state.statsMap[q.id]?.lastPlayed || 0;
+          if (!lp || (now - lp) <= 7 * 86400000) return false;
+        }
+        return true;
+      });
+
+      if (!pracQueue.length) {
+        pracQueue = state.questions.filter(q => q.subject === subjId);
+        showToast("แสดงข้อสอบทั้งหมดในวิชานี้");
+      }
+      pracIdx = 0;
+
+      // Pre-Flight Trap Check if a specific chapter is chosen
+      if (showPreflight && chVal !== "all") {
+        const traps = state.chapterTraps[`${subjId}_${chVal}`] || [];
+        if (traps.length) triggerPreflightTrapBanner(traps);
+      }
+      renderPracticeQuestion();
+    }
+
+    function triggerPreflightTrapBanner(traps) {
+      const banner = document.getElementById("preflightTrapBanner");
+      document.getElementById("preflightTrapContent").innerHTML = traps.map(t => `• ${t}`).join("<br>");
+      banner.classList.remove("hidden");
+      pracTimerRunning = false;
+      let left = 5;
+      document.getElementById("preflightSec").textContent = left;
+      if (preflightCountdownTimer) clearInterval(preflightCountdownTimer);
+      preflightCountdownTimer = setInterval(() => {
+        left--;
+        document.getElementById("preflightSec").textContent = Math.max(0, left);
+        if (left <= 0) dismissPreflightTrap();
+      }, 1000);
+    }
+
+    function dismissPreflightTrap() {
+      if (preflightCountdownTimer) clearInterval(preflightCountdownTimer);
+      document.getElementById("preflightTrapBanner").classList.add("hidden");
+      pracTimerRunning = true;
+    }
+
+    function prevPracticeQ() {
+      pracIdx = (pracIdx - 1 + pracQueue.length) % pracQueue.length;
+      renderPracticeQuestion();
+    }
+    function nextPracticeQ() {
+      pracIdx = (pracIdx + 1) % pracQueue.length;
+      renderPracticeQuestion();
+    }
+
+    function renderSubjectExamCoverButtons(containerId, q) {
+      const subjId = q.subject;
+      const el = document.getElementById(containerId);
+      // Math 1 intentionally has NO extra helpers as requested!
+      if (subjId === "phy") {
+        el.innerHTML = `<button class="btn btn-sm" onclick="openModal('phyConstantsModal')">📋 หน้าปกค่าคงที่ A-Level (g = 9.8)</button>`;
+      } else if (subjId === "chem") {
+        el.innerHTML = `<button class="btn btn-sm" onclick="openModal('chemPeriodicModal')">⚛️ ตารางธาตุหน้าปกข้อสอบ</button>`;
+      } else if (subjId === "tpat1" && q.chapterIdx === 6) {
+        el.innerHTML = `<button class="btn btn-sm" onclick="openModal('tpatDataSuffModal')">ℹ️ ตัวเลือกมาตรฐาน Data Sufficiency</button>`;
+      } else {
+        el.innerHTML = "";
+      }
+    }
+
+    function renderPracticeQuestion() {
+      const q = pracQueue[pracIdx];
+      if (!q) return;
+      const subj = SUBJECTS[q.subject];
+
+      pracTimerSec = 0;
+      pracTimerRunning = true;
+      pracSelectedChoice = null;
+      pracStruckChoices = new Set();
+      document.getElementById("pracPauseBtn").textContent = "⏸️ หยุดเวลา (Space)";
+      updatePracticeTimerUI();
+
+      document.getElementById("pracCounterBadge").textContent = `${pracIdx + 1} / ${pracQueue.length}`;
+      renderSubjectExamCoverButtons("subjectExamCoverTools", q);
+
+      const sr = state.srMap[q.id] || { strikes: 0 };
+      const diffLabels = { 1: "Lv.1 พื้นฐาน", 2: "Lv.2 หลายคอนเซป", 3: "Lv.3 ผสมบท", 4: "Lv.4 ข้อสอบจริง" };
+      document.getElementById("pracMetaBadges").innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-800 text-white mono">${diffLabels[q.diff]}</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold" style="background:var(--accent-soft); color:var(--accent);">${subj.chapters[q.chapterIdx]}</span>
+        ${q.multi ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold" style="background:var(--amber-soft); color:var(--amber);">แนว ก. ข. ค.</span>` : ""}
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border mono" style="border-color:var(--border);">3-Strike: ${renderStrikeDots(sr.strikes)}</span>
+      `;
+
+      document.getElementById("pracPromptText").innerHTML = q.prompt;
+      document.getElementById("pracPromptImageWrap").innerHTML = q.probImg
+        ? `<img src="${q.probImg}" class="max-h-80 rounded-xl border cursor-zoom-in" onclick="zoomImage(this.src)">`
+        : "";
+
+      // Render Answer Input (MCQ with Strike-Through for Bio & TPAT1, or 6-Digit Grid-In)
+      const area = document.getElementById("pracAnswerInputArea");
+      if (q.format === "gridin") {
+        area.innerHTML = `
+          <div class="text-xs font-bold mb-1.5">กรอกรหัสคำตอบอัตนัย 6 หลัก (หลักพันถึงทศนิยม 2 ตำแหน่ง เช่น <span class="mono">0012.50</span>):</div>
+          ${buildGridInWidget("pracGridIn")}
+        `;
+      } else {
+        const allowStrike = q.subject === "bio" || q.subject === "tpat1";
+        area.innerHTML = q.choices.map((cText, i) => {
+          const num = String(i + 1);
+          return `
+            <div class="choice-row">
+              <button type="button" class="choice-btn" id="pracChoiceBtn_${num}" onclick="selectPracticeChoice('${num}')">
+                <span class="w-7 h-7 rounded-full border flex items-center justify-center font-bold text-xs mono shrink-0" style="border-color:var(--border);">${num}</span>
+                <span>${cText}</span>
+              </button>
+              ${allowStrike ? `<button type="button" class="strike-toggle-btn" id="pracStrikeBtn_${num}" onclick="togglePracticeStrike('${num}')" title="ขีดฆ่าตัวเลือกนี้">✂️</button>` : ""}
+            </div>`;
+        }).join("");
+      }
+
+      document.getElementById("pracSolutionPanel").classList.add("hidden");
+      document.getElementById("pracErrorTagBox").classList.add("hidden");
+      window.renderMath();
+    }
+
+    function buildGridInWidget(prefix) {
+      return `
+        <div class="gridin-box">
+          <input type="text" maxlength="1" inputmode="numeric" class="gridin-digit ${prefix}-d" oninput="advanceGridDigit(this)">
+          <input type="text" maxlength="1" inputmode="numeric" class="gridin-digit ${prefix}-d" oninput="advanceGridDigit(this)">
+          <input type="text" maxlength="1" inputmode="numeric" class="gridin-digit ${prefix}-d" oninput="advanceGridDigit(this)">
+          <input type="text" maxlength="1" inputmode="numeric" class="gridin-digit ${prefix}-d" oninput="advanceGridDigit(this)">
+          <span class="font-bold text-xl px-1 mono">.</span>
+          <input type="text" maxlength="1" inputmode="numeric" class="gridin-digit ${prefix}-d" oninput="advanceGridDigit(this)">
+          <input type="text" maxlength="1" inputmode="numeric" class="gridin-digit ${prefix}-d" oninput="advanceGridDigit(this)">
+        </div>`;
+    }
+
+    function advanceGridDigit(el) {
+      el.value = el.value.replace(/[^0-9]/g, "");
+      if (el.value && el.nextElementSibling) {
+        const next = el.nextElementSibling.tagName === "INPUT" ? el.nextElementSibling : el.nextElementSibling.nextElementSibling;
+        if (next && next.tagName === "INPUT") next.focus();
+      }
+    }
+
+    function readGridInValue(prefix) {
+      const inputs = Array.from(document.querySelectorAll(`.${prefix}-d`));
+      if (inputs.length < 6) return "";
+      const intPart = (inputs[0].value || "0") + (inputs[1].value || "0") + (inputs[2].value || "0") + (inputs[3].value || "0");
+      const decPart = (inputs[4].value || "0") + (inputs[5].value || "0");
+      if (inputs.every(inp => inp.value === "")) return "";
+      return `${parseInt(intPart, 10)}.${decPart}`;
+    }
+
+    function selectPracticeChoice(num) {
+      if (pracStruckChoices.has(num)) return;
+      pracSelectedChoice = num;
+      document.querySelectorAll("[id^='pracChoiceBtn_']").forEach(b => b.classList.remove("selected"));
+      const btn = document.getElementById(`pracChoiceBtn_${num}`);
+      if (btn) btn.classList.add("selected");
+    }
+
+    function togglePracticeStrike(num) {
+      const cBtn = document.getElementById(`pracChoiceBtn_${num}`);
+      const sBtn = document.getElementById(`pracStrikeBtn_${num}`);
+      if (pracStruckChoices.has(num)) {
+        pracStruckChoices.delete(num);
+        cBtn.classList.remove("struck");
+        sBtn.classList.remove("active");
+      } else {
+        pracStruckChoices.add(num);
+        cBtn.classList.add("struck");
+        cBtn.classList.remove("selected");
+        sBtn.classList.add("active");
+        if (pracSelectedChoice === num) pracSelectedChoice = null;
+      }
+    }
+
+    function checkPracticeAnswer() {
+      const q = pracQueue[pracIdx];
+      if (!q) return;
+      pracTimerRunning = false;
+      document.getElementById("pracPauseBtn").textContent = "▶️ เดินเวลาต่อ (Space)";
+
+      const userAns = q.format === "gridin" ? readGridInValue("pracGridIn") : (pracSelectedChoice || "");
+      const normUser = userAns.replace(/\s+/g, "");
+      const normAns = String(q.answer).replace(/\s+/g, "");
+      const isCorrect = normUser !== "" && (Number(normUser) === Number(normAns) || normUser === normAns);
+
+      if (q.format === "mcq") {
+        const rightBtn = document.getElementById(`pracChoiceBtn_${q.answer}`);
+        if (rightBtn) rightBtn.classList.add("correct-reveal");
+        if (pracSelectedChoice && pracSelectedChoice !== q.answer) {
+          const wrongBtn = document.getElementById(`pracChoiceBtn_${pracSelectedChoice}`);
+          if (wrongBtn) wrongBtn.classList.add("wrong-reveal");
+        }
+      }
+
+      const resHeader = document.getElementById("pracResultHeader");
+      if (!userAns) {
+        resHeader.innerHTML = `<span class="px-3 py-1 rounded-full text-xs font-bold" style="background:var(--amber-soft); color:var(--amber);">เฉลยที่ถูกต้อง: ${q.format === 'mcq' ? 'ข้อ ' + q.answer : q.answer}</span>`;
+      } else if (isCorrect) {
+        resHeader.innerHTML = `<span class="px-3 py-1 rounded-full text-xs font-bold" style="background:var(--emerald-soft); color:var(--emerald);">🎉 ถูกต้อง! (${userAns}) • ใช้เวลา ${formatMMSS(pracTimerSec)}</span>`;
+      } else {
+        resHeader.innerHTML = `<span class="px-3 py-1 rounded-full text-xs font-bold" style="background:var(--rose-soft); color:var(--rose);">❌ ตอบ ${userAns} (เฉลยคือ ${q.format === 'mcq' ? 'ข้อ ' + q.answer : q.answer})</span>`;
+      }
+
+      document.getElementById("pracSolutionText").innerHTML = q.solution;
+      document.getElementById("pracSolutionImgWrap").innerHTML = q.solImg
+        ? `<img src="${q.solImg}" class="max-h-80 rounded-xl border cursor-zoom-in" onclick="zoomImage(this.src)">`
+        : "";
+      document.getElementById("pracUnlockKeywordInput").value = q.keyword || "";
+
+      const sr = state.srMap[q.id] || { strikes: 0 };
+      document.getElementById("pracStrikeStatusText").textContent = renderStrikeDots(sr.strikes);
+      document.getElementById("pracSolutionPanel").classList.remove("hidden");
+      window.renderMath();
+    }
+
+    function saveQuestionKeyword(val) {
+      const q = pracQueue[pracIdx];
+      if (!q) return;
+      q.keyword = val;
+      saveAppState();
+    }
+
+    function selectPracticeErrorTag(tag, btnEl) {
+      pracSelectedErrorTag = tag;
+      document.querySelectorAll(".error-tag-btn").forEach(b => b.classList.remove("btn-rose"));
+      btnEl.classList.add("btn-rose");
+    }
+
+    function submitPracticeConfidence(outcome) {
+      const q = pracQueue[pracIdx];
+      const subj = SUBJECTS[q.subject];
+      const now = simNow();
+
+      // Update stats & daily heatmap
+      if (!state.statsMap[q.id]) state.statsMap[q.id] = { attempts: 0, correct: 0, totalSec: 0, lastPlayed: now };
+      state.statsMap[q.id].attempts += 1;
+      if (outcome !== "wrong") state.statsMap[q.id].correct += 1;
+      state.statsMap[q.id].totalSec += pracTimerSec;
+      state.statsMap[q.id].lastPlayed = now;
+
+      const dKey = todayISO();
+      state.dailyActivity[dKey] = (state.dailyActivity[dKey] || 0) + 1;
+
+      // 3-Strike Mastery Engine (1d -> 4d -> 10d)
+      const intervals = [1, 4, 10];
+      let sr = state.srMap[q.id] || { strikes: 0, stage: 0, nextDue: now, overtime: false };
+      const wasOvertime = pracTimerSec > subj.targetSec;
+
+      if (outcome === "confident") {
+        sr.strikes = Math.min(3, (sr.strikes || 0) + 1);
+        sr.overtime = wasOvertime;
+        if (sr.strikes >= 3) {
+          sr.nextDue = now + 30 * 86400000;
+          showToast("🟢🟢🟢 ปลดล็อก 3-Strike Mastery สำเร็จ!");
+        } else {
+          const days = intervals[sr.strikes - 1] || 1;
+          sr.nextDue = now + days * 86400000;
+          showToast(`✅ ชนะรอบที่ ${sr.strikes}/3! นัดทวนอีก ${days} วัน`);
+        }
+      } else if (outcome === "hesitant") {
+        sr.strikes = 0;
+        sr.overtime = true;
+        sr.nextDue = now + 86400000;
+        showToast("⚠️ รีเซ็ตเป็น ⚪⚪⚪ และนัดทวนพรุ่งนี้");
+      } else {
+        sr.strikes = 0;
+        sr.nextDue = now + 86400000;
+        state.errorTags[pracSelectedErrorTag] = (state.errorTags[pracSelectedErrorTag] || 0) + 1;
+        showToast("❌ บันทึกสาเหตุที่ผิด & ส่งเข้าคิวซ่อมพรุ่งนี้");
+      }
+
+      state.srMap[q.id] = sr;
+      saveAppState();
+      nextPracticeQ();
+    }
+
+    // Keyboard shortcuts for iPad Magic Keyboard
+    window.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      if (activeView === "practice") {
+        if (["1", "2", "3", "4", "5"].includes(e.key)) selectPracticeChoice(e.key);
+        if (e.code === "Space") { e.preventDefault(); togglePracticeTimer(); }
+        if (e.key === "Enter") checkPracticeAnswer();
+      }
+    });
+
+    // ==================== 8. VIEW 3: EXAM-DAY SIMULATOR (SINGLE & BACK-TO-BACK) ====================
+    let examState = {
+      active: false,
+      queueSubjects: [], // e.g., ["bio", "phy"] for Day 1
+      stageIdx: 0,
+      questions: [],
+      answers: {},
+      flags: {},
+      struck: {},
+      answerChanges: {}, // tracks second-guessing per question
+      currentIdx: 0,
+      remainingSec: 5400,
+      soundOn: true,
+      timerHandle: null,
+      stageReports: []
+    };
+
+    function updateExamLobby() {
+      const subj = SUBJECTS[state.activeSubject];
+      document.getElementById("examLobbyHeadline").textContent = `⏱️ จำลองสนามสอบจริง — วิชา${subj.name}`;
+      document.getElementById("examLobbySubtext").textContent = `โครงสร้างข้อสอบจริง: ${subj.examSpec}`;
+    }
+
+    function startSingleExam() {
+      examState.queueSubjects = [state.activeSubject];
+      examState.stageIdx = 0;
+      examState.stageReports = [];
+      launchExamStage();
+    }
+
+    function startBackToBackExam(dayNum) {
+      switchView("exam");
+      examState.queueSubjects = dayNum === 1 ? ["bio", "phy"] : ["math", "chem"];
+      examState.stageIdx = 0;
+      examState.stageReports = [];
+      launchExamStage();
+    }
+
+    function launchExamStage() {
+      const subjId = examState.queueSubjects[examState.stageIdx];
+      const subj = SUBJECTS[subjId];
+      const pool = state.questions.filter(q => q.subject === subjId);
+      const mcqPool = pool.filter(q => q.format === "mcq");
+      const gridPool = pool.filter(q => q.format === "gridin");
+
+      const built = [];
+      for (let i = 0; i < subj.totalQ; i++) {
+        const isGrid = i >= subj.mcqCount;
+        const srcList = isGrid && gridPool.length ? gridPool : (mcqPool.length ? mcqPool : pool);
+        const base = srcList[i % srcList.length];
+        let pts = 2.5;
+        if (subjId === "math" || subjId === "phy") pts = isGrid ? 5 : 3;
+        else if (subjId === "chem") pts = isGrid ? 5 : 2.5;
+        else if (subjId === "tpat1") pts = 100 / 45;
+
+        built.push({ ...base, examNo: i + 1, isGridPart: isGrid, points: pts });
+      }
+
+      examState.active = true;
+      examState.questions = built;
+      examState.answers = {};
+      examState.flags = {};
+      examState.struck = {};
+      examState.answerChanges = {};
+      examState.currentIdx = 0;
+      examState.remainingSec = subj.examMins * 60;
+
+      document.getElementById("examLobbyCard").classList.add("hidden");
+      document.getElementById("examReportCard").classList.add("hidden");
+      document.getElementById("examActiveBox").classList.remove("hidden");
+
+      const stageLabel = examState.queueSubjects.length > 1
+        ? `วิชาที่ ${examState.stageIdx + 1}/2: ${subj.short}`
+        : subj.short;
+      document.getElementById("examSubjectStageBadge").textContent = stageLabel;
+
+      if (examState.timerHandle) clearInterval(examState.timerHandle);
+      examState.timerHandle = setInterval(() => {
+        if (!examState.active) return;
+        examState.remainingSec--;
+        const clk = document.getElementById("examCountdownClock");
+        clk.textContent = `⏳ ${formatMMSS(Math.max(0, examState.remainingSec))}`;
+
+        // Proctor Alerts at 30m, 15m, 5m
+        if ([1800, 900, 300].includes(examState.remainingSec)) {
+          const mins = examState.remainingSec / 60;
+          const banner = document.getElementById("proctorAlertBanner");
+          banner.textContent = `📢 กรรมการคุมสอบ: เหลือเวลาทำข้อสอบอีก ${mins} นาทีสุดท้าย!`;
+          banner.classList.remove("hidden");
+          if (examState.soundOn) playGentleChime();
+          setTimeout(() => banner.classList.add("hidden"), 7000);
+        }
+
+        if (examState.remainingSec <= 0) finishCurrentExamStage();
+      }, 1000);
+
+      jumpExamQ(0);
+    }
+
+    function playGentleChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 528;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.6);
+      } catch (e) {}
+    }
+
+    function toggleExamSound() {
+      examState.soundOn = !examState.soundOn;
+      document.getElementById("examSoundToggleBtn").textContent = examState.soundOn ? "🔔 เสียงเตือน: เปิด" : "🔕 เสียงเตือน: ปิด";
+    }
+
+    function renderExamNavGrid() {
+      const grid = document.getElementById("examNavGrid");
+      grid.innerHTML = examState.questions.map((q, idx) => {
+        const hasAns = (examState.answers[idx] || "").trim() !== "";
+        const isFlag = Boolean(examState.flags[idx]);
+        const isCurr = idx === examState.currentIdx;
+        let bg = "var(--surface)";
+        let border = isCurr ? "var(--accent)" : "var(--border)";
+        if (isFlag) bg = "var(--amber-soft)";
+        else if (hasAns) bg = "var(--emerald-soft)";
+        return `
+          <button onclick="jumpExamQ(${idx})" class="py-1.5 rounded-lg text-xs font-bold mono border-2 relative"
+            style="background:${bg}; border-color:${border};">
+            ${q.examNo}${isFlag ? '🚩' : ''}
+          </button>`;
+      }).join("");
+    }
+
+    function jumpExamQ(idx) {
+      if (idx < 0 || idx >= examState.questions.length) return;
+      examState.currentIdx = idx;
+      const q = examState.questions[idx];
+      const subj = SUBJECTS[q.subject];
+
+      // Part-Split Pacing Guidance
+      if (subj.mcqCount < subj.totalQ) {
+        document.getElementById("examPartPacingBadge").textContent = q.isGridPart
+          ? "พาร์ท 2: อัตนัย 5 ข้อ (แนะนำแบ่งเวลา 25 นาทีท้าย)"
+          : `พาร์ท 1: ปรนัย ${subj.mcqCount} ข้อ (แนะนำ 65 นาทีแรก)`;
+      } else {
+        document.getElementById("examPartPacingBadge").textContent = `ปรนัย ${subj.totalQ} ข้อ (${subj.examMins} นาที)`;
+      }
+
+      document.getElementById("examQHeader").textContent = `ข้อที่ ${q.examNo} / ${examState.questions.length} (${q.points.toFixed(1)} คะแนน)`;
+      renderSubjectExamCoverButtons("examCoverPopupsRow", q);
+
+      const flagBtn = document.getElementById("examFlagBtn");
+      flagBtn.textContent = examState.flags[idx] ? "🚩 ปักธงข้ามไว้แล้ว" : "🚩 ปักธงข้าม";
+
+      document.getElementById("examQPrompt").innerHTML = q.prompt;
+      document.getElementById("examQImgWrap").innerHTML = q.probImg
+        ? `<img src="${q.probImg}" class="max-h-72 rounded-xl border cursor-zoom-in" onclick="zoomImage(this.src)">`
+        : "";
+
+      const widget = document.getElementById("examAnswerWidget");
+      if (q.isGridPart || q.format === "gridin") {
+        widget.innerHTML = `
+          <div class="text-xs font-bold mb-1.5">กรอกคำตอบอัตนัย 6 หลัก (____.__):</div>
+          <input type="text" id="examGridTextInput" class="!max-w-xs mono font-bold text-lg" placeholder="เช่น 12.50" value="${examState.answers[idx] || ''}" oninput="recordExamAnswer(${idx}, this.value)">
+        `;
+      } else {
+        const allowStrike = q.subject === "bio" || q.subject === "tpat1";
+        const struckSet = examState.struck[idx] || new Set();
+        const currAns = examState.answers[idx] || "";
+        widget.innerHTML = q.choices.map((cText, i) => {
+          const num = String(i + 1);
+          const isSel = currAns === num;
+          const isStruck = struckSet.has(num);
+          return `
+            <div class="choice-row">
+              <button type="button" class="choice-btn ${isSel ? 'selected' : ''} ${isStruck ? 'struck' : ''}" onclick="recordExamAnswer(${idx}, '${num}')">
+                <span class="w-7 h-7 rounded-full border flex items-center justify-center font-bold text-xs mono shrink-0" style="border-color:var(--border);">${num}</span>
+                <span>${cText}</span>
+              </button>
+              ${allowStrike ? `<button type="button" class="strike-toggle-btn ${isStruck ? 'active' : ''}" onclick="toggleExamStrike(${idx}, '${num}')">✂️</button>` : ""}
+            </div>`;
+        }).join("");
+      }
+
+      renderExamNavGrid();
+      window.renderMath();
+    }
+
+    function recordExamAnswer(idx, newVal) {
+      const prev = examState.answers[idx];
+      if (prev && prev !== newVal) {
+        if (!examState.answerChanges[idx]) examState.answerChanges[idx] = [];
+        examState.answerChanges[idx].push({ from: prev, to: newVal });
+      }
+      examState.answers[idx] = newVal;
+      if (examState.questions[idx].format === "mcq" && !examState.questions[idx].isGridPart) {
+        jumpExamQ(idx);
+      } else {
+        renderExamNavGrid();
+      }
+    }
+
+    function toggleExamStrike(idx, num) {
+      if (!examState.struck[idx]) examState.struck[idx] = new Set();
+      if (examState.struck[idx].has(num)) examState.struck[idx].delete(num);
+      else examState.struck[idx].add(num);
+      jumpExamQ(idx);
+    }
+
+    function toggleExamFlag() {
+      examState.flags[examState.currentIdx] = !examState.flags[examState.currentIdx];
+      jumpExamQ(examState.currentIdx);
+    }
+
+    function finishCurrentExamStage() {
+      examState.active = false;
+      if (examState.timerHandle) clearInterval(examState.timerHandle);
+
+      const subjId = examState.queueSubjects[examState.stageIdx];
+      const subj = SUBJECTS[subjId];
+      let score = 0, correct = 0, flaggedOmitted = 0;
+      let firstHalfRight = 0, firstHalfTotal = 0, secondHalfRight = 0, secondHalfTotal = 0;
+      let changedRightToWrong = 0, changedWrongToRight = 0;
+      const halfPoint = Math.floor(examState.questions.length / 2);
+
+      examState.questions.forEach((q, idx) => {
+        const uAns = (examState.answers[idx] || "").trim();
+        const isRight = uAns !== "" && (Number(uAns) === Number(q.answer) || uAns === String(q.answer));
+        if (isRight) {
+          score += q.points;
+          correct++;
+        } else if (uAns !== "") {
+          // Send missed questions into 3-Strike SR queue
+          state.srMap[q.id] = { strikes: 0, stage: 0, nextDue: simNow() + 86400000, overtime: false };
+        }
+        if (examState.flags[idx] && uAns === "") flaggedOmitted++;
+
+        if (idx < halfPoint) { firstHalfTotal++; if (isRight) firstHalfRight++; }
+        else { secondHalfTotal++; if (isRight) secondHalfRight++; }
+
+        // Second-Guessing Detector
+        const changes = examState.answerChanges[idx];
+        if (changes && changes.length) {
+          const initialAns = changes[0].from;
+          const initialWasRight = Number(initialAns) === Number(q.answer) || initialAns === String(q.answer);
+          if (initialWasRight && !isRight) changedRightToWrong++;
+          if (!initialWasRight && isRight) changedWrongToRight++;
+        }
+      });
+
+      saveAppState();
+
+      examState.stageReports.push({
+        subjName: subj.name,
+        score: Math.min(100, Math.round(score * 10) / 10),
+        correct,
+        total: examState.questions.length,
+        flaggedOmitted,
+        firstHalfPct: Math.round((firstHalfRight / Math.max(1, firstHalfTotal)) * 100),
+        secondHalfPct: Math.round((secondHalfRight / Math.max(1, secondHalfTotal)) * 100),
+        changedRightToWrong,
+        changedWrongToRight
+      });
+
+      // Check if Back-to-Back Day 1/2 has a 2nd subject queued
+      if (examState.stageIdx + 1 < examState.queueSubjects.length) {
+        examState.stageIdx++;
+        showToast(`✅ จบวิชาแรกแล้ว! กำลังเข้าสู่ ${SUBJECTS[examState.queueSubjects[examState.stageIdx]].name}`);
+        launchExamStage();
+        return;
+      }
+
+      renderExamDiagnosticReport();
+    }
+
+    function renderExamDiagnosticReport() {
+      document.getElementById("examActiveBox").classList.add("hidden");
+      document.getElementById("examReportCard").classList.remove("hidden");
+
+      const r0 = examState.stageReports[0];
+      document.getElementById("examReportSummaryCards").innerHTML = `
+        <div class="p-3.5 rounded-2xl border" style="background:var(--surface-alt); border-color:var(--border);">
+          <div class="text-xs" style="color:var(--muted);">คะแนนรวม (${r0.subjName})</div>
+          <div class="text-2xl font-bold mono mt-1" style="color:var(--accent);">${r0.score} / 100</div>
+        </div>
+        <div class="p-3.5 rounded-2xl border" style="background:var(--surface-alt); border-color:var(--border);">
+          <div class="text-xs" style="color:var(--muted);">ความแม่นยำครึ่งแรก vs ครึ่งหลัง</div>
+          <div class="text-lg font-bold mono mt-1">${r0.firstHalfPct}% &rarr; ${r0.secondHalfPct}%</div>
+        </div>
+        <div class="p-3.5 rounded-2xl border" style="background:var(--surface-alt); border-color:var(--border);">
+          <div class="text-xs" style="color:var(--muted);">ตัวจับเปลี่ยนช้อยส์ (Second-Guess)</div>
+          <div class="text-sm font-bold mt-1"><span style="color:var(--rose);">ถูก&rarr;ผิด ${r0.changedRightToWrong}</span> | <span style="color:var(--emerald);">ผิด&rarr;ถูก ${r0.changedWrongToRight}</span></div>
+        </div>
+        <div class="p-3.5 rounded-2xl border" style="background:var(--surface-alt); border-color:var(--border);">
+          <div class="text-xs" style="color:var(--muted);">ข้อที่ปักธงข้ามแล้วลืมตอบ</div>
+          <div class="text-2xl font-bold mono mt-1" style="color:${r0.flaggedOmitted ? 'var(--rose)' : 'var(--emerald)'};">${r0.flaggedOmitted} ข้อ</div>
+        </div>
+      `;
+
+      document.getElementById("examDiagnosticDetails").innerHTML = examState.stageReports.map((rep, i) => `
+        <div class="p-4 rounded-2xl border" style="background:var(--surface-alt); border-color:var(--border);">
+          <div class="font-bold text-base">วิชาที่ ${i + 1}: ${rep.subjName} — ได้ ${rep.score} / 100 คะแนน (${rep.correct}/${rep.total} ข้อ)</div>
+          <div class="text-xs mt-1" style="color:var(--muted);">
+            • พลังงานครึ่งหลัง (Stamina): ครึ่งแรกแม่น <b>${rep.firstHalfPct}%</b> เทียบกับครึ่งหลัง <b>${rep.secondHalfPct}%</b> ${rep.secondHalfPct < rep.firstHalfPct - 15 ? '⚠️ (สมาธิแผ่วช่วงท้าย ควรแบ่งพักสายตา 10 วิทุก 10 ข้อ)' : '✅ (รักษาระดับได้ดี)'}<br>
+            • การเปลี่ยนคำตอบ: เปลี่ยนจากถูกเป็นผิด <b>${rep.changedRightToWrong} ข้อ</b> • ปักธงข้ามแล้วปล่อยว่าง <b>${rep.flaggedOmitted} ข้อ</b>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function resetExamToLobby() {
+      document.getElementById("examReportCard").classList.add("hidden");
+      document.getElementById("examLobbyCard").classList.remove("hidden");
+    }
+
+    // ==================== 9. VIEW 4: REVIEW MODE & 1-PAGE CHEAT SHEETS ====================
+    function compressImageCanvas(file, callback, maxWidth = 1200) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL("image/jpeg", 0.72));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function loadReviewChapter() {
+      const subjId = state.activeSubject;
+      const chIdx = document.getElementById("reviewChapterSelect").value || "0";
+      const key = `${subjId}_${chIdx}`;
+      const sheet = state.cheatSheets[key] || { img: "", text: "" };
+
+      document.getElementById("reviewNotesTextarea").value = sheet.text || "";
+      renderCheatSheetPreview(sheet.img || "");
+      renderChapterTraps(key);
+    }
+
+    function renderCheatSheetPreview(imgUrl) {
+      const wrap = document.getElementById("cheatSheetPreviewWrap");
+      wrap.innerHTML = imgUrl
+        ? `<img src="${imgUrl}" class="max-h-96 w-full object-contain rounded-xl border cursor-zoom-in" style="border-color:var(--border);" onclick="zoomImage(this.src)">
+           <div class="flex gap-2 mt-2">
+             <button class="btn btn-sm btn-primary" onclick="zoomImage('${imgUrl}')">🔍 ขยายเต็มจอ</button>
+             <button class="btn btn-sm" style="color:var(--rose);" onclick="deleteCheatSheetImage()">🗑️ ลบรูปชีทสรุป</button>
+           </div>`
+        : "";
+    }
+
+    function handleCheatSheetUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      compressImageCanvas(file, (compressedUrl) => {
+        const key = `${state.activeSubject}_${document.getElementById("reviewChapterSelect").value || "0"}`;
+        if (!state.cheatSheets[key]) state.cheatSheets[key] = { img: "", text: "" };
+        state.cheatSheets[key].img = compressedUrl;
+        saveAppState();
+        renderCheatSheetPreview(compressedUrl);
+        showToast("📸 บีบอัดและบันทึกรูปชีทสรุป 1 แผ่นเรียบร้อย!");
+      });
+    }
+
+    function deleteCheatSheetImage() {
+      const key = `${state.activeSubject}_${document.getElementById("reviewChapterSelect").value || "0"}`;
+      if (state.cheatSheets[key]) state.cheatSheets[key].img = "";
+      saveAppState();
+      renderCheatSheetPreview("");
+    }
+
+    function saveReviewChapterNotes() {
+      const key = `${state.activeSubject}_${document.getElementById("reviewChapterSelect").value || "0"}`;
+      if (!state.cheatSheets[key]) state.cheatSheets[key] = { img: "", text: "" };
+      state.cheatSheets[key].text = document.getElementById("reviewNotesTextarea").value;
+      saveAppState();
+      showToast("💾 บันทึกโน้ตชีทสรุปประจำบทเรียบร้อย!");
+    }
+
+    function renderChapterTraps(key) {
+      const list = state.chapterTraps[key] || [];
+      document.getElementById("chapterTrapList").innerHTML = list.length
+        ? list.map((t, i) => `
+            <div class="flex items-center justify-between gap-2 p-2 rounded-lg border" style="background:var(--surface); border-color:var(--border);">
+              <span>• ${t}</span>
+              <button class="text-xs font-bold px-1.5" style="color:var(--rose);" onclick="removeChapterTrap('${key}', ${i})">✕</button>
+            </div>`).join("")
+        : `<div class="text-xs opacity-75">ยังไม่มีรายการจุดตายในบทนี้</div>`;
+    }
+
+    function addChapterTrap() {
+      const inp = document.getElementById("newChapterTrapInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      const key = `${state.activeSubject}_${document.getElementById("reviewChapterSelect").value || "0"}`;
+      if (!state.chapterTraps[key]) state.chapterTraps[key] = [];
+      state.chapterTraps[key].push(val);
+      inp.value = "";
+      saveAppState();
+      renderChapterTraps(key);
+      showToast("🚨 เพิ่มจุดตายเข้า Pre-Flight Check แล้ว!");
+    }
+
+    function removeChapterTrap(key, idx) {
+      state.chapterTraps[key].splice(idx, 1);
+      saveAppState();
+      renderChapterTraps(key);
+    }
+
+    // 5-Minute Quick Mental Flashcard Modal
+    let mentalCards = [];
+    let mentalIdx = 0;
+    let mentalSec = 15;
+    let mentalInterval = null;
+
+    function openMentalFlashcardModal() {
+      mentalCards = [];
+      Object.entries(state.chapterTraps).forEach(([key, traps]) => {
+        const [subjId, chIdx] = key.split("_");
+        const subj = SUBJECTS[subjId];
+        traps.forEach(t => {
+          mentalCards.push({
+            tag: `${subj.short} • ${subj.chapters[chIdx]}`,
+            front: `นึกในใจ 15 วินาที: จุดตายที่ต้องระวังที่สุดใน "${subj.chapters[chIdx]}" คืออะไร?`,
+            back: `🚨 ${t}`
+          });
+        });
+      });
+      state.questions.forEach(q => {
+        if (q.keyword) {
+          const subj = SUBJECTS[q.subject];
+          mentalCards.push({
+            tag: `${subj.short} • คีย์เวิร์ดปลดล็อก`,
+            front: q.prompt,
+            back: `🔑 ${q.keyword}`
+          });
+        }
+      });
+      mentalCards.sort(() => Math.random() - 0.5);
+      mentalIdx = 0;
+      openModal("mentalFlashcardModal");
+      renderMentalCard();
+    }
+
+    function renderMentalCard() {
+      if (!mentalCards.length) return;
+      const card = mentalCards[mentalIdx];
+      mentalSec = 15;
+      document.getElementById("mentalTimerBadge").textContent = "⏱️ 15s";
+      document.getElementById("mentalCardBody").innerHTML = `
+        <div class="text-xs font-bold mb-2" style="color:var(--accent);">${card.tag}</div>
+        <div class="text-base font-semibold">${card.front}</div>
+        <div id="mentalBackReveal" class="hidden mt-3 pt-3 border-t text-sm font-bold" style="border-color:var(--border); color:var(--emerald);">${card.back}</div>
+      `;
+      if (mentalInterval) clearInterval(mentalInterval);
+      mentalInterval = setInterval(() => {
+        mentalSec--;
+        document.getElementById("mentalTimerBadge").textContent = `⏱️ ${Math.max(0, mentalSec)}s`;
+        if (mentalSec <= 0) {
+          clearInterval(mentalInterval);
+          revealMentalCardAnswer();
+        }
+      }, 1000);
+      window.renderMath();
+    }
+
+    function revealMentalCardAnswer() {
+      const el = document.getElementById("mentalBackReveal");
+      if (el) el.classList.remove("hidden");
+    }
+
+    function nextMentalCard() {
+      mentalIdx = (mentalIdx + 1) % mentalCards.length;
+      renderMentalCard();
+    }
+
+    // ==================== 10. VIEW 5: 72-CHAPTER ANALYTICS & TCAS WEIGHT SIMULATOR ====================
+    function calculateSubjectProjectedScore(subjId) {
+      const subj = SUBJECTS[subjId];
+      const qs = state.questions.filter(q => q.subject === subjId);
+      let weightedSum = 0, weightTotal = 0;
+      qs.forEach(q => {
+        const st = state.statsMap[q.id];
+        const acc = st && st.attempts > 0 ? st.correct / st.attempts : 0.55;
+        // Weight Lv.3 & Lv.4 higher for realistic exam projection
+        const diffW = q.diff >= 3 ? 2.0 : 1.0;
+        weightedSum += acc * diffW;
+        weightTotal += diffW;
+      });
+      const avg = weightTotal ? (weightedSum / weightTotal) : 0.55;
+      const mid = Math.round(avg * 96);
+      return { low: Math.max(0, mid - 3), high: Math.min(100, mid + 3), mid };
+    }
+
+    function renderAnalyticsView() {
+      const subj = SUBJECTS[state.activeSubject];
+      document.getElementById("anaSubjectName").textContent = subj.name;
+      document.getElementById("subjTargetScoreInput").value = state.targetScores[subj.id] || 65;
+
+      // 1. TCAS Weight Simulator
+      const w = state.tcasWeights;
+      document.getElementById("tcasCutoffInput").value = w.cutoff || 56;
+      const subjKeys = ["tpat1", "math", "phy", "chem", "bio"];
+      document.getElementById("tcasWeightInputsRow").innerHTML = subjKeys.map(k => `
+        <div class="p-2.5 rounded-xl border" style="background:var(--surface-alt); border-color:var(--border);">
+          <div class="text-xs font-bold truncate">${SUBJECTS[k].short}</div>
+          <div class="flex items-center gap-1 mt-1">
+            <input type="number" class="!py-1 !px-2 mono font-bold text-xs tcas-w-inp" data-subj="${k}" value="${w[k] || 0}" min="0" max="100" onchange="saveTcasWeights()">
+            <span class="text-xs">%</span>
+          </div>
+        </div>
+      `).join("");
+
+      let compScore = 0, totalWeightPct = 0;
+      subjKeys.forEach(k => {
+        const pct = Number(w[k] || 0);
+        const proj = calculateSubjectProjectedScore(k).mid;
+        compScore += (proj * pct) / 100;
+        totalWeightPct += pct;
+      });
+      const cutoff = Number(w.cutoff || 56);
+      const diffCutoff = (compScore - cutoff).toFixed(2);
+      document.getElementById("tcasCompositeResultBox").innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>คะแนนรวมค่าน้ำหนักปัจจุบัน (${totalWeightPct}% เต็ม): <strong class="text-lg mono" style="color:var(--accent);">${compScore.toFixed(2)} / ${totalWeightPct}</strong></div>
+          <div class="font-bold" style="color:${Number(diffCutoff) >= 0 ? 'var(--emerald)' : 'var(--rose)'};">
+            ${Number(diffCutoff) >= 0 ? `🎉 สูงกว่าเส้นเป้า +${diffCutoff} คะแนน` : `📈 ยังขาดอีก ${Math.abs(Number(diffCutoff)).toFixed(2)} คะแนนจะถึงเป้า ${cutoff}`}
+          </div>
+        </div>
+      `;
+
+      // 2. Subject Projected Score & Bio Multi-Statement Stat
+      const proj = calculateSubjectProjectedScore(subj.id);
+      const target = Number(state.targetScores[subj.id] || 65);
+      const gap = target - proj.mid;
+      document.getElementById("projectedScoreBox").innerHTML = `
+        <div class="text-base font-bold">คาดการณ์วันสอบจริง: <span class="mono text-xl">${proj.low} – ${proj.high} / 100</span></div>
+        <div class="text-xs mt-1">${gap <= 0 ? `✅ ถึงเป้า ${target} คะแนนแล้ว รักษาความสม่ำเสมอและเคลียร์คิว 3-Strike` : `🎯 ขาดอีก <b>+${gap} คะแนน</b> จะถึงเป้า ${target} (แนะนำเก็บเพิ่มจากบท ROI สีแดงด้านล่าง)`}</div>
+      `;
+
+      const bioMultiBox = document.getElementById("bioMultiStatementStatBox");
+      if (subj.id === "bio") {
+        const multiQs = state.questions.filter(q => q.subject === "bio" && q.multi);
+        let mAtt = 0, mCor = 0;
+        multiQs.forEach(q => { const s = state.statsMap[q.id]; if (s) { mAtt += s.attempts; mCor += s.correct; } });
+        const mAcc = mAtt ? Math.round((mCor / mAtt) * 100) : 50;
+        bioMultiBox.classList.remove("hidden");
+        bioMultiBox.innerHTML = `🧬 <b>สถิติเฉพาะแนว "ก. ข. ค. ข้อใดถูกต้อง":</b> แม่นยำ <b>${mAcc}%</b> (${mCor}/${Math.max(1, mAtt)} ครั้ง) — แนะนำใช้ปุ่มตัดช้อยส์ ✂️ เช็กทีละข้อความ`;
+      } else {
+        bioMultiBox.classList.add("hidden");
+      }
+
+      // 3. Score Leak Breakdown
+      const et = state.errorTags;
+      const overtimeCnt = state.questions.filter(q => state.srMap[q.id]?.overtime).length;
+      const leaks = [
+        { label: "1. ลืมสูตร / จำเนื้อหาสลับ", pts: (et.forget || 0) * 3, color: "#1D4ED8" },
+        { label: "2. คิดเลข / ดุลสมการสะเพร่า", pts: (et.careless || 0) * 3, color: "#D97706" },
+        { label: "3. โดนคำลวง / ตีความผิด", pts: (et.trapped || 0) * 3, color: "#BE123C" },
+        { label: "4. ทำเกินเกณฑ์เวลา (เสี่ยงทำไม่ทัน)", pts: overtimeCnt * 2.5, color: "#7C3AED" }
+      ];
+      document.getElementById("scoreLeakBars").innerHTML = leaks.map(l => `
+        <div>
+          <div class="flex justify-between text-xs font-semibold">
+            <span>${l.label}</span>
+            <span class="mono" style="color:var(--rose);">-${l.pts} คะแนน</span>
+          </div>
+          <div class="h-2 rounded-full mt-1 overflow-hidden" style="background:var(--surface-alt);">
+            <div class="h-full rounded-full" style="width:${Math.min(100, l.pts * 4)}%; background:${l.color};"></div>
+          </div>
+        </div>
+      `).join("");
+
+      // 4. 72-Chapter Mastery Matrix Table
+      const now = simNow();
+      const tbody = document.getElementById("chapterMasteryTableBody");
+      tbody.innerHTML = subj.chapters.map((chName, chIdx) => {
+        const chQs = state.questions.filter(q => q.subject === subj.id && q.chapterIdx === chIdx);
+        let att = 0, cor = 0, secSum = 0, lastPlayed = 0;
+        const diffAcc = { 1: "-", 2: "-", 3: "-", 4: "-" };
+
+        [1, 2, 3, 4].forEach(d => {
+          const dQs = chQs.filter(q => q.diff === d);
+          let da = 0, dc = 0;
+          dQs.forEach(q => {
+            const s = state.statsMap[q.id];
+            if (s) { da += s.attempts; dc += s.correct; }
+          });
+          if (da > 0) diffAcc[d] = `${Math.round((dc / da) * 100)}%`;
+        });
+
+        chQs.forEach(q => {
+          const s = state.statsMap[q.id];
+          if (s) {
+            att += s.attempts;
+            cor += s.correct;
+            secSum += s.totalSec;
+            if (s.lastPlayed > lastPlayed) lastPlayed = s.lastPlayed;
+          }
+        });
+
+        const accPct = att ? Math.round((cor / att) * 100) : 0;
+        const avgSec = att ? Math.round(secSum / att) : 0;
+        const daysIdle = lastPlayed ? Math.floor((now - lastPlayed) / 86400000) : 99;
+        const freshness = lastPlayed === 0 ? 40 : Math.max(10, 100 - daysIdle * 10);
+        const isRusty = freshness <= 30;
+
+        // ROI Tag
+        const weight = subj.weights[chIdx] || 2;
+        let roiTag = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="background:var(--emerald-soft); color:var(--emerald);">🛡️ บทฐานที่มั่น</span>`;
+        if (weight >= 2 && accPct < 65) {
+          roiTag = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="background:var(--rose-soft); color:var(--rose);">🔥 บททำเงินด่วน</span>`;
+        } else if (weight === 1 && accPct < 50 && att > 0) {
+          roiTag = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="background:var(--surface-alt); color:var(--muted);">🧊 บทตัดใจ</span>`;
+        }
+
+        return `
+          <tr class="border-b" style="border-color:var(--border);">
+            <td class="py-2.5 px-2 font-semibold">${chName} <span class="text-[11px] font-normal" style="color:var(--muted);">(${chQs.length} ข้อ)</span></td>
+            <td class="py-2.5 px-2 text-center font-bold mono" style="color:${accPct >= 75 ? 'var(--emerald)' : (att ? 'var(--amber)' : 'var(--muted)')};">${att ? accPct + '%' : 'ยังไม่เริ่ม'}</td>
+            <td class="py-2.5 px-2 text-center mono text-xs">${att ? formatMMSS(avgSec) : '-'}</td>
+            <td class="py-2.5 px-2 mono text-[11px]">
+              Lv1:<b>${diffAcc[1]}</b> • Lv2:<b>${diffAcc[2]}</b> • Lv3:<b>${diffAcc[3]}</b> • Lv4:<b>${diffAcc[4]}</b>
+            </td>
+            <td class="py-2.5 px-2">
+              <div class="w-20 h-2 rounded-full overflow-hidden" style="background:var(--surface-alt);">
+                <div class="h-full" style="width:${freshness}%; background:${isRusty ? '#D97706' : '#059669'};"></div>
+              </div>
+              <div class="text-[10px] mt-0.5" style="color:${isRusty ? 'var(--amber)' : 'var(--muted)'};">${lastPlayed === 0 ? 'ยังไม่เคยทำ' : (isRusty ? `สนิมเกาะ (${daysIdle}d)` : 'สดใหม่')}</div>
+            </td>
+            <td class="py-2.5 px-2">
+              <div class="flex flex-wrap items-center gap-1">
+                ${roiTag}
+                <button class="btn btn-sm !py-0.5 !px-2 text-[11px]" onclick="drillChapterDiff(${chIdx}, '1')">ซ้อม Lv.1</button>
+                <button class="btn btn-sm !py-0.5 !px-2 text-[11px]" onclick="drillChapterDiff(${chIdx}, '4')">ซ้อม Lv.4</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    function drillChapterDiff(chIdx, diff) {
+      switchView("practice");
+      document.getElementById("pracChapterFilter").value = String(chIdx);
+      document.getElementById("pracDiffFilter").value = diff;
+      applyPracticeFilters(true);
+    }
+
+    function updateSubjectTargetScore(val) {
+      state.targetScores[state.activeSubject] = Number(val) || 65;
+      saveAppState();
+      renderAnalyticsView();
+    }
+
+    function saveTcasWeights() {
+      document.querySelectorAll(".tcas-w-inp").forEach(inp => {
+        state.tcasWeights[inp.dataset.subj] = Number(inp.value) || 0;
+      });
+      state.tcasWeights.cutoff = Number(document.getElementById("tcasCutoffInput").value) || 56;
+      saveAppState();
+      renderAnalyticsView();
+    }
+
+    // ==================== 11. QUICK PASTE QUESTION MODAL ====================
+    let qaProbImgData = "";
+    let qaSolImgData = "";
+
+    function openQuickAddModal() {
+      qaProbImgData = "";
+      qaSolImgData = "";
+      document.getElementById("qaProbImgPreview").innerHTML = "";
+      document.getElementById("qaSolImgPreview").innerHTML = "";
+      document.getElementById("qaPromptInput").value = "";
+      document.getElementById("qaSolutionInput").value = "";
+      document.getElementById("qaKeywordInput").value = "";
+      document.getElementById("qaAnswerInput").value = "";
+
+      const subjSel = document.getElementById("qaSubjectSelect");
+      subjSel.innerHTML = Object.values(SUBJECTS).map(s => `<option value="${s.id}" ${s.id === state.activeSubject ? 'selected' : ''}>${s.short}</option>`).join("");
+      populateQuickAddChapters();
+      openModal("quickAddModal");
+    }
+
+    function populateQuickAddChapters() {
+      const subjId = document.getElementById("qaSubjectSelect").value;
+      const subj = SUBJECTS[subjId];
+      document.getElementById("qaChapterSelect").innerHTML = subj.chapters.map((c, i) => `<option value="${i}">${c}</option>`).join("");
+    }
+
+    function toggleQaFormatPlaceholder() {
+      const fmt = document.getElementById("qaFormatSelect").value;
+      document.getElementById("qaAnswerInput").placeholder = fmt === "gridin" ? "เช่น 12.50" : "เช่น 1, 2, 3, 4 หรือ 5";
+    }
+
+    function handleQaImageFile(event, target) {
+      const file = event.target.files[0];
+      if (!file) return;
+      compressImageCanvas(file, (url) => {
+        if (target === "prob") {
+          qaProbImgData = url;
+          document.getElementById("qaProbImgPreview").innerHTML = `<img src="${url}" class="max-h-40 rounded-lg border">`;
+        } else {
+          qaSolImgData = url;
+          document.getElementById("qaSolImgPreview").innerHTML = `<img src="${url}" class="max-h-40 rounded-lg border">`;
+        }
+      }, 1000);
+    }
+
+    // Global Clipboard Paste Support for Quick Add & 1-Page Cheat Sheets
+    window.addEventListener("paste", (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith("image/")) {
+          const file = item.getAsFile();
+          if (document.getElementById("quickAddModal").classList.contains("open")) {
+            compressImageCanvas(file, (url) => {
+              qaProbImgData = url;
+              document.getElementById("qaProbImgPreview").innerHTML = `<img src="${url}" class="max-h-40 rounded-lg border">`;
+              showToast("📋 วางรูปภาพโจทย์จากคลิปบอร์ดแล้ว!");
+            }, 1000);
+          } else if (activeView === "review") {
+            compressImageCanvas(file, (url) => {
+              const key = `${state.activeSubject}_${document.getElementById("reviewChapterSelect").value || "0"}`;
+              if (!state.cheatSheets[key]) state.cheatSheets[key] = { img: "", text: "" };
+              state.cheatSheets[key].img = url;
+              saveAppState();
+              renderCheatSheetPreview(url);
+              showToast("📋 วางรูปชีทสรุป 1 แผ่นจากคลิปบอร์ดแล้ว!");
+            }, 1200);
+          }
+          break;
+        }
+      }
+    });
+
+    function saveQuickAddQuestion() {
+      const subject = document.getElementById("qaSubjectSelect").value;
+      const chapterIdx = Number(document.getElementById("qaChapterSelect").value);
+      const diff = Number(document.getElementById("qaDiffSelect").value);
+      const format = document.getElementById("qaFormatSelect").value;
+      const answer = document.getElementById("qaAnswerInput").value.trim() || "1";
+      const multi = document.getElementById("qaMultiStatementCheck").checked;
+      const prompt = document.getElementById("qaPromptInput").value.trim() || "(ดูโจทย์จากรูปภาพประกอบด้านล่าง)";
+      const solution = document.getElementById("qaSolutionInput").value.trim() || `เฉลยที่ถูกต้องคือ ${answer}`;
+      const keyword = document.getElementById("qaKeywordInput").value.trim();
+
+      const newQ = {
+        id: "q_" + Date.now(),
+        subject, chapterIdx, diff, format, multi,
+        prompt,
+        choices: format === "mcq" ? ["ตัวเลือก 1", "ตัวเลือก 2", "ตัวเลือก 3", "ตัวเลือก 4", "ตัวเลือก 5"] : [],
+        answer, solution, keyword,
+        probImg: qaProbImgData,
+        solImg: qaSolImgData
+      };
+
+      state.questions.unshift(newQ);
+      saveAppState();
+      closeModal("quickAddModal");
+      showToast("✅ เพิ่มโจทย์ใหม่เข้าคลังเรียบร้อย!");
+      if (activeView === "practice") applyPracticeFilters(false);
+    }
+
+    // ==================== 12. MODALS & INITIALIZATION ====================
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function zoomImage(src) {
+      document.getElementById("zoomedImgTarget").src = src;
+      openModal("imageZoomModal");
+    }
+
+    function buildPeriodicTableGrid() {
+      const container = document.getElementById("periodicTableContainer");
+      const grid = Array.from({ length: 6 }, () => Array(18).fill(null));
+      PERIODIC_ELEMENTS.forEach(([num, sym, mass, r, c]) => {
+        grid[r - 1][c - 1] = { num, sym, mass };
+      });
+      let html = "";
+      for (let r = 0; r < 6; r++) {
+        for (let c = 0; c < 18; c++) {
+          const el = grid[r][c];
+          html += el
+            ? `<div class="pt-cell"><div class="num mono">${el.num}</div><div class="sym">${el.sym}</div><div class="mass mono">${el.mass}</div></div>`
+            : `<div></div>`;
+        }
+      }
+      container.innerHTML = html;
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadAppState();
+      renderHeaderCountdowns();
+      renderSubjectTabs();
+      populateSubjectDropdowns();
+      buildPeriodicTableGrid();
+      switchView("dashboard");
+      setTimeout(window.renderMath, 300);
+    });
+  </script>
+</body>
+</html>
