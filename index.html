@@ -3162,17 +3162,35 @@
       URL.revokeObjectURL(url);
     }
 
-    // ==================== 14. INITIALIZE APP ON WINDOW LOAD ====================
-    window.addEventListener("DOMContentLoaded", () => {
-      const savedTheme = localStorage.getItem("SciMathVault_Theme");
-      if (savedTheme === "dark") {
-        document.documentElement.setAttribute("data-theme", "dark");
-        document.getElementById("themeToggleBtn").textContent = "☀️ โหมดสว่าง";
-      }
-      renderTopSubjectNav();
-      renderHomeHub();
-      initFirebaseFromStoredConfig();
+    // ==================== 14. INITIALIZE APP & AUTO KATEX RENDERER ====================
+function renderAllMath(rootEl = document.body) {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(rootEl, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false
     });
-  </script>
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const savedTheme = localStorage.getItem("SciMathVault_Theme");
+  if (savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.getElementById("themeToggleBtn").textContent = "☀️ โหมดสว่าง";
+  }
+  renderTopSubjectNav();
+  renderHomeHub();
+  initFirebaseFromStoredConfig();
+  renderAllMath();
+
+  const mathObserver = new MutationObserver(() => {
+    clearTimeout(window._katexTimer);
+    window._katexTimer = setTimeout(() => renderAllMath(), 80);
+  });
+  mathObserver.observe(document.body, { childList: true, subtree: true });
+});
 </body>
 </html>
