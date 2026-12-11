@@ -1,0 +1,3385 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SciMathVault" />
+  <title>SciMathVault — A-Level & TPAT 1 Mastery Studio</title>
+
+  <!-- Fonts & KaTeX for authentic Thai IPST / A-Level Exam Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'IBM Plex Sans Thai', 'Sarabun', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+    .exam-font { font-family: 'Sarabun', 'IBM Plex Sans Thai', serif; font-size: 1.04rem; line-height: 1.7; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    .container { max-width: 1300px; margin: 0 auto; padding: 0 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+    .surface-alt {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+    }
+
+    /* Buttons & Inputs (Touch-optimized >= 42px) */
+    .btn {
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s, background-color 0.15s;
+      user-select: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 0.8rem; border-radius: 10px; }
+    .btn-primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .btn-emerald { background: #059669; border-color: #059669; color: #fff; }
+    .btn-amber { background: #d97706; border-color: #d97706; color: #fff; }
+    .btn-rose { background: #e11d48; border-color: #e11d48; color: #fff; }
+    .btn-violet { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+    .btn-soft-amber { background: var(--amber-soft); border-color: #fcd34d; color: var(--amber); }
+    .btn-soft-emerald { background: var(--emerald-soft); border-color: #6ee7b7; color: var(--emerald); }
+    .btn-soft-rose { background: var(--rose-soft); border-color: #fda4af; color: var(--rose); }
+    .btn-soft-blue { background: var(--accent-soft); border-color: #93c5fd; color: var(--accent); }
+
+    input[type="text"], input[type="number"], input[type="password"], input[type="date"], select, textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: -1px;
+    }
+
+    /* Sticky Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 0;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #1d4ed8, #4f46e5);
+      color: #fff; font-weight: 700; font-size: 1.3rem;
+      display: grid; place-items: center;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .stat-pill {
+      padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-alt);
+      font-size: 0.76rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+
+    /* Sandbox Banner */
+    .sandbox-banner {
+      background: linear-gradient(90deg, #fef3c7, #fde68a);
+      border-bottom: 1px solid #f59e0b;
+      color: #78350f;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Desktop/iPad Top Navigation Bar */
+    .desktop-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+      scrollbar-width: none;
+    }
+    .desktop-nav::-webkit-scrollbar { display: none; }
+    .nav-btn { white-space: nowrap; flex-shrink: 0; }
+    .nav-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* iPhone Pocket Mode Bottom Navigation */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 45;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      box-shadow: 0 -2px 12px rgba(15,23,42,0.08);
+    }
+    .mob-nav-item {
+      border: none; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 0.68rem; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 4px 2px; border-radius: 10px; cursor: pointer;
+    }
+    .mob-nav-item.active { color: var(--accent); background: var(--accent-soft); }
+    @media (max-width: 720px) {
+      .desktop-nav { display: none; }
+      .mobile-bottom-nav { display: grid; }
+    }
+
+    /* Subject Pills */
+    .subject-pills {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 680px) {
+      .subject-pills { grid-template-columns: repeat(3, 1fr); }
+    }
+    .subj-pill {
+      min-height: 40px; padding: 6px 8px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--surface);
+      color: var(--text); font-weight: 700; font-size: 0.84rem;
+      cursor: pointer; text-align: center;
+    }
+    .subj-pill.active {
+      background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+    }
+
+    /* 2-Column iPad Study Workspace */
+    .ipad-two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(310px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .ipad-two-col { grid-template-columns: 1fr; }
+    }
+    .sticky-right-vault {
+      position: sticky;
+      top: 118px;
+      max-height: calc(100vh - 135px);
+      overflow-y: auto;
+    }
+    @media (max-width: 880px) {
+      .sticky-right-vault { position: static; max-height: none; }
+    }
+
+    /* Chapter Card */
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .chapter-actions { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 8px; margin-top: 10px; }
+
+    /* Progress Bars */
+    .prog-track {
+      width: 100%; height: 8px; border-radius: 999px;
+      background: #e2e8f0; overflow: hidden;
+    }
+    .prog-fill { height: 100%; border-radius: 999px; transition: width 0.3s; }
+
+    /* IMAGE OCCLUSION PRO (100% Opaque Closed / Ultra-Thin 1px Border Open) */
+    .occlusion-stage {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      user-select: none;
+      touch-action: none;
+      background: #fff;
+    }
+    .occlusion-stage img {
+      display: block;
+      max-width: 100%;
+      max-height: 400px;
+      pointer-events: none;
+    }
+    .occ-box {
+      position: absolute;
+      background: #be123c; /* 100% solid opaque cover */
+      opacity: 1;
+      border: 1.5px solid #ffffff;
+      border-radius: 5px;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.28);
+      transition: background-color 0.14s, border-color 0.14s;
+    }
+    .occ-box.game-occ {
+      background: #1d4ed8; /* 100% solid opaque cover */
+    }
+    .occ-box.revealed {
+      background: rgba(255, 255, 255, 0.03) !important; /* Ultra-transparent when opened */
+      border: 1px solid rgba(5, 150, 105, 0.55) !important; /* Thin 1px solid border, NO dashed lines */
+      color: transparent !important;
+      box-shadow: none !important;
+    }
+
+    /* MCQ Choices & Strike-Through */
+    .choice-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .choice-btn {
+      flex: 1; min-height: 46px; padding: 10px 14px;
+      border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--surface); color: var(--text);
+      text-align: left; font-size: 0.96rem; cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .choice-btn.selected { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+    .choice-btn.struck { opacity: 0.4; text-decoration: line-through; background: var(--surface-alt); }
+    .choice-btn.correct { border-color: #059669; background: var(--emerald-soft); }
+    .choice-btn.wrong { border-color: #e11d48; background: var(--rose-soft); }
+    .strike-btn {
+      width: 46px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--muted);
+      font-weight: 700; cursor: pointer; flex-shrink: 0;
+    }
+    .strike-btn.active { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+
+    /* 6-Digit Grid-In Input */
+    .gridin-wrap {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 10px 14px; border-radius: 14px;
+      border: 1.5px solid var(--border); background: var(--surface-alt);
+    }
+    .gridin-digit {
+      width: 42px !important; height: 48px !important; padding: 0 !important;
+      text-align: center; font-family: 'JetBrains Mono', monospace;
+      font-size: 1.3rem !important; font-weight: 700;
+    }
+
+    /* Split OMR */
+    .split-omr-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; }
+    @media (max-width: 820px) { .split-omr-grid { grid-template-columns: 1fr; } }
+    .omr-bubble {
+      width: 36px; height: 36px; border-radius: 999px;
+      border: 1.5px solid var(--border); background: var(--surface);
+      color: var(--text); font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .omr-bubble.selected { background: #0f172a; border-color: #0f172a; color: #fff; }
+
+    /* Mini-Games */
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .match-tile {
+      min-height: 52px; padding: 10px 12px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--surface);
+      font-size: 0.86rem; font-weight: 600; cursor: pointer; text-align: center;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .match-tile.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .match-tile.matched { border-color: #059669; background: var(--emerald-soft); color: var(--emerald); opacity: 0.55; pointer-events: none; }
+    .match-tile.wrong { border-color: #e11d48; background: var(--rose-soft); }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(3px);
+      display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; max-width: 780px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 18px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+    }
+    .toast-box {
+      position: fixed; bottom: 76px; right: 16px; z-index: 80;
+      display: flex; flex-direction: column; gap: 6px; pointer-events: none;
+    }
+    .toast-msg {
+      background: #0f172a; color: #fff; padding: 10px 14px;
+      border-radius: 12px; font-size: 0.84rem; font-weight: 600;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+    .sync-dot {
+      width: 9px; height: 9px; border-radius: 999px;
+      background: #f59e0b; display: inline-block;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border-soft); text-align: left; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <div id="toastBox" class="toast-box"></div>
+
+  <!-- Sandbox Mode Top Alert Banner -->
+  <div id="sandboxTopBanner" class="sandbox-banner hidden">
+    <span>🧪 คุณกำลังอยู่ใน "โหมดทดลองเล่น (Sandbox)" — สถิติและการแก้ไขทั้งหมดจะไม่กระทบข้อมูลจริง</span>
+    <div style="display:flex; gap:6px;">
+      <button class="btn btn-sm" onclick="resetSandboxData()">🔄 รีเซ็ตข้อมูลทดลอง</button>
+      <button class="btn btn-primary btn-sm" onclick="toggleSandboxMode(false)">กลับสู่ข้อมูลจริง</button>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-wrap" onclick="switchView('home')">
+          <div class="brand-icon mono">∑</div>
+          <div>
+            <div style="font-weight:700; font-size:1.05rem; line-height:1.15;">SciMathVault <span style="font-size:0.72rem; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:999px;">5 วิชา • 72 บท</span></div>
+            <div style="font-size:0.74rem; color:var(--muted);">A-Level &amp; TPAT 1 Mastery Studio</div>
+          </div>
+        </div>
+
+        <div class="pill-row">
+          <div class="stat-pill">📅 A-Level: <strong id="alevelCountdown" class="mono" style="color:var(--accent);">-- วัน</strong></div>
+          <div class="stat-pill">
+            🧠 TPAT 1:
+            <input type="date" id="tpatDateInput" style="width:auto; min-height:24px; padding:0 4px; border:none; background:transparent; font-size:0.76rem; font-weight:700;" class="mono" onchange="updateTpatDate(this.value)">
+            <strong id="tpatCountdown" class="mono" style="color:var(--amber);">-- วัน</strong>
+          </div>
+
+          <!-- Real Data vs Sandbox Switcher -->
+          <button class="btn btn-sm" id="envModeToggleBtn" onclick="toggleSandboxMode()">📚 ข้อมูลจริงของฉัน</button>
+
+          <!-- Smart Hybrid Cloud Sync (6-Digit PIN) -->
+          <button class="btn btn-sm btn-soft-blue" id="cloudSyncBtn" onclick="openCloudSyncModal()">
+            ☁️ ซิงค์ข้อมูล <span id="syncReminderDot" class="sync-dot hidden"></span>
+          </button>
+
+          <!-- Quick Snap Question for iPhone/iPad -->
+          <button class="btn btn-sm" onclick="openImportModal('snap')">📸 ถ่ายรูปเก็บโจทย์</button>
+        </div>
+      </div>
+
+      <!-- Desktop / iPad Top Nav -->
+      <nav class="desktop-nav" id="desktopNavBar">
+        <button class="btn btn-sm nav-btn" data-view="home" onclick="switchView('home')">🏠 หน้าหลัก &amp; ภารกิจวันนี้</button>
+        <button class="btn btn-sm nav-btn" data-view="study" onclick="switchView('study')">🗺️ แผนที่บทเรียน &amp; คลังจุดตาย</button>
+        <button class="btn btn-sm nav-btn" data-view="practice" onclick="switchView('practice')">🎯 ฝึกทำโจทย์</button>
+        <button class="btn btn-sm nav-btn" data-view="mock" onclick="switchView('mock')">📝 Mock Test &amp; พัฒนาการ</button>
+        <button class="btn btn-sm nav-btn" data-view="chemGame" onclick="switchView('chemGame')">🧪 เกมทวนเคมี</button>
+        <button class="btn btn-sm nav-btn" data-view="bioGame" onclick="switchView('bioGame')">🧬 เกมทวนชีววิทยา</button>
+        <button class="btn btn-sm nav-btn" onclick="openImportModal('batch')">📥 นำเข้า / แชร์ข้อสอบ</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- iPhone Pocket Mode Bottom Navigation -->
+  <nav class="mobile-bottom-nav" id="mobileNavBar">
+    <button class="mob-nav-item" data-view="home" onclick="switchView('home')"><span>🏠</span><span>หน้าหลัก</span></button>
+    <button class="mob-nav-item" data-view="study" onclick="switchView('study')"><span>🗺️</span><span>บทเรียน/จุดตาย</span></button>
+    <button class="mob-nav-item" data-view="practice" onclick="switchView('practice')"><span>🎯</span><span>ฝึกโจทย์</span></button>
+    <button class="mob-nav-item" data-view="chemGame" onclick="switchView('chemGame')"><span>🧪</span><span>เกมเคมี</span></button>
+    <button class="mob-nav-item" data-view="bioGame" onclick="switchView('bioGame')"><span>🧬</span><span>เกมชีวะ</span></button>
+  </nav>
+
+  <main class="container" style="margin-top:14px;">
+
+    <!-- ==================== VIEW 1: HOME HUB & DAILY MISSIONS ==================== -->
+    <section id="view-home" class="view-section">
+      <!-- Today's Missions Banner -->
+      <div class="card" style="padding:16px 18px; margin-bottom:14px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <div>
+            <span style="font-size:0.72rem; font-weight:700; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:999px;">TODAY'S MISSION HUB</span>
+            <h2 style="margin:4px 0 0; font-size:1.15rem;">👋 ภารกิจแนะนำประจำวันนี้ (เลือกทำตามภารกิจ หรือเลือกวิชาด้านล่างได้เลย)</h2>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="switchView('mock')">📝 เข้าสนามสอบ Mock Test</button>
+            <button class="btn btn-sm" onclick="openImportModal('share')">📤 แชร์ชุดข้อสอบให้เพื่อน</button>
+          </div>
+        </div>
+        <div id="homeMissionCards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px;"></div>
+      </div>
+
+      <!-- Subject Quick Jump + Level Progress (Lv.1 - Lv.4 Coverage & Mastery) -->
+      <div class="card" style="padding:16px 18px; margin-bottom:14px;">
+        <h3 style="margin:0 0 4px; font-size:1.05rem;">📊 ความก้าวหน้าแต่ละวิชา แยกระดับโจทย์ (Lv.1 – Lv.4)</h3>
+        <div style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">แสดงทั้ง <b>% ความครบถ้วน (Coverage)</b> และ <b>% ความแม่นยำ (Mastery)</b> ของแต่ละระดับ แตะที่การ์ดวิชาเพื่อเข้าสู่บทเรียนทันที</div>
+        <div id="homeSubjectProgressGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:12px;"></div>
+      </div>
+
+      <!-- Strengths vs. Weaknesses Matrix -->
+      <div class="card" style="padding:16px 18px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <div>
+            <h3 style="margin:0; font-size:1.05rem;">⚖️ บทที่เก่ง (Strengths) vs บทที่อ่อน (Weaknesses) รายวิชา</h3>
+            <div style="font-size:0.8rem; color:var(--muted);">วิเคราะห์จุดแข็งและจุดที่ต้องซ่อมด่วนของแต่ละวิชาเพื่อจัดลำดับการอ่าน</div>
+          </div>
+          <select id="homeSwSubjectSelect" style="width:auto; min-height:36px;" onchange="renderHomeStrengthWeakness()">
+            <option value="math">📐 คณิตศาสตร์ประยุกต์ 1</option>
+            <option value="phy">⚡ ฟิสิกส์</option>
+            <option value="chem">🧪 เคมี</option>
+            <option value="bio">🧬 ชีววิทยา</option>
+            <option value="tpat1">🧠 TPAT 1 พาร์ทเชาวน์</option>
+          </select>
+        </div>
+        <div id="homeStrengthWeaknessGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:12px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: 2-COLUMN IPAD STUDY WORKSPACE ==================== -->
+    <section id="view-study" class="view-section hidden">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+        <button class="btn btn-sm" onclick="switchView('home')">⬅️ ย้อนกลับหน้าหลัก</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-sm study-filter-btn btn-primary" data-f="all" onclick="setStudyFilter('all', this)">ทั้งหมด</button>
+          <button class="btn btn-sm study-filter-btn" data-f="traps" onclick="setStudyFilter('traps', this)">🚨 ติดจุดตายเยอะ</button>
+          <button class="btn btn-sm study-filter-btn" data-f="incomplete" onclick="setStudyFilter('incomplete', this)">📌 ยังไม่ครบ Lv.1</button>
+        </div>
+      </div>
+
+      <!-- 5 Subject Pills -->
+      <div class="subject-pills" id="studySubjectPills"></div>
+
+      <div class="ipad-two-col">
+        <!-- Left Column (65%): Clustered Chapter Cards -->
+        <div id="clusteredChapterContainer"></div>
+
+        <!-- Right Column (35%): Sticky Trap Vault -->
+        <aside class="sticky-right-vault card" style="padding:14px 16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <div>
+              <h3 style="margin:0; font-size:1.02rem; color:var(--rose);">🚨 คลังจุดตกม้าตาย</h3>
+              <div style="font-size:0.75rem; color:var(--muted);">ซิงก์ตัวเลขบนการ์ดบทเรียนอัตโนมัติ</div>
+            </div>
+            <button class="btn btn-rose btn-sm" onclick="openQuickTrapModal()">+ Quick Trap</button>
+          </div>
+          <button class="btn btn-soft-amber btn-sm" style="width:100%; margin-bottom:8px;" onclick="openVisualTrapQuiz()">🧠 ทวนจุดตาย 5 นาที (Visual Trap Quiz)</button>
+          <select id="vaultTagFilter" style="min-height:34px; font-size:0.8rem; margin-bottom:10px;" onchange="renderTrapVaultSidebar()">
+            <option value="all">ทุกประเภทจุดตายในวิชานี้</option>
+            <option value="calc">🧮 คิดเลข/หน่วยพลาด</option>
+            <option value="read">📖 โดนหลอกคำถาม</option>
+            <option value="cond">📐 ลืมเงื่อนไข/นิยาม</option>
+            <option value="time">⏱️ ลนเวลา</option>
+          </select>
+          <div id="trapVaultList" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: PRACTICE MODE (STRICT CHAPTER FILTER & PAUSED START) ==================== -->
+    <section id="view-practice" class="view-section hidden">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <button class="btn btn-sm" onclick="exitPracticeToStudy()">⬅️ ย้อนกลับแผนที่บทเรียน</button>
+        <label class="stat-pill" style="cursor:pointer; background:var(--amber-soft); color:var(--amber);">
+          <input type="checkbox" id="previewNoTimerToggle" style="width:16px; height:16px; min-height:16px;" onchange="togglePreviewMode()">
+          👁️ โหมดดูตัวอย่าง (ไม่จับเวลา &amp; ไม่เก็บสถิติ)
+        </label>
+      </div>
+
+      <!-- Subject + Strict Chapter + Level Filters -->
+      <div class="card" style="padding:12px 14px; margin-bottom:12px;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(185px, 1fr)); gap:8px;">
+          <select id="pracSubjectSelect" onchange="onPracticeSubjectChange()">
+            <option value="math">📐 คณิตศาสตร์ประยุกต์ 1</option>
+            <option value="phy">⚡ ฟิสิกส์</option>
+            <option value="chem">🧪 เคมี</option>
+            <option value="bio">🧬 ชีววิทยา</option>
+            <option value="tpat1">🧠 TPAT 1 เชาวน์</option>
+          </select>
+          <select id="pracChapterSelect" onchange="onPracticeChapterChange()"></select>
+          <select id="pracDiffSelect" onchange="applyPracticeFilters()">
+            <option value="all">ทุกระดับ (Lv.1 – Lv.4)</option>
+            <option value="1">Lv.1 พื้นฐานวัดคอนเซป</option>
+            <option value="2">Lv.2 มาตรฐาน สสวท.</option>
+            <option value="3">Lv.3 ประยุกต์ผสมบท</option>
+            <option value="4">Lv.4 สปีด / ดักทาง</option>
+          </select>
+          <select id="pracSpecialSelect" onchange="applyPracticeFilters()">
+            <option value="all">โจทย์ทั้งหมดในบทนี้</option>
+            <option value="new">🆕 โจทย์ใหม่ (ยังไม่เคยทำ)</option>
+            <option value="golden">📓 My Golden Notebook</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Pre-Practice Chapter Briefing (Paused at 00:00, NO Countdown Timer) -->
+      <div id="chapterBriefingCard" class="card" style="padding:18px; border:2px solid var(--rose); margin-bottom:14px;">
+        <span style="font-size:0.72rem; font-weight:700; color:var(--rose); background:var(--rose-soft); padding:3px 10px; border-radius:999px;">PRE-PRACTICE CHAPTER BRIEFING</span>
+        <h2 style="margin:6px 0 4px; font-size:1.12rem;" id="briefingTitle">เตรียมความพร้อมประจำบท</h2>
+        <div style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">⏱️ เวลายังหยุดอยู่ที่ <strong class="mono">00:00</strong> (ไม่มีเวลานับถอยหลัง) อ่านทวนจุดตกม้าตายของบทนี้ให้ครบก่อนเริ่มทำโจทย์</div>
+
+        <div id="briefingTrapCards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; margin-bottom:14px;"></div>
+
+        <div class="surface-alt" style="padding:12px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <label style="display:flex; align-items:center; gap:8px; font-weight:600; font-size:0.9rem; cursor:pointer;">
+            <input type="checkbox" id="briefingAckCheckbox" style="width:20px; height:20px; min-height:20px;" onchange="toggleBriefingStartBtn()">
+            ☑️ ฉันอ่านทวนจุดตกม้าตายของบทนี้แล้ว
+          </label>
+          <button id="briefingStartBtn" class="btn btn-primary" disabled onclick="confirmStartChapterPractice()">🚀 พร้อมแล้ว — เริ่มจับเวลา</button>
+        </div>
+      </div>
+
+      <!-- Active Practice Workspace -->
+      <div id="practiceWorkspaceCard" class="card hidden" style="padding:16px 18px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid var(--border-soft);">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <span id="pracTimerBadge" class="mono" style="padding:6px 12px; border-radius:10px; font-weight:700; font-size:0.9rem; background:var(--emerald-soft); color:var(--emerald);">⏱️ 00:00 / เกณฑ์ 03:00</span>
+            <button class="btn btn-sm" id="pracPauseBtn" onclick="togglePracticeTimer()">⏸️ หยุดเวลา</button>
+            <button class="btn btn-sm" onclick="resetPracticeTimer()">🔄 รีเซ็ตเวลา</button>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <div id="pracCoverTools"></div>
+            <button class="btn btn-sm" onclick="stepPracticeQ(-1)">◀ ก่อนหน้า</button>
+            <span id="pracCounterBadge" class="mono" style="font-size:0.82rem; font-weight:700; padding:0 6px;">1/1</span>
+            <button class="btn btn-sm" onclick="stepPracticeQ(1)">ถัดไป ▶</button>
+          </div>
+        </div>
+
+        <div id="pracMetaRow" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;"></div>
+
+        <!-- Authentic Exam Prompt Box -->
+        <div class="surface-alt exam-font" style="padding:16px 18px; margin-bottom:14px; background:#ffffff;">
+          <div id="pracPromptText"></div>
+          <div id="pracPromptImgWrap" style="margin-top:10px;"></div>
+        </div>
+
+        <div id="pracInputZone" style="margin-bottom:14px;"></div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <span style="font-size:0.78rem; color:var(--muted);">ไม่มีเครื่องคิดเลขหรือคำใบ้ระหว่างทำโจทย์ เพื่อจำลองบรรยากาศห้องสอบจริง</span>
+          <button class="btn btn-primary" style="padding:10px 22px;" onclick="checkPracticeAnswer()">👁️ ตรวจคำตอบ &amp; เปิดเฉลย</button>
+        </div>
+
+        <!-- Post-Answer Solution & Trap Box -->
+        <div id="pracPostAnswerBox" class="hidden" style="margin-top:18px; padding-top:16px; border-top:1.5px solid var(--border-soft);">
+          <div id="pracResultBanner" style="margin-bottom:12px;"></div>
+
+          <div style="display:flex; gap:6px; margin-bottom:10px;">
+            <button class="btn btn-sm btn-primary" id="tabOfficialSolBtn" onclick="switchSolutionTab('official')">📘 เฉลยหลัก</button>
+            <button class="btn btn-sm" id="tabMySolBtn" onclick="switchSolutionTab('mine')">✍️ วิธีคิดของฉัน</button>
+          </div>
+
+          <div id="officialSolPane" class="surface-alt exam-font" style="padding:14px; margin-bottom:12px;">
+            <div id="pracOfficialSolText"></div>
+            <div id="pracOfficialSolImg" style="margin-top:8px;"></div>
+          </div>
+
+          <div id="mySolPane" class="surface-alt hidden" style="padding:14px; margin-bottom:12px;">
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px;">
+              <select id="mySolTagSelect" style="width:auto; min-height:34px; font-size:0.82rem;">
+                <option value="shortcut">⚡ วิธีลัดเร็วกว่าเฉลย</option>
+                <option value="trap">🪤 จุดดักทาง</option>
+              </select>
+              <label class="btn btn-sm" style="margin:0;">
+                📸 แนบรูปวิธีคิดของฉัน
+                <input type="file" accept="image/*" class="hidden" onchange="uploadMySolutionImage(event)">
+              </label>
+            </div>
+            <textarea id="mySolTextInput" rows="3" placeholder="จดวิธีลัดหรือลำดับการคิดของตัวเองไว้ทวนรอบหน้า..."></textarea>
+            <div id="mySolImgPreview" style="margin-top:8px;"></div>
+            <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="saveMySolution()">💾 บันทึกวิธีคิดของฉัน</button>
+          </div>
+
+          <!-- Inline Trap Logger -->
+          <div style="padding:14px; border-radius:14px; border:1.5px solid var(--rose); background:var(--rose-soft); margin-bottom:14px;">
+            <div style="font-weight:700; font-size:0.92rem; color:var(--rose); margin-bottom:6px;">🚨 จุดตกม้าตายของข้อนี้ (ซิงก์เข้าคลังจุดตายทันที)</div>
+            <div id="postAnsExistingTraps" style="margin-bottom:10px;"></div>
+            <div style="background:var(--surface); padding:10px; border-radius:12px; border:1px solid var(--border);">
+              <div style="display:grid; grid-template-columns:1fr 1.6fr; gap:8px; margin-bottom:8px;">
+                <select id="inlineTrapCause">
+                  <option value="cond">📐 ลืมเงื่อนไข/นิยาม</option>
+                  <option value="calc">🧮 คิดเลข/หน่วยพลาด</option>
+                  <option value="read">📖 โดนหลอกคำถาม</option>
+                  <option value="time">⏱️ ลนเวลา</option>
+                </select>
+                <input type="text" id="inlineTrapText" placeholder="เช่น หลัง log ต้อง > 0 เสมอ อย่าลืมเช็ก!">
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <label class="btn btn-sm" style="margin:0;">
+                  🖼️ แนบรูปจุดพลาด (+ ปิดบางส่วน)
+                  <input type="file" accept="image/*" class="hidden" onchange="handleInlineTrapImg(event)">
+                </label>
+                <button class="btn btn-rose btn-sm" onclick="saveInlineTrapFromQuestion()">🚨 บันทึกเข้าคลังจุดตาย</button>
+              </div>
+              <div id="inlineTrapOcclusionWrap" style="margin-top:8px;"></div>
+            </div>
+          </div>
+
+          <div class="surface-alt" style="padding:12px 14px;">
+            <div style="font-weight:700; font-size:0.88rem; margin-bottom:8px;">บันทึกผลความเข้าใจ (<span id="pracStrikeDots" class="mono">⚪⚪⚪</span>):</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn btn-rose" onclick="ratePracticeResult('wrong')">❌ ผิด (เริ่มใหม่ 0/3)</button>
+              <button class="btn btn-amber" onclick="ratePracticeResult('hesitant')">⚠️ ถูกแต่ช้า/ลังเล</button>
+              <button class="btn btn-emerald" onclick="ratePracticeResult('confident')">✅ แม่นยำทันเวลา (+1 Strike)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: SEPARATED CHEM & BIO MINI-GAMES ==================== -->
+    <section id="view-chemGame" class="view-section hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <button class="btn btn-sm" onclick="switchView('home')">⬅️ ย้อนกลับหน้าหลัก</button>
+        <span class="stat-pill" style="background:var(--accent-soft); color:var(--accent);">🧪 ห้องเกมทวนวิชาเคมี (แยกเนื้อหาเคมีล้วน)</span>
+      </div>
+      <div id="chemGameRoomMount"></div>
+    </section>
+
+    <section id="view-bioGame" class="view-section hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <button class="btn btn-sm" onclick="switchView('home')">⬅️ ย้อนกลับหน้าหลัก</button>
+        <span class="stat-pill" style="background:var(--emerald-soft); color:var(--emerald);">🧬 ห้องเกมทวนวิชาชีววิทยา (แยกเนื้อหาชีวะล้วน)</span>
+      </div>
+      <div id="bioGameRoomMount"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: 2-STEP DUAL-MODE MOCK TEST & PROGRESS ==================== -->
+    <section id="view-mock" class="view-section hidden">
+      <!-- Step 1 & 2 Lobby -->
+      <div id="mockLobbyWrap">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <button class="btn btn-sm" onclick="switchView('home')">⬅️ ย้อนกลับหน้าหลัก</button>
+          <button class="btn btn-primary btn-sm" onclick="openCreateMockModal()">+ สร้างชุด Mock Test ใหม่ / แนบไฟล์ PDF</button>
+        </div>
+
+        <div class="subject-pills" id="mockSubjectPills"></div>
+
+        <!-- Step 1: Select Mock Set -->
+        <div class="card" style="padding:16px 18px; margin-bottom:14px;">
+          <h2 style="margin:0 0 4px; font-size:1.1rem;" id="mockLobbyTitle">📝 ขั้นตอนที่ 1: เลือกชุดข้อสอบ Mock Test</h2>
+          <div style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;" id="mockScoringSpec"></div>
+          <div id="mockSetGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; margin-bottom:14px;"></div>
+
+          <!-- Step 2: Choose Execution Mode -->
+          <div id="mockStep2Box" class="surface-alt" style="padding:14px;">
+            <div style="font-weight:700; font-size:0.94rem; margin-bottom:8px;">ขั้นตอนที่ 2: เลือกรูปแบบการทำข้อสอบสำหรับชุดที่เลือก (<span id="selectedMockSetLabel" style="color:var(--accent);">ชุดมาตรฐาน #1</span>)</div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px;">
+              <button class="btn btn-primary" onclick="startMockExam('interactive')">🖥️ แบบที่ 1: โหมดขึ้นโจทย์ทีละข้อ (Interactive)</button>
+              <button class="btn btn-emerald" onclick="startMockExam('omr')">📋 แบบที่ 2: โหมดกระดาษคำตอบยาว (Split OMR)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Score Trendline -->
+        <div class="card" style="padding:16px 18px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <h3 style="margin:0; font-size:1rem;">📈 กราฟพัฒนาการคะแนน Mock Test (<span id="mockTrendSubjName"></span>)</h3>
+            <span id="mockDeltaBadge" class="stat-pill" style="background:var(--emerald-soft); color:var(--emerald);">--</span>
+          </div>
+          <div id="mockTrendSvgWrap" style="overflow-x:auto;"></div>
+        </div>
+      </div>
+
+      <!-- Active Mock Arena (with Exit Confirmation) -->
+      <div id="mockActiveArena" class="hidden">
+        <div class="card" style="padding:12px 14px; margin-bottom:12px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="btn btn-soft-rose btn-sm" onclick="requestExitMockExam()">🚪 ออกจากการสอบ</button>
+              <strong id="mockArenaTitle" style="font-size:0.9rem;">MOCK EXAM</strong>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span id="mockClockDisplay" class="mono" style="font-weight:700; font-size:1.05rem; padding:5px 12px; border-radius:10px; background:var(--amber-soft); color:var(--amber);">⏳ 90:00</span>
+              <select id="mockConditionSelect" style="width:auto; min-height:36px; font-size:0.8rem;">
+                <option value="⚡ สมาธิเต็มร้อย">สภาพสอบ: ⚡ สมาธิเต็มร้อย</option>
+                <option value="😴 ล้า/ง่วง">สภาพสอบ: 😴 ล้า/ง่วง</option>
+                <option value="⏱️ คุมเวลาพลาด">สภาพสอบ: ⏱️ คุมเวลาพลาด</option>
+                <option value="😰 ลนช่วงท้าย">สภาพสอบ: 😰 ลนช่วงท้าย</option>
+              </select>
+              <button class="btn btn-emerald btn-sm" onclick="submitMockExam()">📩 ส่งกระดาษคำตอบ</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode 1: Interactive Single Question -->
+        <div id="mockMode1Container" class="hidden card" style="padding:16px;">
+          <div id="mockNavBar" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(38px, 1fr)); gap:5px; margin-bottom:14px;"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong id="mockQTitle">ข้อที่ 1</strong>
+            <button class="btn btn-sm" onclick="toggleMockFlag()">🚩 ปักธงข้าม</button>
+          </div>
+          <div class="surface-alt exam-font" style="padding:14px; margin-bottom:12px; background:#fff;">
+            <div id="mockQPrompt"></div>
+            <div id="mockQImg"></div>
+          </div>
+          <div id="mockQInputArea" style="margin-bottom:12px;"></div>
+          <div style="display:flex; justify-content:space-between;">
+            <button class="btn" onclick="jumpMockQ(mockSession.idx - 1)">◀ ข้อก่อนหน้า</button>
+            <button class="btn btn-primary" onclick="jumpMockQ(mockSession.idx + 1)">ข้อถัดไป ▶</button>
+          </div>
+        </div>
+
+        <!-- Mode 2: Split OMR Sheet -->
+        <div id="mockMode2Container" class="hidden split-omr-grid">
+          <div class="card" style="padding:12px; min-height:520px; display:flex; flex-direction:column;">
+            <div style="font-weight:700; font-size:0.86rem; margin-bottom:8px;">📄 ไฟล์ข้อสอบ PDF (หรือเปิด GoodNotes แบบ Split View)</div>
+            <iframe id="mockPdfIframe" class="hidden" style="width:100%; flex:1; min-height:480px; border:1px solid var(--border); border-radius:10px;"></iframe>
+            <div id="mockPdfPlaceholder" class="surface-alt" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;">
+              <div style="font-size:2rem;">📱</div>
+              <div style="font-weight:700; margin-top:6px;">พร้อมใช้งานคู่กับ iPad Split View</div>
+              <p style="font-size:0.82rem; color:var(--muted);">เปิดเล่มข้อสอบใน GoodNotes ฝั่งซ้าย แล้วแตะฝนคำตอบยาวๆ ฝั่งขวาได้เลย</p>
+            </div>
+          </div>
+          <div class="card" style="padding:14px; max-height:640px; overflow-y:auto;">
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:10px;">📋 กระดาษคำตอบ OMR</div>
+            <div id="omrVerticalList" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post-Mock Review -->
+      <div id="mockReviewCard" class="hidden card" style="padding:18px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+          <h2 style="margin:0; font-size:1.15rem;">📊 สรุปผลสอบ Mock Test &amp; บันทึกจุดตกม้าตาย</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-amber btn-sm" onclick="retakeMissedMockQuestions()">🎯 ดึงเฉพาะข้อที่ผิดไปสอบซ่อม</button>
+            <button class="btn btn-primary btn-sm" onclick="closeMockReview()">⬅️ กลับหน้า Mock Test</button>
+          </div>
+        </div>
+        <div id="mockScoreSummaryCards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-bottom:14px;"></div>
+        <div id="mockItemReviewList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. Concept Modal -->
+  <div id="conceptModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('conceptModal')">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span style="font-size:0.74rem; font-weight:700; color:var(--amber); background:var(--amber-soft); padding:3px 10px; border-radius:999px;">💡 CORE CONCEPT &amp; CROSS-CHAPTER LINKS</span>
+        <button class="btn btn-sm" onclick="closeModal('conceptModal')">✕</button>
+      </div>
+      <h2 id="conceptModalTitle" style="margin:0 0 4px; font-size:1.15rem;"></h2>
+      <div id="conceptModalSubtopics" style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;"></div>
+      <div class="surface-alt exam-font" style="padding:14px; margin-bottom:10px;">
+        <div style="font-weight:700; font-size:0.9rem; color:var(--accent); margin-bottom:4px;">1. แก่นคอนเซปต์ &amp; สูตรหัวใจ</div>
+        <div id="conceptModalCore"></div>
+      </div>
+      <div class="surface-alt exam-font" style="padding:14px; margin-bottom:14px;">
+        <div style="font-weight:700; font-size:0.9rem; color:var(--emerald); margin-bottom:4px;">2. จุดเชื่อมโยงข้ามบท</div>
+        <div id="conceptModalLinks"></div>
+      </div>
+      <button id="conceptStartPracticeBtn" class="btn btn-primary" style="width:100%;">เข้าใจคอนเซปต์แล้ว &rarr; เริ่มฝึกบทนี้เลย</button>
+    </div>
+  </div>
+
+  <!-- 2. 1-Page Cheat Sheet Modal with Image Occlusion Pro -->
+  <div id="cheatSheetModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('cheatSheetModal')">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 id="cheatSheetModalTitle" style="margin:0; font-size:1.05rem;">📄 ชีทสรุป 1 แผ่น</h3>
+        <button class="btn btn-sm" onclick="closeModal('cheatSheetModal')">✕</button>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+        <label class="btn btn-primary btn-sm" style="margin:0;">
+          📸 อัปโหลดรูปชีท 1 แผ่น
+          <input type="file" accept="image/*" class="hidden" onchange="uploadChapterCheatSheet(event)">
+        </label>
+        <button class="btn btn-soft-amber btn-sm" onclick="hideAllOcclusionBoxes('cheatSheetCanvasContainer')">🙈 ปิดทั้งหมด</button>
+        <button class="btn btn-sm" onclick="clearCheatSheetMasks()">🗑️ ล้างกล่องปิดทั้งหมด</button>
+      </div>
+      <div id="cheatSheetCanvasContainer" style="text-align:center; margin-bottom:10px;"></div>
+      <textarea id="cheatSheetNotesInput" rows="2" placeholder="จดสรุปเพิ่มเติมประจำชีทนี้..."></textarea>
+      <button class="btn btn-emerald btn-sm" style="margin-top:8px;" onclick="saveCheatSheetData()">💾 บันทึกชีทสรุป 1 แผ่น</button>
+    </div>
+  </div>
+
+  <!-- 3. Quick Trap Modal -->
+  <div id="quickTrapModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('quickTrapModal')">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0; font-size:1.05rem; color:var(--rose);">🚨 จดจุดตกม้าตายใหม่ (Quick Trap)</h3>
+        <button class="btn btn-sm" onclick="closeModal('quickTrapModal')">✕</button>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+        <select id="qtChapterSelect"></select>
+        <select id="qtCauseSelect">
+          <option value="cond">📐 ลืมเงื่อนไข/นิยาม</option>
+          <option value="calc">🧮 คิดเลข/หน่วยพลาด</option>
+          <option value="read">📖 โดนหลอกคำถาม</option>
+          <option value="time">⏱️ ลนเวลา</option>
+        </select>
+      </div>
+      <input type="text" id="qtTextInput" style="margin-bottom:8px;" placeholder="เช่น หลัง log ต้อง > 0 เสมอ อย่าลืมเช็กก่อนตอบ!">
+      <div style="display:flex; gap:6px; align-items:center; margin-bottom:8px;">
+        <label class="btn btn-sm" style="margin:0;">
+          🖼️ แนบรูปภาพ (+ ลากกล่องปิดจุดพลาด)
+          <input type="file" accept="image/*" class="hidden" onchange="handleQuickTrapImg(event)">
+        </label>
+        <button class="btn btn-sm" onclick="hideAllOcclusionBoxes('qtOcclusionStageWrap')">🙈 ปิดทั้งหมด</button>
+        <button class="btn btn-sm" onclick="clearQuickTrapMasks()">🗑️ ล้างกล่องปิดทั้งหมด</button>
+      </div>
+      <div id="qtOcclusionStageWrap" style="text-align:center; margin-bottom:10px;"></div>
+      <button class="btn btn-rose" style="width:100%;" onclick="saveQuickTrapFromModal()">🚨 บันทึกเข้าคลังจุดตกม้าตาย</button>
+    </div>
+  </div>
+
+  <!-- 4. Visual Trap Quiz Modal -->
+  <div id="visualTrapQuizModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('visualTrapQuizModal')">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span style="font-size:0.75rem; font-weight:700; color:var(--rose); background:var(--rose-soft); padding:3px 10px; border-radius:999px;">🧠 VISUAL TRAP QUIZ — ทวนจุดตาย 5 นาที</span>
+        <button class="btn btn-sm" onclick="closeModal('visualTrapQuizModal')">✕</button>
+      </div>
+      <div id="visualTrapQuizBody"></div>
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button class="btn" style="flex:1;" onclick="revealVisualTrapAnswer()">👁️ เปิดเฉลยจุดตาย</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="nextVisualTrapCard()">ใบถัดไป ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Smart Hybrid Cloud Sync (6-Digit PIN) & Backup Modal -->
+  <div id="cloudSyncModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('cloudSyncModal')">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0; font-size:1.08rem;">☁️ Smart Hybrid Cloud Sync (iPad &harr; iPhone)</h3>
+        <button class="btn btn-sm" onclick="closeModal('cloudSyncModal')">✕</button>
+      </div>
+
+      <div class="surface-alt" style="padding:12px; margin-bottom:12px; font-size:0.82rem;">
+        <strong>วิธีซิงค์อัตโนมัติระหว่าง iPad และ iPhone (ตั้งค่าครั้งเดียว 3 นาที):</strong><br>
+        1. เข้า <span class="mono">console.firebase.google.com</span> สร้างโปรเจกต์ฟรี &rarr; เปิด <b>Realtime Database</b> (เลือกโหมด Test Mode)<br>
+        2. คัดลอก URL ฐานข้อมูล (ลงท้ายด้วย <span class="mono">.firebaseio.com</span>) มาวางในช่องด้านล่าง พร้อมตั้ง <b>รหัส PIN 6 หลัก</b> เดียวกันทั้ง 2 เครื่อง
+      </div>
+
+      <div style="display:grid; grid-template-columns:1.6fr 1fr; gap:8px; margin-bottom:10px;">
+        <div>
+          <label style="font-size:0.76rem; font-weight:700;">Firebase Realtime Database URL</label>
+          <input type="text" id="syncFirebaseUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com">
+        </div>
+        <div>
+          <label style="font-size:0.76rem; font-weight:700;">รหัส PIN ส่วนตัว 6 หลัก</label>
+          <input type="text" id="syncPinInput" maxlength="6" inputmode="numeric" class="mono" placeholder="เช่น 257099">
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <button class="btn btn-primary" onclick="saveAndPushCloudSync()">☁️ บันทึก &amp; อัปโหลดขึ้น Cloud ทันที</button>
+        <button class="btn btn-emerald" onclick="pullFromCloudSync()">📥 ดึงข้อมูลล่าสุดจาก Cloud</button>
+      </div>
+
+      <div style="border-top:1px solid var(--border-soft); padding-top:12px;">
+        <div style="font-weight:700; font-size:0.88rem; margin-bottom:6px;">สำรองข้อมูลทั้งหมดรวมรูปภาพความละเอียดสูง (สำหรับ iCloud Drive / AirDrop):</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-sm" onclick="exportFullBackupWithImages()">💾 สำรองไฟล์ทั้งหมด (.json)</button>
+          <label class="btn btn-sm" style="margin:0;">
+            📂 กู้คืนไฟล์สำรอง (.json)
+            <input type="file" accept=".json" class="hidden" onchange="importFullBackupWithImages(event)">
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Rapid Batch Import, Snap Photo & Share Pack Modal -->
+  <div id="importShareModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('importShareModal')">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-sm imp-tab-btn btn-primary" data-t="batch" onclick="switchImportTab('batch', this)">📋 นำเข้า JSON / หลายรูป</button>
+          <button class="btn btn-sm imp-tab-btn" data-t="snap" onclick="switchImportTab('snap', this)">📸 ถ่ายรูปเก็บโจทย์</button>
+          <button class="btn btn-sm imp-tab-btn" data-t="share" onclick="switchImportTab('share', this)">📤 แชร์ข้อสอบให้เพื่อน</button>
+        </div>
+        <button class="btn btn-sm" onclick="closeModal('importShareModal')">✕</button>
+      </div>
+
+      <!-- Tab A: JSON & Multi-Image Batch -->
+      <div id="impPane-batch" class="imp-pane">
+        <div style="margin-bottom:12px;">
+          <div style="font-weight:700; font-size:0.88rem; margin-bottom:6px;">1. อัปโหลดรูปโจทย์หลายข้อพร้อมกัน (10–20 รูป)</div>
+          <label class="btn btn-primary btn-sm" style="margin:0;">
+            📂 เลือกรูปโจทย์หลายไฟล์พร้อมกัน
+            <input type="file" accept="image/*" multiple class="hidden" onchange="handleMultiImageBatch(event)">
+          </label>
+          <div id="batchImageQueueList" style="display:flex; flex-direction:column; gap:8px; margin-top:8px; max-height:220px; overflow-y:auto;"></div>
+          <button id="saveAllBatchBtn" class="btn btn-emerald btn-sm hidden" style="margin-top:6px;" onclick="saveBatchImageQueue()">💾 บันทึกคิวรูปทั้งหมด</button>
+        </div>
+        <div style="border-top:1px solid var(--border-soft); padding-top:10px;">
+          <div style="font-weight:700; font-size:0.88rem; margin-bottom:6px;">2. วางชุดข้อมูล JSON จาก AI</div>
+          <textarea id="bulkJsonTextarea" rows="4" class="mono" style="font-size:0.78rem;" placeholder='[{"subject":"chem","chapterIdx":0,"diff":2,"format":"mcq","prompt":"...","choices":["1","2","3","4","5"],"answer":"2","solution":"..."}]'></textarea>
+          <button class="btn btn-emerald btn-sm" style="margin-top:6px;" onclick="importBulkJsonQuestions()">📥 นำเข้าโจทย์ JSON</button>
+        </div>
+      </div>
+
+      <!-- Tab B: Quick Camera Snap for iPhone/iPad -->
+      <div id="impPane-snap" class="imp-pane hidden">
+        <div style="font-weight:700; font-size:0.9rem; margin-bottom:6px;">📸 ถ่ายรูปโจทย์จากหนังสือเรียนเก็บเข้าคลังทันที</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:8px;">
+          <select id="snapSubjSelect" onchange="populateSnapChapters()">
+            <option value="math">คณิต 1</option>
+            <option value="phy">ฟิสิกส์</option>
+            <option value="chem">เคมี</option>
+            <option value="bio">ชีววิทยา</option>
+            <option value="tpat1">TPAT 1</option>
+          </select>
+          <select id="snapChSelect"></select>
+          <select id="snapDiffSelect">
+            <option value="1">Lv.1 พื้นฐาน</option>
+            <option value="2">Lv.2 มาตรฐาน</option>
+            <option value="3" selected>Lv.3 ผสมบท</option>
+            <option value="4">Lv.4 สปีด</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:8px; margin-bottom:8px;">
+          <label class="btn btn-primary btn-sm" style="margin:0;">
+            📷 เปิดกล้อง / เลือกรูปโจทย์
+            <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleSnapQuestionImg(event)">
+          </label>
+          <input type="text" id="snapAnsInput" style="width:120px; min-height:36px;" placeholder="เฉลย (1-5)">
+        </div>
+        <div id="snapPreviewBox" style="margin-bottom:8px;"></div>
+        <button class="btn btn-emerald" style="width:100%;" onclick="saveSnappedQuestion()">💾 บันทึกโจทย์ที่ถ่ายเข้าคลัง</button>
+      </div>
+
+      <!-- Tab C: Share Question Pack with Friends -->
+      <div id="impPane-share" class="imp-pane hidden">
+        <div style="font-weight:700; font-size:0.9rem; margin-bottom:4px;">📤 ส่งออกชุดข้อสอบให้เพื่อน (Share Pack)</div>
+        <p style="font-size:0.8rem; color:var(--muted); margin:0 0 10px;">ส่งออกเฉพาะโจทย์และเฉลยของวิชาที่เลือก โดยไม่ติดสถิติส่วนตัวหรือรหัสซิงค์ของคุณไปด้วย</p>
+        <select id="sharePackSubjectSelect" style="margin-bottom:10px;">
+          <option value="all">ทุกวิชา (5 วิชาทั้งหมด)</option>
+          <option value="math">เฉพาะ คณิตศาสตร์ประยุกต์ 1</option>
+          <option value="phy">เฉพาะ ฟิสิกส์</option>
+          <option value="chem">เฉพาะ เคมี</option>
+          <option value="bio">เฉพาะ ชีววิทยา</option>
+          <option value="tpat1">เฉพาะ TPAT 1 เชาวน์</option>
+        </select>
+        <button class="btn btn-primary" style="width:100%;" onclick="exportFriendSharePack()">📤 ดาวน์โหลดไฟล์ Share Pack (.json) ส่งให้เพื่อน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Create Custom / PDF Mock Set Modal -->
+  <div id="createMockModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('createMockModal')">
+    <div class="modal-card" style="max-width:540px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0; font-size:1.05rem;">+ สร้างชุด Mock Test ใหม่</h3>
+        <button class="btn btn-sm" onclick="closeModal('createMockModal')">✕</button>
+      </div>
+      <input type="text" id="newMockTitleInput" style="margin-bottom:8px;" placeholder="ชื่อชุดข้อสอบ เช่น A-Level คณิต 1 ปี 68">
+      <div style="margin-bottom:8px;">
+        <label class="btn btn-sm" style="margin:0;">
+          📄 แนบไฟล์ PDF ข้อสอบ (ถ้ามี)
+          <input type="file" accept="application/pdf" class="hidden" onchange="handleNewMockPdf(event)">
+        </label>
+        <span id="newMockPdfLabel" style="font-size:0.78rem; color:var(--emerald); margin-left:6px;"></span>
+      </div>
+      <input type="text" id="newMockKeysInput" style="margin-bottom:12px;" placeholder="เฉลยเรียงข้อคั่นด้วย , (เว้นว่างไว้หากให้สุ่มจากคลัง)">
+      <button class="btn btn-primary" style="width:100%;" onclick="saveNewMockSet()">💾 สร้างชุด Mock Test</button>
+    </div>
+  </div>
+
+  <!-- 8. Exit Mock Confirmation Modal (No browser confirm()) -->
+  <div id="exitMockConfirmModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:420px; text-align:center;">
+      <h3 style="margin:0 0 6px;">🚪 ยืนยันการออกจากการสอบ?</h3>
+      <p style="font-size:0.86rem; color:var(--muted); margin:0 0 14px;">เวลาจะหยุดลงทันทีและระบบจะไม่บันทึกคะแนนของรอบนี้</p>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" style="flex:1;" onclick="closeModal('exitMockConfirmModal')">ทำข้อสอบต่อ</button>
+        <button class="btn btn-rose" style="flex:1;" onclick="confirmExitMockExam()">ออกจากการสอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Physics Constants & Chemistry Periodic Table Modals -->
+  <div id="phyCoverModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('phyCoverModal')">
+    <div class="modal-card" style="max-width:500px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0; font-size:1rem;">📋 ค่าคงที่หน้าปกข้อสอบ A-Level ฟิสิกส์</h3>
+        <button class="btn btn-sm" onclick="closeModal('phyCoverModal')">✕</button>
+      </div>
+      <div class="surface-alt mono" style="padding:12px; font-size:0.84rem; line-height:1.7;">
+        • g = 9.8 m/s² | c = 3.0 × 10⁸ m/s<br>
+        • h = 6.63 × 10⁻³⁴ J·s | e = 1.60 × 10⁻¹⁹ C<br>
+        • mₑ = 9.11 × 10⁻³¹ kg | mₚ = 1.67 × 10⁻²⁷ kg<br>
+        • k = 8.99 × 10⁹ N·m²/C² | R = 8.31 J/(mol·K)<br>
+        • Nₐ = 6.02 × 10²³ mol⁻¹ | 1 u = 931.5 MeV/c²
+      </div>
+    </div>
+  </div>
+
+  <div id="chemCoverModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('chemCoverModal')">
+    <div class="modal-card" style="max-width:720px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0; font-size:1rem;">⚛️ มวลอะตอมและเลขอะตอมสำคัญ (หน้าปกข้อสอบเคมี)</h3>
+        <button class="btn btn-sm" onclick="closeModal('chemCoverModal')">✕</button>
+      </div>
+      <div class="surface-alt mono" style="padding:12px; font-size:0.84rem; line-height:1.7;">
+        H (1)=1.01 • He (2)=4.00 • Li (3)=6.94 • C (6)=12.01 • N (7)=14.01 • O (8)=16.00 • F (9)=19.00<br>
+        Na (11)=22.99 • Mg (12)=24.31 • Al (13)=26.98 • P (15)=30.97 • S (16)=32.06 • Cl (17)=35.45<br>
+        K (19)=39.10 • Ca (20)=40.08 • Cr (24)=52.00 • Fe (26)=55.85 • Cu (29)=63.55 • Zn (30)=65.38 • Ag (47)=107.87
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 1. EXAM-GRADE TYPOGRAPHY & KATEX RENDERER ====================
+    function renderExamText(raw) {
+      if (!raw) return "";
+      let s = String(raw);
+      // Auto-convert common plain chemical formulas and powers into clean math/HTML
+      s = s.replace(/\b(CO2|H2O|H2SO4|HNO3|HCl|NaOH|NH3|CH4|C6H12O6|O2|N2|H2|Cl2|AgCl|CaCO3)\b/g, (m) => {
+        return m.replace(/(\d+)/g, "<sub>$1</sub>");
+      });
+      s = s.replace(/10\^\{?(-?\d+)\}?/g, "10<sup>$1</sup>");
+      s = s.replace(/([a-zA-Z])\^(\d+)/g, "$1<sup>$2</sup>");
+      return s;
+    }
+
+    function applyKaTeXToElement(el) {
+      if (!el) return;
+      if (window.renderMathInElement) {
+        try {
+          renderMathInElement(el, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    }
+
+    // ==================== 2. COMPLETE 72-CHAPTER CURRICULUM WITH BUILT-IN CONCEPTS ====================
+    const CURRICULUM = {
+      math: {
+        id: "math", shortName: "คณิต 1", tabLabel: "📐 คณิต 1 (14 บท)", name: "คณิตศาสตร์ประยุกต์ 1",
+        paceSec: 180, paceText: "03:00", totalQ: 30, mcqCount: 25, examMins: 90,
+        specText: "30 ข้อ (ปรนัย 25 × 3 คะแนน + อัตนัย 5 × 5 คะแนน = 100 คะแนน) • 90 นาที",
+        clusters: [
+          { name: "กลุ่มที่ 1: รากฐานพีชคณิต", desc: "ตัวปลดล็อกทุกบท การแก้อสมการ โดเมน-เรนจ์ และเงื่อนไขลอการิทึม", chapters: [0, 1, 2] },
+          { name: "กลุ่มที่ 2: ฟังก์ชันและกราฟ", desc: "หัวใจการแปลงกราฟ สมการเอกซ์โพเนนเชียล-ลอการิทึม และตรีโกณมิติ", chapters: [3, 4, 5] },
+          { name: "กลุ่มที่ 3: เรขาคณิต เวกเตอร์ และจำนวนเชิงซ้อน", desc: "ภาคตัดกรวย เมทริกซ์ เวกเตอร์ 3 มิติ และรูปเชิงขั้ว", chapters: [6, 7, 8, 9] },
+          { name: "กลุ่มที่ 4: แคลคูลัสและลำดับอนุกรม", desc: "อนุกรมอนันต์ ลิมิต อนุพันธ์ และอินทิกรัลพื้นที่ใต้กราฟ", chapters: [10, 11] },
+          { name: "กลุ่มที่ 5: หลักการนับและความน่าจะเป็น + สถิติ", desc: "การจัดหมู่ ตัวแปรสุ่ม และการแจกแจงปกติมาตรฐาน", chapters: [12, 13] }
+        ],
+        chapters: [
+          { title: "บทที่ 1: เซต", subs: "สับเซต • เพาเวอร์เซต • แผนภาพเวนน์", core: "จำนวนสับเซต $= 2^n$ (สับเซตแท้ $= 2^n - 1$), $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$", links: "เชื่อมโยงกับตรรกศาสตร์ (การสมมูล) และความน่าจะเป็น" },
+          { title: "บทที่ 2: ตรรกศาสตร์", subs: "ค่าความจริง • สมมูลและนิเสธ • ตัวบ่งปริมาณ", core: "$p \\rightarrow q \\equiv \\sim p \\lor q \\equiv \\sim q \\rightarrow \\sim p$, นิเสธของ $\\forall x [P(x)]$ คือ $\\exists x [\\sim P(x)]$", links: "ใช้พิสูจน์เงื่อนไขความเพียงพอใน TPAT 1" },
+          { title: "บทที่ 3: จำนวนจริงและพหุนาม", subs: "อสมการพหุนาม • ค่าสัมบูรณ์ • เศษส่วนพหุนาม", core: "ห้ามคูณไขว้ตัวแปรในอสมการ แยกตัวประกอบเขียนเส้นจำนวนสลับเครื่องหมาย + - + (จุดโปร่งที่ตัวส่วนเป็น 0)", links: "รากฐานสำคัญของโดเมน-เรนจ์ ลอการิทึม และแคลคูลัส" },
+          { title: "บทที่ 4: ความสัมพันธ์และฟังก์ชัน", subs: "โดเมน-เรนจ์ • ฟังก์ชันประกอบ • ฟังก์ชันผกผัน", core: "หา $D_r$ จัด $y$ ในรูป $x$, หา $R_r$ จัด $x$ ในรูป $y$; $(f \\circ g)^{-1}(x) = (g^{-1} \\circ f^{-1})(x)$", links: "ต่อยอดสู่กราฟฟังก์ชันเอกซ์โพเนนเชียลและลอการิทึม" },
+          { title: "บทที่ 5: ฟังก์ชันเอกซ์โพเนนเชียลและลอการิทึม", subs: "สมการ-อสมการ expo/log • สมบัติลอการิทึม", core: "ฐาน $a > 1$ เครื่องหมายอสมการคงเดิม, $0 < a < 1$ กลับเครื่องหมาย และหลัง $\\log$ ต้อง $> 0$ เสมอ!", links: "ออกผสมกับอสมการจำนวนจริงและลำดับเรขาคณิต" },
+          { title: "บทที่ 6: ฟังก์ชันตรีโกณมิติ", subs: "เอกลักษณ์ตรีโกณ • มุมสองเท่า • กฎไซน์-โคไซน์", core: "$\\sin^2\\theta + \\cos^2\\theta = 1$, $\\cos 2A = 1 - 2\\sin^2 A = 2\\cos^2 A - 1$", links: "ใช้ในจำนวนเชิงซ้อนเชิงขั้ว เวกเตอร์ และคลื่นฟิสิกส์" },
+          { title: "บทที่ 7: เรขาคณิตวิเคราะห์และภาคตัดกรวย", subs: "เส้นตรง • วงกลม • พาราโบลา • วงรี • ไฮเพอร์โบลา", core: "ระยะจุดถึงเส้น $d = \\frac{|Ax_1+By_1+C|}{\\sqrt{A^2+B^2}}$, วงรี $a^2 = b^2 + c^2$, ไฮเพอร์โบลา $c^2 = a^2 + b^2$", links: "ใช้หาระยะทางสั้นสุดในแคลคูลัส" },
+          { title: "บทที่ 8: เมทริกซ์", subs: "ดีเทอร์มิแนนต์ (det) • อินเวอร์ส • ระบบสมการเชิงเส้น", core: "$\\det(AB) = \\det(A)\\det(B)$, $\\det(kA_{n\\times n}) = k^n \\det(A)$, $\\det(A^{-1}) = \\frac{1}{\\det(A)}$", links: "เชื่อมโยงกับผลคูณเชิงเวกเตอร์ Cross product" },
+          { title: "บทที่ 9: เวกเตอร์ในสามมิติ", subs: "Dot Product • Cross Product • พื้นที่และปริมาตร", core: "$\\vec{u}\\cdot\\vec{v} = |\\vec{u}||\\vec{v}|\\cos\\theta$ (ตั้งฉากเมื่อ Dot = 0), พื้นที่สี่เหลี่ยมด้านขนาน $= |\\vec{u}\\times\\vec{v}|$", links: "เชื่อมโยงกับตรีโกณมิติและสมดุลแรง 3 มิติ" },
+          { title: "บทที่ 10: จำนวนเชิงซ้อน", subs: "หน่วยจินตภาพ i • ค่าสัมบูรณ์ • รูปเชิงขั้วและเดอมัวฟวร์", core: "$|z_1 z_2| = |z_1||z_2|$, $z^n = r^n(\\cos n\\theta + i\\sin n\\theta)$", links: "ใช้ตรีโกณมิติแปลงมุมเชิงขั้ว" },
+          { title: "บทที่ 11: ลำดับและอนุกรม", subs: "ลำดับเลขคณิต-เรขาคณิต • ลิมิตลำดับ • อนุกรมอนันต์", core: "$S_n$ เลขคณิต $= \\frac{n}{2}(a_1 + a_n)$, อนุกรมเรขาคณิตอนันต์ลู่เข้าเมื่อ $|r| < 1$ ได้ $S_\\infty = \\frac{a_1}{1-r}$", links: "เชื่อมโยงกับลิมิตในแคลคูลัสและดอกเบี้ยทบต้น" },
+          { title: "บทที่ 12: แคลคูลัสเบื้องต้น", subs: "ลิมิตและความต่อเนื่อง • อนุพันธ์ • อินทิกรัลพื้นที่", core: "จุดวิกฤตเกิดเมื่อ $f'(x) = 0$, พื้นที่ใต้กราฟอยู่ใต้แกน X ต้องใส่ค่าสัมบูรณ์ก่อนตอบเสมอ!", links: "ออกผสมกับพหุนาม อสมการ และภาคตัดกรวย" },
+          { title: "บทที่ 13: หลักการนับเบื้องต้นและความน่าจะเป็น", subs: "การเรียงสับเปลี่ยน (P) • การจัดหมู่ (C) • ทวินาม", core: "$P_{n,r} = \\frac{n!}{(n-r)!}$, $C_{n,r} = \\frac{n!}{(n-r)!r!}$, $P(E) = \\frac{n(E)}{n(S)}$", links: "ต่อยอดสู่การแจกแจงทวินามในบทสถิติ" },
+          { title: "บทที่ 14: สถิติและการแจกแจงความน่าจะเป็น", subs: "ค่ากลาง-การกระจาย • ตัวแปรสุ่ม • การแจกแจงปกติ (Z)", core: "ปรับข้อมูล $y_i = ax_i + b \\Rightarrow \\bar{y} = a\\bar{x} + b$ แต่ $S_y = |a|S_x$, ค่ามาตรฐาน $Z = \\frac{X - \\mu}{\\sigma}$", links: "รวมความรู้หลักการนับและเส้นโค้งปกติ" }
+        ]
+      },
+      phy: {
+        id: "phy", shortName: "ฟิสิกส์", tabLabel: "⚡ ฟิสิกส์ (20 บท)", name: "ฟิสิกส์",
+        paceSec: 180, paceText: "03:00", totalQ: 30, mcqCount: 25, examMins: 90,
+        specText: "30 ข้อ (ปรนัย 25 × 3 คะแนน + อัตนัย 5 × 5 คะแนน = 100 คะแนน) • ใช้ g = 9.8 m/s²",
+        clusters: [
+          { name: "กลุ่มที่ 1: กลศาสตร์ (Mechanics)", desc: "การเคลื่อนที่ แรง กฎนิวตัน สมดุล งาน-พลังงาน โมเมนตัม และแนวโค้ง", chapters: [0, 1, 2, 3, 4, 5, 6] },
+          { name: "กลุ่มที่ 2: การสั่น คลื่น แสง และเสียง", desc: "SHM สมบัติคลื่น สลิตคู่-สลิตเดี่ยว เลนส์-กระจก และเสียง", chapters: [7, 8, 9, 10, 11] },
+          { name: "กลุ่มที่ 3: ไฟฟ้าและแม่เหล็ก", desc: "ไฟฟ้าสถิต วงจรไฟฟ้ากระแสตรง แม่เหล็ก และคลื่นแม่เหล็กไฟฟ้า", chapters: [12, 13, 14, 17] },
+          { name: "กลุ่มที่ 4: ความร้อน แก๊ส ของแข็งและของไหล", desc: "กฎแก๊สอุดมคติ ทฤษฎีจลน์ แรงลอยตัว และแบร์นูลลี", chapters: [15, 16] },
+          { name: "กลุ่มที่ 5: ฟิสิกส์อะตอมและนิวเคลียร์", desc: "โฟโตอิเล็กทริก อะตอมโบร์ ครึ่งชีวิต และพลังงานยึดเหนี่ยว", chapters: [18, 19] }
+        ],
+        chapters: [
+          { title: "บทที่ 1: ธรรมชาติและพัฒนาการทางฟิสิกส์", subs: "เลขนัยสำคัญ • การแปลงหน่วย SI • ความคลาดเคลื่อน", core: "บวก/ลบยึดทศนิยมน้อยสุด, คูณ/หารยึดเลขนัยสำคัญน้อยสุด, คำอุปสรรค $\\mu = 10^{-6}, n = 10^{-9}$", links: "ใช้เช็กหน่วยและเลขนัยสำคัญในข้อสอบอัตนัยทุกบท" },
+          { title: "บทที่ 2: การเคลื่อนที่แนวตรง", subs: "กราฟ s-t, v-t, a-t • สมการ 5 สูตรสุวัตร", core: "พื้นที่ใต้กราฟ $v-t$ คือการกระจัด, ความชันคือความเร่ง, $v^2 = u^2 + 2as$ ($g = 9.8$)", links: "รากฐานของโพรเจกไทล์และกฎนิวตัน" },
+          { title: "บทที่ 3: แรงและกฎการเคลื่อนที่", subs: "Free Body Diagram • กฎนิวตัน 3 ข้อ • แรงเสียดทาน", core: "$\\sum \\vec{F} = m\\vec{a}$ ตั้งแกนตามทิศความเร่ง, แรงเสียดทานสถิตสูงสุด $f_{s,\\max} = \\mu_s N$", links: "ใช้แตกแรงในบทสมดุลกล วงกลม และไฟฟ้าสถิต" },
+          { title: "บทที่ 4: สมดุลกล", subs: "สมดุลต่อการเลื่อนที่ • สมดุลต่อการหมุน (โมเมนต์)", core: "$\\sum F_x = 0, \\sum F_y = 0$ และ $\\sum M_{ทวน} = \\sum M_{ตาม}$", links: "ออกผสมกับคาน บันไดพิงกำแพง และแรงลอยตัว" },
+          { title: "บทที่ 5: งานและพลังงาน", subs: "งานของแรงคงที่ • กฎอนุรักษ์พลังงานกล • กำลัง", core: "$W = Fs\\cos\\theta$, $E_1 + W_{nc} = E_2$ ($E_k = \\frac{1}{2}mv^2, E_p = mgh, E_s = \\frac{1}{2}kx^2$)", links: "ใช้แก้โจทย์การชนและโพรเจกไทล์" },
+          { title: "บทที่ 6: โมเมนตัมและการชน", subs: "การดล • กฎอนุรักษ์โมเมนตัม • การชน 1-2 มิติ", core: "$\\vec{I} = m(\\vec{v}-\\vec{u})$, ก่อนชน = หลังชน: $\\sum \\vec{p}_1 = \\sum \\vec{p}_2$ (คิดเครื่องหมายทิศทาง!)", links: "มักออกผสมกับกฎอนุรักษ์พลังงาน" },
+          { title: "บทที่ 7: การเคลื่อนที่แนวโค้ง", subs: "โพรเจกไทล์ • วงกลม • แรงสู่ศูนย์กลาง", core: "โพรเจกไทล์แยกคิด X ($u_x$ คงที่) กับ Y ($a_y = -g$), วงกลม $\\sum F_c = \\frac{mv^2}{R}$", links: "เชื่อมโยงกับประจุวิ่งในสนามแม่เหล็ก" },
+          { title: "บทที่ 8: การเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย (SHM)", subs: "มวลติดสปริง • ลูกตุ้มอย่างง่าย", core: "สปริง $T = 2\\pi\\sqrt{\\frac{m}{k}}$, ลูกตุ้ม $T = 2\\pi\\sqrt{\\frac{L}{g}}$", links: "เชื่อมโยงกับสมการคลื่น" },
+          { title: "บทที่ 9: คลื่น", subs: "สะท้อน หักเห แทรกสอด เลี้ยวเบน", core: "$v = f\\lambda$, กฎสเนลล์ $\\frac{\\sin\\theta_1}{\\sin\\theta_2} = \\frac{v_1}{v_2} = \\frac{\\lambda_1}{\\lambda_2}$", links: "แม่แบบของแสงเชิงคลื่นและเสียง" },
+          { title: "บทที่ 10: แสงเชิงคลื่น", subs: "สลิตคู่ (Young) • สลิตเดี่ยว • เกรตติง", core: "สลิตคู่: $d\\sin\\theta = n\\lambda$ คือแถบสว่าง แต่สลิตเดี่ยว: $a\\sin\\theta = n\\lambda$ คือแถบมืด!", links: "ระวังสูตรสลิตคู่กับสลิตเดี่ยวสลับกัน" },
+          { title: "บทที่ 11: แสงเชิงรังสี", subs: "กระจกโค้ง • เลนส์บาง • มุมวิกฤต", core: "$\\frac{1}{f} = \\frac{1}{s} + \\frac{1}{s'}$, $m = \\frac{s'}{s}$ ($f+$ กระจกเว้า/เลนส์นูน)", links: "ใช้หลักสามเหลี่ยมคล้าย" },
+          { title: "บทที่ 12: เสียง", subs: "เดซิเบล • คลื่นนิ่งในท่อ • บีตส์และดอปเพลอร์", core: "$\\beta = 10\\log(\\frac{I}{I_0})$, ความถี่บีตส์ $f_b = |f_1 - f_2|$", links: "ใช้ลอการิทึมในการคำนวณเดซิเบล" },
+          { title: "บทที่ 13: ไฟฟ้าสถิต", subs: "กฎคูลอมบ์ • สนามไฟฟ้า • ศักย์ไฟฟ้า • ตัวเก็บประจุ", core: "$F = \\frac{kq_1q_2}{r^2}$ (ไม่แทนเครื่องหมายประจุ), $V = \\frac{kq}{r}$ (แทนเครื่องหมาย +/-), $Q = CV$", links: "ออกผสมกับสมดุลกลและงานพลังงาน" },
+          { title: "บทที่ 14: ไฟฟ้ากระแส", subs: "กฎโอห์ม • วงจรอนุกรม-ขนาน • กำลังไฟฟ้า", core: "$V = IR$, $I = \\frac{\\sum E}{\\sum R + \\sum r}$, กำลัง $P = IV = I^2R = \\frac{V^2}{R}$", links: "เชื่อมโยงกับความร้อน $Q = Pt$" },
+          { title: "บทที่ 15: แม่เหล็กและไฟฟ้า", subs: "แรงแม่เหล็ก • กฎฟาราเดย์-เลนซ์ • หม้อแปลง", core: "$F = qvB\\sin\\theta$, รัศมีโค้ง $R = \\frac{mv}{qB}$, หม้อแปลง $\\frac{V_1}{V_2} = \\frac{N_1}{N_2}$", links: "เชื่อมโยงกับวงกลมและไฟฟ้ากระแส" },
+          { title: "บทที่ 16: ความร้อนและแก๊ส", subs: "ความร้อนแฝง • กฎแก๊สอุดมคติ • ทฤษฎีจลน์", core: "$Q = mc\\Delta T$, $PV = nRT$, $E_k = \\frac{3}{2}PV$ (เปลี่ยน °C เป็น K เสมอ!)", links: "เชื่อมโยงกับบทแก๊สในวิชาเคมี" },
+          { title: "บทที่ 17: ของแข็งและของไหล", subs: "ความดันเกจ • แรงลอยตัว • แบร์นูลลี", core: "$P_{เกจ} = \\rho gh$, แรงลอยตัว $F_B = \\rho_{เหลว} V_{จม} g$, $Q = A_1v_1 = A_2v_2$", links: "ออกผสมกับสมดุลกล" },
+          { title: "บทที่ 18: คลื่นแม่เหล็กไฟฟ้า", subs: "สเปกตรัม • โพลาไรเซชัน", core: "วิทยุ < ไมโครเวฟ < อินฟราเรด < แสง < UV < X-ray < แกมมา ($c = f\\lambda$)", links: "เชื่อมโยงกับพลังงานโฟตอน" },
+          { title: "บทที่ 19: ฟิสิกส์อะตอม", subs: "อะตอมโบร์ • โฟโตอิเล็กทริก", core: "$E_n = -\\frac{13.6}{n^2}\\text{ eV}$, โฟโตอิเล็กทริก: $hf = W_0 + E_{k,\\max}$", links: "เชื่อมโยงกับอะตอมในเคมี" },
+          { title: "บทที่ 20: ฟิสิกส์นิวเคลียร์และฟิสิกส์อนุภาค", subs: "ครึ่งชีวิต • พลังงานยึดเหนี่ยว • ควาร์ก", core: "$N = N_0 (\\frac{1}{2})^{t/T_{1/2}}$, $E = \\Delta m \\cdot c^2$ ($1\\text{ u} = 931.5\\text{ MeV}$)", links: "ดุลเลขมวลและเลขอะตอมซ้าย-ขวา" }
+        ]
+      },
+      chem: {
+        id: "chem", shortName: "เคมี", tabLabel: "🧪 เคมี (13 บท)", name: "เคมี",
+        paceSec: 150, paceText: "02:30", totalQ: 35, mcqCount: 30, examMins: 90,
+        specText: "35 ข้อ (ปรนัย 30 × 2.5 คะแนน + อัตนัย 5 × 5 คะแนน = 100 คะแนน) • ตารางธาตุหน้าปก",
+        clusters: [
+          { name: "กลุ่มที่ 1: โครงสร้างอะตอม พันธะ และปฏิบัติการ", desc: "จัดเรียงอิเล็กตรอน แนวโน้มตารางธาตุ รูปร่างโมเลกุล และความปลอดภัย", chapters: [0, 1, 2] },
+          { name: "กลุ่มที่ 2: ปริมาณสัมพันธ์ สารละลาย และแก๊ส", desc: "โมล สารกำหนดปริมาณ ความเข้มข้น สมบัติคอลลิเกทีฟ และกฎแก๊ส", chapters: [3, 4, 5, 6] },
+          { name: "กลุ่มที่ 3: อัตรา สมดุล กรด-เบส และไฟฟ้าเคมี", desc: "จลนพลศาสตร์ ค่าคงที่สมดุล pH บัฟเฟอร์ ไทเทรต และเซลล์กัลวานิก", chapters: [7, 8, 9, 10] },
+          { name: "กลุ่มที่ 4: เคมีอินทรีย์และพอลิเมอร์", desc: "หมู่ฟังก์ชัน ไอโซเมอร์ ปฏิกิริยาอินทรีย์ และพอลิเมอร์", chapters: [11, 12] }
+        ],
+        chapters: [
+          { title: "บทที่ 1: ความปลอดภัยและทักษะในปฏิบัติการเคมี", subs: "สัญลักษณ์ GHS • อุปกรณ์วัดปริมาตร • เลขนัยสำคัญ", core: "วัดปริมาตรละเอียดใช้ ปิเปตต์/บิวเรตต์, เจือจางกรดต้อง 'เทกรดลงน้ำช้าๆ'", links: "ใช้ในการคำนวณการไทเทรต" },
+          { title: "บทที่ 2: อะตอมและสมบัติของธาตุ", subs: "จัดเรียงอิเล็กตรอน • IE, EN, ขนาดอะตอม", core: "ข้อยกเว้น: $_{24}\\text{Cr} = [\\text{Ar}]4s^1 3d^5$ และ $_{29}\\text{Cu} = [\\text{Ar}]4s^1 3d^{10}$", links: "ใช้ทำนายชนิดพันธะและขั้วโมเลกุล" },
+          { title: "บทที่ 3: พันธะเคมี", subs: "พันธะไอออนิก • รูปร่าง VSEPR • แรงระหว่างโมเลกุล", core: "จุดเดือด: โครงผลึกร่างตาข่าย > ไอออนิก/โลหะ > พันธะไฮโดรเจน (H เกาะ F, O, N) > ลอนดอน", links: "ใช้ทำนายจุดเดือดของสารอินทรีย์" },
+          { title: "บทที่ 4: โมลและสูตรเคมี", subs: "ความสัมพันธ์โมล • สูตรเอมพิริคัลและโมเลกุล", core: "$n = \\frac{g}{MW} = \\frac{N}{6.02\\times 10^{23}} = \\frac{V_{\\text{STP}}}{22.4} = \\frac{CV}{1000}$", links: "หัวใจการคำนวณของเคมีทุกบท" },
+          { title: "บทที่ 5: สารละลาย", subs: "ความเข้มข้น • การเตรียมสารละลาย • คอลลิเกทีฟ", core: "$C_1 V_1 = C_2 V_2$ ($V_2$ คือปริมาตรรวมหลังเติมน้ำ), $\\Delta T_b = K_b m$ (คูณจำนวนไอออน)", links: "เชื่อมโยงกับกรด-เบสและปริมาณสัมพันธ์" },
+          { title: "บทที่ 6: ปริมาณสัมพันธ์", subs: "สารกำหนดปริมาณ • ผลได้ร้อยละ", core: "ดุลสมการก่อนเสมอ! หาสารกำหนดปริมาณจาก $\\frac{\\text{mol เริ่มต้น}}{\\text{สัมประสิทธิ์}}$ ที่น้อยที่สุด", links: "ใช้ในสมดุลและไฟฟ้าเคมี" },
+          { title: "บทที่ 7: แก๊สและสมบัติของแก๊ส", subs: "กฎแก๊สอุดมคติ • การแพร่ของเกรแฮม", core: "$PV = nRT$ ($R = 0.0821$), อัตราการแพร่ $\\frac{r_1}{r_2} = \\sqrt{\\frac{M_2}{M_1}}$", links: "เชื่อมโยงกับความร้อนและแก๊สในฟิสิกส์" },
+          { title: "บทที่ 8: อัตราการเกิดปฏิกิริยาเคมี", subs: "พลังงานก่อกัมมันต์ (Ea) • กฎอัตรา • ตัวเร่ง", core: "ตัวเร่งปฏิกิริยา (Catalyst) ลดค่า $E_a$ แต่ไม่เปลี่ยนค่า $\\Delta H$ และค่า $K$", links: "เชื่อมโยงกับภาวะสมดุลเคมี" },
+          { title: "บทที่ 9: สมดุลเคมี", subs: "ค่าคงที่สมดุล K • หลักเลอชาเตอลิเอ • I-C-E", core: "ไม่นำของแข็ง (s) และของเหลวบริสุทธิ์ (l) มาคิดในค่า $K$; ค่า $K$ เปลี่ยนตามอุณหภูมิเท่านั้น", links: "รากฐานของการแตกตัวกรดอ่อน-เบสอ่อน" },
+          { title: "บทที่ 10: กรด-เบส", subs: "pH • กรดอ่อน-เบสอ่อน • เกลือ • บัฟเฟอร์ • ไทเทรต", core: "$[\\text{H}^+] = \\sqrt{K_a C_a}$, บัฟเฟอร์: $\\text{pH} = \\text{p}K_a + \\log\\frac{[\\text{เกลือ}]}{[\\text{กรดอ่อน}]}$", links: "ออกสอบเยอะที่สุดในเคมี" },
+          { title: "บทที่ 11: เคมีไฟฟ้า", subs: "ดุลรีดอกซ์ • เซลล์กัลวานิกและอิเล็กโทรไลต์", core: "Anode เกิด Oxidation ($E^\\circ$ ต่ำ), Cathode เกิด Reduction ($E^\\circ$ สูง), $E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cat}} - E^\\circ_{\\text{an}}$", links: "เชื่อมโยงกับการผุกร่อนและการชุบโลหะ" },
+          { title: "บทที่ 12: เคมีอินทรีย์", subs: "หมู่ฟังก์ชัน • ไอโซเมอร์ • ปฏิกิริยาอินทรีย์", core: "กรดคาร์บอกซิลิก + แอลกอฮอล์ $\\xrightarrow{\\text{H}^+}$ เอสเทอร์ + น้ำ; แอลกอฮอล์ + Na ได้แก๊ส H₂", links: "เชื่อมโยงกับพอลิเมอร์" },
+          { title: "บทที่ 13: พอลิเมอร์", subs: "แบบเติม vs แบบควบแน่น • เทอร์มอพลาสติก vs เทอร์มอเซต", core: "แบบเติมเกิดจากพันธะคู่ (PE, PP, PVC), แบบควบแน่นมีโมเลกุลเล็กหลุดออกเช่น น้ำ (ไนลอน, PET)", links: "ใช้ความรู้หมู่ฟังก์ชัน" }
+        ]
+      },
+      bio: {
+        id: "bio", shortName: "ชีววิทยา", tabLabel: "🧬 ชีววิทยา (17 บท)", name: "ชีววิทยา",
+        paceSec: 135, paceText: "02:15", totalQ: 40, mcqCount: 40, examMins: 90,
+        specText: "40 ข้อ (ปรนัย 5 ตัวเลือกทั้งหมด ข้อละ 2.5 คะแนน = 100 คะแนน) • เน้นวิเคราะห์ ก. ข. ค.",
+        clusters: [
+          { name: "กลุ่มที่ 1: เคมีพื้นฐาน เซลล์ และการหายใจระดับเซลล์", desc: "สารชีวโมเลกุล ออร์แกเนลล์ การลำเลียงผ่านเยื่อหุ้มเซลล์ และ ATP", chapters: [0, 1] },
+          { name: "กลุ่มที่ 2: พันธุศาสตร์ เทคโนโลยี DNA และวิวัฒนาการ", desc: "การแบ่งเซลล์ กฎเมนเดล ลิงเกจ การถอดรหัส-แปลรหัส และฮาร์ดี-ไวน์เบิร์ก", chapters: [2, 3, 4, 5] },
+          { name: "กลุ่มที่ 3: ชีววิทยาของพืชดอก", desc: "เนื้อเยื่อพืช การลำเลียงน้ำ-อาหาร พืช C3/C4/CAM และฮอร์โมนพืช", chapters: [6, 7, 8] },
+          { name: "กลุ่มที่ 4: ระบบร่างกายมนุษย์และสัตว์", desc: "ย่อย หมุนเวียนเลือด ภูมิคุ้มกัน หายใจ ขับถ่าย ประสาท ฮอร์โมน และสืบพันธุ์", chapters: [9, 10, 11, 12, 13, 14] },
+          { name: "กลุ่มที่ 5: ความหลากหลายทางชีวภาพและระบบนิเวศ", desc: "อนุกรมวิธาน สายวิวัฒนาการ การถ่ายทอดพลังงาน และประชากร", chapters: [15, 16] }
+        ],
+        chapters: [
+          { title: "บทที่ 1: เคมีที่เป็นพื้นฐานของสิ่งมีชีวิต", subs: "คาร์โบไฮเดรต โปรตีน ลิพิด กรดนิวคลีอิก • เอนไซม์", core: "พันธะไกลโคซิดิก (น้ำตาล), เปปไทด์ (โปรตีน), เอสเทอร์ (ไขมัน), ฟอสโฟไดเอสเทอร์ (DNA/RNA)", links: "เชื่อมโยงกับเยื่อหุ้มเซลล์และการจำลอง DNA" },
+          { title: "บทที่ 2: เซลล์และการทำงานของเซลล์", subs: "ออร์แกเนลล์ • การลำเลียงผ่านเซลล์ • การหายใจระดับเซลล์", core: "Krebs cycle เกิดที่ Matrix, ถ่ายทอดอิเล็กตรอนเกิดที่ Cristae; Active transport ใช้ ATP", links: "พื้นฐานของกระบวนการในพืชและสัตว์" },
+          { title: "บทที่ 3: โครโมโซมและสารพันธุกรรม", subs: "การจำลอง DNA • Transcription & Translation • มิวเทชัน", core: "สร้างสายใหม่ทิศ $5' \\rightarrow 3'$ เสมอ; เริ่มแปลรหัสที่ AUG หยุดที่ UAA, UAG, UGA", links: "เชื่อมโยงกับเทคโนโลยีทาง DNA" },
+          { title: "บทที่ 4: การถ่ายทอดลักษณะทางพันธุกรรม", subs: "กฎเมนเดล • นอกกฎเมนเดล • ยีนบนโครโมโซม X", core: "ยีนด้อยบนโครโมโซม X: พ่อเป็นโรคถ่ายทอดให้ลูกสาวทุกคน แต่ไม่ให้ลูกชาย!", links: "ออกผสมกับพันธุ์ประวัติ (Pedigree)" },
+          { title: "บทที่ 5: เทคโนโลยีทางดีเอ็นเอ", subs: "เอนไซม์ตัดจำเพาะ • PCR • Gel Electrophoresis", core: "Gel Electrophoresis: DNA ประจุลบวิ่งเข้าหาขั้วบวก โมเลกุลขนาดเล็กวิ่งเร็วกว่า", links: "ใช้หลักพันธะไฮโดรเจนเบสคู่สม" },
+          { title: "บทที่ 6: วิวัฒนาการ", subs: "การคัดเลือกโดยธรรมชาติ • สมดุลฮาร์ดี-ไวน์เบิร์ก", core: "$p + q = 1$ และ $p^2 + 2pq + q^2 = 1$ ($q^2$ คือความถี่ฟีโนไทป์ด้อย)", links: "เชื่อมโยงกับพันธุศาสตร์ประชากร" },
+          { title: "บทที่ 7: โครงสร้างและการเจริญเติบโตของพืชดอก", subs: "เนื้อเยื่อพืช • ราก ลำต้น ใบ ใบเลี้ยงเดี่ยว-คู่", core: "รากใบเลี้ยงเดี่ยวมี Pith ตรงกลาง, ลำต้นใบเลี้ยงคู่มี Vascular bundle เรียงเป็นวง", links: "เชื่อมโยงกับการลำเลียงน้ำและแร่ธาตุ" },
+          { title: "บทที่ 8: การลำเลียงและการสังเคราะห์ด้วยแสง", subs: "Xylem-Phloem • Light reaction & Calvin cycle • C3, C4, CAM", core: "พืช C4 ตรึง CO₂ ครั้งแรกที่ Mesophyll ด้วย PEP carboxylase (ได้ OAA) แล้วส่งไป Calvin cycle ที่ Bundle sheath", links: "ออกเปรียบเทียบ C3/C4/CAM แทบทุกปี" },
+          { title: "บทที่ 9: การสืบพันธุ์และการตอบสนองของพืชดอก", subs: "การปฏิสนธิซ้อน • ผลและเมล็ด • ฮอร์โมนพืช", core: "Double fertilization: สเปิร์ม 1 + ไข่ = ไซโกต ($2n$), สเปิร์ม 2 + โพลาร์นิวคลีไอ = เอนโดสเปิร์ม ($3n$)", links: "ฮอร์โมนพืช 5 กลุ่ม" },
+          { title: "บทที่ 10: ระบบย่อยอาหารและระบบหมุนเวียนเลือด", subs: "เอนไซม์ • ห้องหัวใจและลิ้นหัวใจ • หลอดเลือด", core: "เลือดดำเข้า RA &rarr; ไตรคัสปิด &rarr; RV &rarr; ปอด &rarr; LA &rarr; ไบคัสปิด &rarr; LV &rarr; Aorta", links: "เชื่อมโยงกับการแลกเปลี่ยนแก๊สที่ปอด" },
+          { title: "บทที่ 11: ระบบน้ำเหลืองและระบบภูมิคุ้มกัน", subs: "เซลล์ B และ T • วัคซีนและเซรุ่ม", core: "วัคซีน = Active immunity (กระตุ้นสร้างภูมิเอง), เซรุ่ม = Passive immunity (รับแอนติบอดีสำเร็จรูป)", links: "เชื่อมโยงกับหมู่เลือด ABO และ Rh" },
+          { title: "บทที่ 12: ระบบหายใจและระบบขับถ่าย", subs: "ลำเลียง O₂/CO₂ • หน่วยไต (Nephron) • ดุลยภาพน้ำ", core: "CO₂ ส่วนใหญ่ลำเลียงในรูป HCO₃⁻ ในพลาสมา; ดูดกลับกลูโคส 100% ที่ท่อขดส่วนต้น", links: "ฮอร์โมน ADH กระตุ้นดูดน้ำกลับที่ท่อรวม" },
+          { title: "บทที่ 13: ระบบประสาทและอวัยวะรับความรู้สึก", subs: "Action potential • สมอง • ตาและหู", core: "Depolarization: ช่อง Na⁺ เปิดไหลเข้าเซลล์, Repolarization: ช่อง K⁺ เปิดไหลออก", links: "เชื่อมโยงกับต่อมไร้ท่อผ่าน Hypothalamus" },
+          { title: "บทที่ 14: ระบบต่อมไร้ท่อและระบบสืบพันธุ์", subs: "ฮอร์โมนต่อมใต้สมอง ไทรอยด์ ตับอ่อน • รอบประจำเดือน", core: "LH surge กระตุ้นการตกไข่ในวันที่ 14 ของรอบเดือน; อินซูลินลดน้ำตาล, กลูคากอนเพิ่มน้ำตาล", links: "ออกผสมกับระบบประสาท" },
+          { title: "บทที่ 15: การเคลื่อนที่และพฤติกรรมของสัตว์", subs: "กล้ามเนื้อโครงร่าง • พฤติกรรม", core: "กล้ามเนื้อหดตัว: แถบ I และโซน H แคบลง แต่แถบ A กว้างเท่าเดิม", links: "ใช้พลังงาน ATP และ Ca²⁺" },
+          { title: "บทที่ 16: ความหลากหลายทางชีวภาพ", subs: "อนุกรมวิธาน • แบคทีเรีย โพรทิสต์ พืช ฟังไจ สัตว์", core: "ฟังไจมีผนังเซลล์เป็นไคทิน ไม่สังเคราะห์แสง", links: "เชื่อมโยงกับ Phylogenetic tree" },
+          { title: "บทที่ 17: ระบบนิเวศและประชากร", subs: "กฎ 10% • วัฏจักรสาร • กราฟประชากร", core: "พลังงานถ่ายทอดต่อได้ 10% ต่อลำดับขั้น; กราฟตัว S มี Carrying capacity (K)", links: "เชื่อมโยงกับสมดุลประชากร" }
+        ]
+      },
+      tpat1: {
+        id: "tpat1", shortName: "TPAT 1 เชาวน์", tabLabel: "🧠 TPAT 1 เชาวน์ (8 หมวด)", name: "TPAT 1 พาร์ทเชาวน์ปัญญา",
+        paceSec: 100, paceText: "01:40", totalQ: 45, mcqCount: 45, examMins: 75,
+        specText: "45 ข้อ (ปรนัย 5 ตัวเลือกทั้งหมด) • เวลา 75 นาที (เฉลี่ย 1 นาที 40 วินาที/ข้อ)",
+        clusters: [
+          { name: "กลุ่มที่ 1: มิติสัมพันธ์และแบบรูป", desc: "อนุกรมตัวเลข-ภาพ การคลี่-พับลูกบาศก์ และตารางความสัมพันธ์", chapters: [0, 1, 7] },
+          { name: "กลุ่มที่ 2: ตรรกศาสตร์และเหตุผลทางภาษา", desc: "เงื่อนไขสัญลักษณ์ เงื่อนไขภาษา อุปมาอุปไมย และการสรุปความ", chapters: [2, 3] },
+          { name: "กลุ่มที่ 3: วิเคราะห์เชิงปริมาณและข้อมูล", desc: "โจทย์ปัญหาเชาวน์ กราฟ-ตาราง และความเพียงพอของข้อมูล", chapters: [4, 5, 6] }
+        ],
+        chapters: [
+          { title: "หมวด 1: อนุกรมตัวเลขและอนุกรมภาพ", subs: "อนุกรมหลายชั้น • อนุกรมสลับชุด", core: "เช็กผลต่างชั้นที่ 1 และ 2 ก่อน ถ้าขึ้นๆ ลงๆ ให้แยกชุดเลขคี่กับเลขคู่", links: "ใช้พื้นฐานลำดับและอนุกรม" },
+          { title: "หมวด 2: มิติสัมพันธ์และรูปคลี่-พับกล่อง", subs: "ด้านตรงข้ามลูกบาศก์ • การหมุน 3 มิติ", core: "รูปคลี่ลูกบาศก์: ช่องที่เว้นคั่น 1 ช่องจะอยู่ 'ด้านตรงข้ามกันเสมอ' และไม่มีทางเห็นพร้อมกัน", links: "ตัดช้อยส์ด้านตรงข้ามติดกันออกทันที" },
+          { title: "หมวด 3: ตรรกศาสตร์และเงื่อนไขสัญลักษณ์/ภาษา", subs: "Contrapositive • เงื่อนไข >, <, =", core: "ถ้า $P \\rightarrow Q$ จริง สรุปได้แค่ $\\sim Q \\rightarrow \\sim P$ ห้ามสรุปย้อนกลับ", links: "ใช้หลักตรรกศาสตร์คณิตศาสตร์" },
+          { title: "หมวด 4: อุปมาอุปไมยและเหตุผลทางภาษา", subs: "ความสัมพันธ์คำคู่ • ใจความสำคัญ", core: "สร้างประโยคเชื่อมความสัมพันธ์ที่แคบและตรงที่สุดระหว่างคู่แรก", links: "ระวังช้อยส์สลับหน้า-หลัง" },
+          { title: "หมวด 5: คณิตศาสตร์เชิงวิเคราะห์และโจทย์ปัญหาเชาวน์", subs: "ร้อยละ กำไร-ขาดทุน • อัตราเร็ว • งาน", core: "ตั้งสมการเชื่อม 'ราคาขายจริง' หรือ 'งานทั้งหมด' จาก 2 เงื่อนไข", links: "ข้อไหนเกิน 2 นาทีให้ข้ามก่อน" },
+          { title: "หมวด 6: การวิเคราะห์ข้อมูล ตาราง และกราฟ", subs: "กราฟแท่ง-วงกลม • สัดส่วน", core: "ประมาณค่าตัวเลขคร่าวๆ ก่อนคำนวณละเอียดเพื่อตัดช้อยส์", links: "ใช้พื้นฐานสถิติ" },
+          { title: "หมวด 7: ความเพียงพอของข้อมูล (Data Sufficiency)", subs: "วิเคราะห์ข้อมูล ก. และ ข. • ตัวเลือก 1-5", core: "เช็ก ก. อย่างเดียวก่อน แล้วค่อยเช็ก ข. อย่างเดียว; ระวังสมการกำลังสองที่ให้ 2 ค่า!", links: "1:ก.พอ, 2:ข.พอ, 3:คู่กัน, 4:อย่างใดอย่างหนึ่ง, 5:ไม่พอ" },
+          { title: "หมวด 8: แบบรูปและความสัมพันธ์เชิงระบบ", subs: "เมทริกซ์ตัวเลข 3×3 • รหัสลับ", core: "หาความสัมพันธ์แนวนอน แนวตั้ง หรือแนวทแยง", links: "ฝึกสังเกตแพทเทิร์นตัวเลข" }
+        ]
+      }
+    };
+
+    // ==================== 3. STARTER QUESTIONS & SEPARATED CHEM / BIO GAME DECKS ====================
+    const STARTER_QUESTIONS = [
+      { id: "q_m1", subject: "math", chapterIdx: 0, diff: 1, format: "mcq", isNew: false, prompt: "กำหนดให้ $A = \\{1, 2, \\{1, 2\\}, 3\\}$ จำนวนสับเซตแท้ของ $A$ เท่ากับข้อใด", choices: ["7", "8", "15", "16", "31"], answer: "3", solution: "สมาชิก $n(A) = 4$ สับเซตแท้ $= 2^4 - 1 = 15$", keyword: "สับเซตแท้ต้องลบตัวมันเองออก 1 ตัวเสมอ" },
+      { id: "q_m2", subject: "math", chapterIdx: 4, diff: 2, format: "mcq", isNew: false, prompt: "ผลบวกของคำตอบทั้งหมดของสมการ $\\log_2(x - 1) + \\log_2(x - 3) = 3$ เท่ากับข้อใด", choices: ["4", "5", "6", "7", "8"], answer: "2", solution: "$(x-1)(x-3)=8 \\Rightarrow x=5,-1$ แต่หลัง $\\log$ ต้อง $>0$ จึงใช้ได้เฉพาะ $x=5$", keyword: "หลัง log ต้อง > 0 เสมอ อย่าลืมเช็กเงื่อนไขก่อนตอบ!" },
+      { id: "q_m3", subject: "math", chapterIdx: 11, diff: 4, format: "gridin", isNew: true, prompt: "จงหาพื้นที่ที่ปิดล้อมด้วยเส้นโค้ง $y = x^2 - 4x$ กับแกน $X$ ตั้งแต่ $x = 0$ ถึง $x = 4$ (ตอบทศนิยม 2 ตำแหน่ง)", choices: [], answer: "10.67", solution: "กราฟอยู่ใต้แกน X: $|\\int_0^4 (x^2 - 4x)dx| = |-32/3| = 10.67$", keyword: "พื้นที่ใต้แกน X ต้องใส่ค่าสัมบูรณ์" },
+      { id: "q_p1", subject: "phy", chapterIdx: 0, diff: 1, format: "mcq", isNew: false, prompt: "ผลลัพธ์ของ $2.45 + 1.2$ ตามหลักเลขนัยสำคัญมีค่าเท่าใด", choices: ["3.6", "3.65", "3.7", "4.0", "3.650"], answer: "3", solution: "บวกลบยึดทศนิยมน้อยสุด (1 ตำแหน่ง): $3.65 \\approx 3.7$", keyword: "บวกลบยึดทศนิยมน้อยสุด คูณหารยึดเลขนัยสำคัญน้อยสุด" },
+      { id: "q_p2", subject: "phy", chapterIdx: 1, diff: 2, format: "mcq", isNew: false, prompt: "ปล่อยวัตถุให้ตกอิสระจากยอดตึกสูง $19.6\\text{ m}$ วัตถุตกถึงพื้นด้วยอัตราเร็วเท่าใด ($g = 9.8\\text{ m/s}^2$)", choices: ["9.8 m/s", "14.0 m/s", "19.6 m/s", "24.5 m/s", "39.2 m/s"], answer: "3", solution: "$v^2 = 2(9.8)(19.6) = 19.6^2 \\Rightarrow v = 19.6\\text{ m/s}$", keyword: "ใช้ g = 9.8 m/s² ตามหน้าปกข้อสอบ" },
+      { id: "q_c1", subject: "chem", chapterIdx: 1, diff: 1, format: "mcq", isNew: false, prompt: "การจัดเรียงอิเล็กตรอนในสถานะพื้นของโครเมียม ($_{24}\\text{Cr}$) ข้อใดถูกต้อง", choices: ["[Ar] 4s² 3d⁴", "[Ar] 4s¹ 3d⁵", "[Ar] 4s² 3d⁵", "[Ar] 3d⁶", "[Ar] 4s¹ 3d⁴"], answer: "2", solution: "Cr บรรจุครึ่งที่ 3d⁵ เสถียรกว่า จึงเป็น [Ar] 4s¹ 3d⁵", keyword: "ข้อยกเว้น Cr = 4s¹ 3d⁵ และ Cu = 4s¹ 3d¹⁰" },
+      { id: "q_c2", subject: "chem", chapterIdx: 9, diff: 4, format: "gridin", isNew: true, prompt: "สารละลายกรดซัลฟิวริก (H2SO4) เข้มข้น $0.005\\text{ mol/dm}^3$ แตกตัวสมบูรณ์ 2 ขั้น มีค่า pH เท่าใด", choices: [], answer: "2.00", solution: "$[\\text{H}^+] = 2 \\times 0.005 = 10^{-2} \\Rightarrow \\text{pH} = 2.00$", keyword: "H₂SO₄ แตกตัวให้ H⁺ 2 เท่า" },
+      { id: "q_b1", subject: "bio", chapterIdx: 0, diff: 1, format: "mcq", isNew: false, prompt: "พันธะเคมีที่เชื่อมระหว่างกรดอะมิโนสองโมเลกุลในสายพอลิเพปไทด์คือพันธะใด", choices: ["พันธะไกลโคซิดิก", "พันธะเปปไทด์", "พันธะเอสเทอร์", "พันธะฟอสโฟไดเอสเทอร์", "พันธะไฮโดรเจน"], answer: "2", solution: "กรดอะมิโนเชื่อมต่อกันด้วยพันธะเปปไทด์ (Peptide bond)", keyword: "น้ำตาล=ไกลโคซิดิก | โปรตีน=เปปไทด์ | ไขมัน=เอสเทอร์" },
+      { id: "q_b2", subject: "bio", chapterIdx: 7, diff: 3, format: "mcq", isNew: false, prompt: "พิจารณาข้อความเกี่ยวกับพืช C4:<br><b>ก.</b> ตรึง CO2 ครั้งแรกที่ Mesophyll ด้วยเอนไซม์ RuBisCO<br><b>ข.</b> สารเสถียรตัวแรกคือ OAA (4C)<br><b>ค.</b> วัฏจักรคัลวินเกิดในเซลล์ Bundle sheath<br>ข้อใดถูกต้อง", choices: ["ก. และ ข.", "ข. และ ค.", "ก. และ ค.", "ข. เพียงข้อเดียว", "ถูกทุกข้อ"], answer: "2", solution: "ก. ผิด เพราะครั้งแรกรับด้วย PEP carboxylase ส่วน ข. และ ค. ถูก", keyword: "พืช C4: Mesophyll ใช้ PEP carboxylase | Bundle sheath ใช้ RuBisCO" },
+      { id: "q_t1", subject: "tpat1", chapterIdx: 0, diff: 1, format: "mcq", isNew: false, prompt: "จงหาตัวเลขถัดไปในอนุกรม: $2, 6, 12, 20, 30, \\dots$", choices: ["38", "40", "42", "44", "48"], answer: "3", solution: "ผลต่างเพิ่มทีละ 2 (+4, +6, +8, +10, +12) ได้ $30 + 12 = 42$", keyword: "เช็กผลต่างชั้นที่ 1 และ 2 ก่อน" },
+      { id: "q_t2", subject: "tpat1", chapterIdx: 6, diff: 4, format: "mcq", isNew: true, prompt: "<b>[ความเพียงพอของข้อมูล]</b> กำหนด $x$ เป็นจำนวนเต็มบวก จงหาค่า $x$<br><b>ข้อมูล ก.:</b> $x^2 - 5x + 6 = 0$<br><b>ข้อมูล ข.:</b> $x$ เป็นจำนวนเฉพาะ", choices: ["ตัวเลือก 1 (ก. พอ)", "ตัวเลือก 2 (ข. พอ)", "ตัวเลือก 3 (ใช้ร่วมกัน)", "ตัวเลือก 4 (อย่างใดอย่างหนึ่ง)", "ตัวเลือก 5 (ยังไม่เพียงพอ)"], answer: "5", solution: "ก. ได้ $x=2,3$ และ ข. ทั้ง $2$ และ $3$ ต่างก็เป็นจำนวนเฉพาะ ยังระบุค่าเดียวไม่ได้", keyword: "2 เป็นจำนวนเฉพาะคู่ตัวเดียว!" }
+    ];
+
+    // STRICTLY SEPARATED CHEMISTRY & BIOLOGY GAME DECKS
+    const CHEM_GAME_DATA = {
+      match: [
+        { id: "cm1", left: "🧪 ตะกอน AgCl", right: "ตะกอนสีขาว ละลายใน NH₃" },
+        { id: "cm2", left: "🧪 ฟีนอล์ฟทาลีน (pH > 10)", right: "ไม่มีสี &rarr; สีชมพูเข้ม" },
+        { id: "cm3", left: "🧪 หมู่เอสเทอร์ (-COO-)", right: "กรดคาร์บอกซิลิก + แอลกอฮอล์" },
+        { id: "cm4", left: "🧪 Anode ในเซลล์ไฟฟ้า", right: "เกิดปฏิกิริยา Oxidation (จ่าย e⁻)" },
+        { id: "cm5", left: "🧪 ตัวเร่งปฏิกิริยา (Catalyst)", right: "ลดค่า Ea แต่ไม่เปลี่ยนค่า K" },
+        { id: "cm6", left: "🧪 พันธะไฮโดรเจน (H-bond)", right: "H เกาะกับ F, O หรือ N" }
+      ],
+      sequences: [
+        {
+          title: "🧪 ลำดับขั้นตอนการไทเทรตกรด-เบสอย่างถูกต้อง",
+          steps: ["1. กลั้วปิเปตต์ด้วยสารละลายตัวอย่างและบิวเรตต์ด้วยสารมาตรฐาน", "2. ปิเปตต์สารละลายตัวอย่างใส่ขวดรูปชมพู่", "3. หยดอินดิเคเตอร์ที่เหมาะสม 2–3 หยด", "4. ไขสารมาตรฐานจากบิวเรตต์พร้อมเขย่าวนตลอดเวลา", "5. หยุดไขทันทีที่สีอินดิเคเตอร์เปลี่ยนถาวร (จุดยุติ)"]
+        },
+        {
+          title: "🧪 ลำดับขั้นตอนการคำนวณปริมาณสัมพันธ์ (Stoichiometry)",
+          steps: ["1. เขียนและดุลสมการเคมีให้ถูกต้อง", "2. เปลี่ยนข้อมูลสารตั้งต้นทุกตัวให้เป็นหน่วยโมล (mol)", "3. หารโมลด้วยเลขสัมประสิทธิ์เพื่อหาสารกำหนดปริมาณ", "4. เทียบอัตราส่วนโมลกับสารผลิตภัณฑ์ที่ต้องการหา", "5. แปลงหน่วยโมลกลับเป็นกรัมหรือปริมาตรแก๊ส"]
+        }
+      ],
+      busters: [
+        { text: "ในปฏิกิริยาสมดุล การเติมตัวเร่งปฏิกิริยา (Catalyst) จะทำให้ค่าคงที่สมดุล K เพิ่มขึ้น", isTrue: false, trapWord: "ค่าคงที่สมดุล K เพิ่มขึ้น", fix: "หลอก! ตัวเร่งปฏิกิริยาลด Ea ทำให้เข้าสู่สมดุลเร็วขึ้น แต่ค่า K เปลี่ยนตามอุณหภูมิเท่านั้น" },
+        { text: "โครเมียม (Cr, Z=24) มีการจัดเรียงอิเล็กตรอนในสถานะพื้นเป็น [Ar] 4s² 3d⁴", isTrue: false, trapWord: "4s² 3d⁴", fix: "หลอก! บรรจุครึ่งเสถียรกว่า จึงเป็น [Ar] 4s¹ 3d⁵" },
+        { text: "ในการเจือจางกรดเข้มข้น ต้องค่อยๆ รินกรดลงในน้ำพร้อมคนตลอดเวลา", isTrue: true, trapWord: "", fix: "ถูกต้อง! การคายความร้อนจะถูกน้ำดูดซับไว้ ป้องกันกรดกระเด็น" }
+      ]
+    };
+
+    const BIO_GAME_DATA = {
+      match: [
+        { id: "bm1", left: "🧬 LH Surge", right: "กระตุ้นการตกไข่วันที่ 14" },
+        { id: "bm2", left: "🧬 ฮอร์โมน ADH", right: "ดูดน้ำกลับที่ท่อขดส่วนปลายและท่อรวม" },
+        { id: "bm3", left: "🧬 พืช C4 (Mesophyll)", right: "ใช้เอนไซม์ PEP carboxylase ตรึง CO₂" },
+        { id: "bm4", left: "🧬 Krebs Cycle", right: "เกิดขึ้นที่บริเวณ Matrix ของไมโทคอนเดรีย" },
+        { id: "bm5", left: "🧬 Double Fertilization", right: "ได้ไซโกต (2n) และเอนโดสเปิร์ม (3n)" },
+        { id: "bm6", left: "🧬 วัคซีน (Vaccine)", right: "ภูมิคุ้มกันก่อเอง (Active Immunity)" }
+      ],
+      sequences: [
+        {
+          title: "🧬 ลำดับการไหลเวียนเลือดผ่านห้องหัวใจและลิ้นหัวใจ",
+          steps: ["1. Right Atrium (หัวใจห้องบนขวา)", "2. Tricuspid Valve (ลิ้นไตรคัสปิด)", "3. Right Ventricle (หัวใจห้องล่างขวา)", "4. Pulmonary Artery & ปอด (ฟอกเลือด)", "5. Left Atrium & ลิ้นไบคัสปิด", "6. Left Ventricle -> Aorta"]
+        },
+        {
+          title: "🧬 ลำดับการทำงานของเอนไซม์ในการจำลอง DNA",
+          steps: ["1. Helicase คลายเกลียวคู่ DNA", "2. Primase สร้าง RNA primer", "3. DNA Polymerase III ต่อสายใหม่ 5' -> 3'", "4. DNA Polymerase I แทนที่ primer ด้วย DNA", "5. DNA Ligase เชื่อม Okazaki fragments"]
+        }
+      ],
+      busters: [
+        { text: "ในพืช C4 การตรึงคาร์บอนไดออกไซด์ครั้งแรกที่เซลล์ Mesophyll ใช้เอนไซม์ RuBisCO", isTrue: false, trapWord: "RuBisCO", fix: "หลอก! ครั้งแรกที่ Mesophyll ใช้ PEP carboxylase ส่วน RuBisCO อยู่ใน Bundle sheath" },
+        { text: "การดูดกลับกลูโคสและกรดอะมิโนทั้งหมดในหน่วยไตเกิดขึ้นที่ท่อขดส่วนต้น", isTrue: true, trapWord: "", fix: "ถูกต้อง! ท่อขดส่วนต้นดูดกลับสารอาหารที่มีประโยชน์ 100%" },
+        { text: "แก๊สคาร์บอนไดออกไซด์ส่วนใหญ่ในเลือดลำเลียงโดยจับกับฮีโมโกลบินในเม็ดเลือดแดง", isTrue: false, trapWord: "จับกับฮีโมโกลบิน", fix: "หลอก! ประมาณ 70% ลำเลียงในรูปไอออนไบคาร์บอเนต (HCO₃⁻) ในพลาสมา" }
+      ]
+    };
+
+    // ==================== 4. INDEXEDDB HIGH-CAPACITY IMAGE VAULT ====================
+    const IDB_NAME = "SciMathVaultImages";
+    const IDB_STORE = "images";
+    let idbInstance = null;
+
+    function initIndexedDB() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) { resolve(null); return; }
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = (e) => { idbInstance = e.target.result; resolve(idbInstance); };
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    function idbPutImage(key, dataUrl) {
+      return new Promise((resolve) => {
+        if (!idbInstance) {
+          try { localStorage.setItem("img_" + key, dataUrl); } catch (e) {}
+          resolve();
+          return;
+        }
+        const tx = idbInstance.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(dataUrl, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    }
+
+    function idbGetImage(key) {
+      return new Promise((resolve) => {
+        if (!key) { resolve(""); return; }
+        if (key.startsWith("data:")) { resolve(key); return; }
+        if (!idbInstance) { resolve(localStorage.getItem("img_" + key) || ""); return; }
+        const tx = idbInstance.transaction(IDB_STORE, "readonly");
+        const req = tx.objectStore(IDB_STORE).get(key);
+        req.onsuccess = () => resolve(req.result || "");
+        req.onerror = () => resolve("");
+      });
+    }
+
+    function compressImageFile(file, cb, maxW = 1100) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          cb(canvas.toDataURL("image/jpeg", 0.75));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsText ? reader.readAsDataURL(file) : null;
+    }
+
+    // ==================== 5. STATE, SANDBOX MODE & SMART HYBRID CLOUD SYNC ====================
+    const REAL_STORE_KEY = "scimathvault_real_v4";
+    const SANDBOX_STORE_KEY = "scimathvault_sandbox_v4";
+    const SYNC_CFG_KEY = "scimathvault_sync_cfg";
+
+    let isSandbox = false;
+    let unsyncedActions = 0;
+    let syncConfig = { url: "", pin: "" };
+
+    function createDefaultData(isDemo = false) {
+      return {
+        activeSubject: "math",
+        tpatDate: "2026-12-13",
+        questions: JSON.parse(JSON.stringify(STARTER_QUESTIONS)),
+        traps: [
+          { id: "tr_1", subject: "math", chapterIdx: 4, cause: "cond", text: "หลัง log ต้อง > 0 เสมอ! ได้คำตอบติดลบหรือทำให้หลัง log ≤ 0 ต้องตัดทิ้งทันที", repeatCount: isDemo ? 3 : 1, defusedCount: 1, imgKey: "", masks: [], linkedQId: "q_m2" },
+          { id: "tr_2", subject: "phy", chapterIdx: 0, cause: "calc", text: "บวกลบยึดทศนิยมน้อยสุด ส่วนคูณหารยึดเลขนัยสำคัญน้อยสุด อย่าจำสลับกัน", repeatCount: 1, defusedCount: 0, imgKey: "", masks: [], linkedQId: "q_p1" },
+          { id: "tr_3", subject: "bio", chapterIdx: 7, cause: "read", text: "พืช C4: Mesophyll ใช้ PEP carboxylase (ไม่ใช่ RuBisCO)", repeatCount: 2, defusedCount: 1, imgKey: "", masks: [], linkedQId: "q_b2" }
+        ],
+        chapterRounds: {},
+        cheatSheets: {},
+        mySolutions: {},
+        srMap: { "q_m2": { strikes: 1, nextDue: Date.now() - 3600000 } },
+        statsMap: isDemo ? {
+          "q_m1": { attempts: 3, correct: 3, totalSec: 210, lastPlayed: Date.now() },
+          "q_m2": { attempts: 2, correct: 1, totalSec: 260, lastPlayed: Date.now() },
+          "q_p1": { attempts: 2, correct: 2, totalSec: 150, lastPlayed: Date.now() },
+          "q_c1": { attempts: 2, correct: 2, totalSec: 120, lastPlayed: Date.now() },
+          "q_b1": { attempts: 3, correct: 3, totalSec: 180, lastPlayed: Date.now() },
+          "q_b2": { attempts: 2, correct: 1, totalSec: 220, lastPlayed: Date.now() }
+        } : {},
+        mockSets: [
+          { id: "ms_1", subject: "math", title: "ชุดมาตรฐาน A-Level คณิต 1 #1", pdfUrl: "", keys: [] },
+          { id: "ms_2", subject: "phy", title: "ชุดมาตรฐาน A-Level ฟิสิกส์ #1", pdfUrl: "", keys: [] },
+          { id: "ms_3", subject: "chem", title: "ชุดมาตรฐาน A-Level เคมี #1", pdfUrl: "", keys: [] },
+          { id: "ms_4", subject: "bio", title: "ชุดมาตรฐาน A-Level ชีววิทยา #1", pdfUrl: "", keys: [] },
+          { id: "ms_5", subject: "tpat1", title: "ชุดมาตรฐาน TPAT 1 เชาวน์ #1", pdfUrl: "", keys: [] }
+        ],
+        mockHistory: isDemo ? {
+          math: [{ date: "2026-11-22", score: 54, condition: "⏱️ คุมเวลาพลาด", firstHalf: 68, secondHalf: 40 }, { date: "2026-12-05", score: 65, condition: "⚡ สมาธิเต็มร้อย", firstHalf: 72, secondHalf: 58 }],
+          phy: [{ date: "2026-11-28", score: 58, condition: "😴 ล้า/ง่วง", firstHalf: 64, secondHalf: 52 }],
+          chem: [{ date: "2026-12-01", score: 62, condition: "⚡ สมาธิเต็มร้อย", firstHalf: 68, secondHalf: 56 }],
+          bio: [{ date: "2026-12-03", score: 68, condition: "⚡ สมาธิเต็มร้อย", firstHalf: 72, secondHalf: 64 }],
+          tpat1: [{ date: "2026-12-06", score: 72, condition: "⚡ สมาธิเต็มร้อย", firstHalf: 76, secondHalf: 68 }]
+        } : { math: [], phy: [], chem: [], bio: [], tpat1: [] },
+        chemMatchPairs: JSON.parse(JSON.stringify(CHEM_GAME_DATA.match)),
+        bioMatchPairs: JSON.parse(JSON.stringify(BIO_GAME_DATA.match))
+      };
+    }
+
+    let state = createDefaultData(false);
+
+    function loadAppState() {
+      try {
+        const cfg = localStorage.getItem(SYNC_CFG_KEY);
+        if (cfg) syncConfig = JSON.parse(cfg);
+      } catch (e) {}
+
+      const key = isSandbox ? SANDBOX_STORE_KEY : REAL_STORE_KEY;
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) state = { ...createDefaultData(isSandbox), ...JSON.parse(raw) };
+        else state = createDefaultData(isSandbox);
+      } catch (e) {
+        state = createDefaultData(isSandbox);
+      }
+      updateEnvUI();
+    }
+
+    function saveAppState(trackAction = true) {
+      const key = isSandbox ? SANDBOX_STORE_KEY : REAL_STORE_KEY;
+      try {
+        localStorage.setItem(key, JSON.stringify(state));
+      } catch (e) {
+        toast("⚠️ พื้นที่ข้อความเต็ม แนะนำกดสำรองข้อมูล");
+      }
+
+      if (!isSandbox && trackAction) {
+        unsyncedActions++;
+        if (unsyncedActions >= 5) {
+          document.getElementById("syncReminderDot").classList.remove("hidden");
+        }
+        if (syncConfig.url && syncConfig.pin) {
+          pushToCloudSilently();
+        }
+      }
+    }
+
+    function toggleSandboxMode(forceVal = null) {
+      isSandbox = forceVal !== null ? forceVal : !isSandbox;
+      loadAppState();
+      renderCurrentView();
+      toast(isSandbox ? "🧪 เข้าสู่โหมดทดลองเล่น (Sandbox) แล้ว" : "📚 กลับสู่ข้อมูลจริงของฉันแล้ว");
+    }
+
+    function resetSandboxData() {
+      state = createDefaultData(true);
+      saveAppState(false);
+      renderCurrentView();
+      toast("🔄 รีเซ็ตข้อมูลโหมดทดลองเรียบร้อย!");
+    }
+
+    function updateEnvUI() {
+      const banner = document.getElementById("sandboxTopBanner");
+      const btn = document.getElementById("envModeToggleBtn");
+      banner.classList.toggle("hidden", !isSandbox);
+      if (isSandbox) {
+        btn.textContent = "🧪 โหมดทดลองเล่น";
+        btn.classList.add("btn-amber");
+      } else {
+        btn.textContent = "📚 ข้อมูลจริงของฉัน";
+        btn.classList.remove("btn-amber");
+      }
+    }
+
+    // Smart Hybrid Cloud Sync (6-Digit PIN + Firebase Realtime DB REST API)
+    function hashPinToPath(pin) {
+      let h = 5381;
+      for (let i = 0; i < pin.length; i++) h = ((h << 5) + h) + pin.charCodeAt(i);
+      return "vault_" + Math.abs(h).toString(16) + "_" + pin;
+    }
+
+    function openCloudSyncModal() {
+      document.getElementById("syncFirebaseUrlInput").value = syncConfig.url || "";
+      document.getElementById("syncPinInput").value = syncConfig.pin || "";
+      openModal("cloudSyncModal");
+    }
+
+    async function saveAndPushCloudSync() {
+      const url = document.getElementById("syncFirebaseUrlInput").value.trim().replace(/\/$/, "");
+      const pin = document.getElementById("syncPinInput").value.trim();
+      if (!url || pin.length !== 6) {
+        toast("⚠️ กรุณากรอก URL ของ Firebase และรหัส PIN 6 หลัก");
+        return;
+      }
+      syncConfig = { url, pin };
+      localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncConfig));
+      await pushToCloudSilently(true);
+    }
+
+    async function pushToCloudSilently(showToast = false) {
+      if (!syncConfig.url || !syncConfig.pin || isSandbox) return;
+      try {
+        const endpoint = `${syncConfig.url}/scimath_vaults/${hashPinToPath(syncConfig.pin)}.json`;
+        const payload = { ...state, updatedAt: Date.now() };
+        const res = await fetch(endpoint, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        unsyncedActions = 0;
+        document.getElementById("syncReminderDot").classList.add("hidden");
+        if (showToast) toast("☁️ ซิงค์ข้อมูลขึ้น Cloud สำเร็จ! พร้อมเปิดบนอีกเครื่องด้วย PIN เดียวกัน");
+      } catch (e) {
+        if (showToast) toast("❌ เชื่อมต่อ Cloud ไม่สำเร็จ กรุณาเช็ก URL และ Test Mode");
+      }
+    }
+
+    async function pullFromCloudSync() {
+      const url = document.getElementById("syncFirebaseUrlInput").value.trim().replace(/\/$/, "");
+      const pin = document.getElementById("syncPinInput").value.trim();
+      if (!url || pin.length !== 6) {
+        toast("⚠️ กรุณากรอก URL และรหัส PIN 6 หลัก");
+        return;
+      }
+      syncConfig = { url, pin };
+      localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncConfig));
+      try {
+        const endpoint = `${syncConfig.url}/scimath_vaults/${hashPinToPath(syncConfig.pin)}.json`;
+        const res = await fetch(endpoint);
+        const remote = await res.json();
+        if (!remote || !remote.questions) {
+          toast("⚠️ ยังไม่พบข้อมูลสำหรับรหัส PIN นี้บน Cloud");
+          return;
+        }
+        state = { ...createDefaultData(false), ...remote };
+        saveAppState(false);
+        closeModal("cloudSyncModal");
+        renderCurrentView();
+        toast("📥 ดึงข้อมูลล่าสุดจาก Cloud เรียบร้อย!");
+      } catch (e) {
+        toast("❌ ดึงข้อมูลไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อ");
+      }
+    }
+
+    async function exportFullBackupWithImages() {
+      const imagesBundle = {};
+      for (const tr of state.traps) {
+        if (tr.imgKey) imagesBundle[tr.imgKey] = await idbGetImage(tr.imgKey);
+      }
+      for (const k of Object.keys(state.cheatSheets)) {
+        const ik = state.cheatSheets[k]?.imgKey;
+        if (ik) imagesBundle[ik] = await idbGetImage(ik);
+      }
+      const bundle = { state, imagesBundle };
+      const blob = new Blob([JSON.stringify(bundle)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `SciMathVault_FullBackup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      toast("💾 ส่งออกไฟล์สำรองรวมรูปภาพเรียบร้อย!");
+    }
+
+    function importFullBackupWithImages(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = async (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed.state) {
+            state = { ...createDefaultData(false), ...parsed.state };
+            if (parsed.imagesBundle) {
+              for (const [k, val] of Object.entries(parsed.imagesBundle)) {
+                await idbPutImage(k, val);
+              }
+            }
+          } else if (parsed.questions) {
+            state.questions = [...parsed.questions, ...state.questions];
+          }
+          saveAppState(false);
+          closeModal("cloudSyncModal");
+          renderCurrentView();
+          toast("📂 กู้คืนข้อมูลและรูปภาพเรียบร้อย!");
+        } catch (err) {
+          toast("❌ ไฟล์สำรองไม่ถูกต้อง");
+        }
+      };
+      r.readAsText(file);
+    }
+
+    // ==================== 6. IMAGE OCCLUSION PRO (OPAQUE CLOSED / 1PX THIN REVEALED) ====================
+    function renderOcclusionWidget(containerEl, imgSrc, masks, options = {}) {
+      if (!imgSrc) { containerEl.innerHTML = ""; return; }
+      const { editable = false, gameMode = false, onMasksChange = null } = options;
+
+      const stage = document.createElement("div");
+      stage.className = "occlusion-stage";
+      const img = document.createElement("img");
+      img.src = imgSrc;
+      stage.appendChild(img);
+
+      (masks || []).forEach((m, idx) => {
+        const box = document.createElement("div");
+        box.className = `occ-box ${gameMode ? "game-occ" : ""}`;
+        box.style.left = m.x + "%";
+        box.style.top = m.y + "%";
+        box.style.width = m.w + "%";
+        box.style.height = m.h + "%";
+        box.textContent = editable ? `ปิด #${idx + 1}` : "แตะเปิด";
+        box.onclick = (ev) => {
+          ev.stopPropagation();
+          box.classList.toggle("revealed");
+        };
+        stage.appendChild(box);
+      });
+
+      if (editable && onMasksChange) {
+        let startX = 0, startY = 0, drawing = false, previewBox = null;
+        stage.addEventListener("pointerdown", (e) => {
+          if (e.target.classList.contains("occ-box")) return;
+          const rect = stage.getBoundingClientRect();
+          startX = ((e.clientX - rect.left) / rect.width) * 100;
+          startY = ((e.clientY - rect.top) / rect.height) * 100;
+          drawing = true;
+          previewBox = document.createElement("div");
+          previewBox.className = `occ-box ${gameMode ? "game-occ" : ""}`;
+          previewBox.style.left = startX + "%";
+          previewBox.style.top = startY + "%";
+          stage.appendChild(previewBox);
+        });
+
+        stage.addEventListener("pointermove", (e) => {
+          if (!drawing || !previewBox) return;
+          const rect = stage.getBoundingClientRect();
+          const curX = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+          const curY = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+          previewBox.style.left = Math.min(startX, curX) + "%";
+          previewBox.style.top = Math.min(startY, curY) + "%";
+          previewBox.style.width = Math.abs(curX - startX) + "%";
+          previewBox.style.height = Math.abs(curY - startY) + "%";
+        });
+
+        stage.addEventListener("pointerup", () => {
+          if (!drawing || !previewBox) return;
+          drawing = false;
+          const w = parseFloat(previewBox.style.width) || 0;
+          const h = parseFloat(previewBox.style.height) || 0;
+          if (w > 2.5 && h > 2.5) {
+            masks.push({ x: parseFloat(previewBox.style.left), y: parseFloat(previewBox.style.top), w, h });
+            onMasksChange(masks);
+          }
+          renderOcclusionWidget(containerEl, imgSrc, masks, options);
+        });
+      }
+
+      containerEl.innerHTML = "";
+      containerEl.appendChild(stage);
+      if (editable) {
+        const hint = document.createElement("div");
+        hint.style.cssText = "font-size:0.74rem; color:var(--muted); margin-top:4px;";
+        hint.textContent = "💡 ลากนิ้ว/เมาส์บนรูปเพื่อสร้างกล่องปิดทึบ (แตะที่กล่องเพื่อเปิด/ปิดคำตอบ)";
+        containerEl.appendChild(hint);
+      }
+    }
+
+    function hideAllOcclusionBoxes(containerId) {
+      const root = document.getElementById(containerId);
+      if (!root) return;
+      root.querySelectorAll(".occ-box").forEach(b => b.classList.remove("revealed"));
+      toast("🙈 ปิดกล่องคำตอบทั้งหมดแล้ว!");
+    }
+
+    // ==================== 7. NAVIGATION & COUNTDOWNS ====================
+    let activeView = "home";
+    let studyFilter = "all";
+
+    function updateTpatDate(val) {
+      if (!val) return;
+      state.tpatDate = val;
+      saveAppState(false);
+      renderCountdowns();
+    }
+
+    function renderCountdowns() {
+      const now = new Date();
+      const alevel = new Date("2027-03-13T08:30:00");
+      const tpat = new Date((state.tpatDate || "2026-12-13") + "T08:30:00");
+      document.getElementById("tpatDateInput").value = state.tpatDate || "2026-12-13";
+      document.getElementById("alevelCountdown").textContent = `${Math.max(0, Math.ceil((alevel - now) / 86400000))} วัน`;
+      document.getElementById("tpatCountdown").textContent = `${Math.max(0, Math.ceil((tpat - now) / 86400000))} วัน`;
+    }
+
+    function switchView(viewId) {
+      activeView = viewId;
+      sessionStorage.setItem("scimath_active_view", viewId);
+      document.querySelectorAll(".view-section").forEach(el => el.classList.add("hidden"));
+      document.getElementById("view-" + viewId).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === viewId));
+      document.querySelectorAll(".mob-nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === viewId));
+      renderCurrentView();
+    }
+
+    function renderCurrentView() {
+      if (activeView === "home") renderHomeHub();
+      if (activeView === "study") renderStudyWorkspace();
+      if (activeView === "practice") initPracticeView();
+      if (activeView === "chemGame") mountSeparatedGameRoom("chem");
+      if (activeView === "bioGame") mountSeparatedGameRoom("bio");
+      if (activeView === "mock") renderMockLobby();
+    }
+
+    function toast(msg) {
+      const box = document.getElementById("toastBox");
+      const el = document.createElement("div");
+      el.className = "toast-msg";
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    // ==================== 8. VIEW 1: HOME HUB (MISSIONS, LV.1-4 PROGRESS, STRENGTH/WEAKNESS) ====================
+    function computeSubjectLevelStats(subjId) {
+      const subj = CURRICULUM[subjId];
+      const totalChapters = subj.chapters.length;
+      const levels = [1, 2, 3, 4].map(lv => {
+        const lvQs = state.questions.filter(q => q.subject === subjId && q.diff === lv);
+        let attemptedQs = 0, totalAtt = 0, totalCor = 0;
+        lvQs.forEach(q => {
+          const st = state.statsMap[q.id];
+          if (st && st.attempts > 0) {
+            attemptedQs++;
+            totalAtt += st.attempts;
+            totalCor += st.correct;
+          }
+        });
+        const coverage = lvQs.length ? Math.round((attemptedQs / lvQs.length) * 100) : 0;
+        const mastery = totalAtt ? Math.round((totalCor / totalAtt) * 100) : 0;
+        return { lv, coverage, mastery, qCount: lvQs.length };
+      });
+
+      let chapCompleted = 0;
+      subj.chapters.forEach((_, idx) => {
+        const cQs = state.questions.filter(q => q.subject === subjId && q.chapterIdx === idx);
+        if (cQs.some(q => (state.statsMap[q.id]?.attempts || 0) > 0)) chapCompleted++;
+      });
+      const overallPct = Math.round((chapCompleted / totalChapters) * 100);
+      return { levels, overallPct, chapCompleted, totalChapters };
+    }
+
+    function renderHomeHub() {
+      // 1. Daily 3-Step Missions
+      const dueTraps = state.traps.filter(t => (t.defusedCount || 0) < 3).length;
+      document.getElementById("homeMissionCards").innerHTML = `
+        <div class="surface-alt" style="padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-size:0.72rem; font-weight:700; color:var(--rose);">ภารกิจที่ 1 • อุดจุดตกม้าตาย</div>
+            <div style="font-weight:700; font-size:0.94rem; margin-top:2px;">ทวนจุดตายที่ยังไม่ปลดล็อก (${dueTraps} ใบ)</div>
+          </div>
+          <button class="btn btn-soft-rose btn-sm" style="margin-top:10px;" onclick="openVisualTrapQuiz()">🧠 เริ่มทวนจุดตาย 5 นาที</button>
+        </div>
+        <div class="surface-alt" style="padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-size:0.72rem; font-weight:700; color:var(--accent);">ภารกิจที่ 2 • เก็บเลเวลรายบท</div>
+            <div style="font-weight:700; font-size:0.94rem; margin-top:2px;">เปิดแผนที่บทเรียน &amp; อ่านคอนเซปต์ก่อนลุยโจทย์</div>
+          </div>
+          <button class="btn btn-soft-blue btn-sm" style="margin-top:10px;" onclick="switchView('study')">🗺️ ไปหน้าแผนที่บทเรียน</button>
+        </div>
+        <div class="surface-alt" style="padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-size:0.72rem; font-weight:700; color:var(--emerald);">ภารกิจที่ 3 • ทวนความจำไว 60 วิ</div>
+            <div style="font-weight:700; font-size:0.94rem; margin-top:2px;">เล่นมินิเกมแยกวิชา เคมี หรือ ชีววิทยา</div>
+          </div>
+          <div style="display:flex; gap:6px; margin-top:10px;">
+            <button class="btn btn-sm" style="flex:1;" onclick="switchView('chemGame')">🧪 เกมเคมี</button>
+            <button class="btn btn-sm" style="flex:1;" onclick="switchView('bioGame')">🧬 เกมชีวะ</button>
+          </div>
+        </div>
+      `;
+
+      // 2. Subject Level Progress Cards (Lv.1 - Lv.4 Coverage & Mastery)
+      const grid = document.getElementById("homeSubjectProgressGrid");
+      grid.innerHTML = Object.values(CURRICULUM).map(subj => {
+        const stats = computeSubjectLevelStats(subj.id);
+        const lvBars = stats.levels.map(l => `
+          <div style="margin-bottom:6px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:2px;">
+              <span><strong>Lv.${l.lv}</strong></span>
+              <span class="mono">ครบ <b>${l.coverage}%</b> • แม่น <b style="color:${l.mastery >= 75 ? "var(--emerald)" : "var(--amber)"};">${l.mastery}%</b></span>
+            </div>
+            <div class="prog-track">
+              <div class="prog-fill" style="width:${l.coverage}%; background:${l.lv === 1 ? "#2563eb" : l.lv === 2 ? "#059669" : l.lv === 3 ? "#d97706" : "#7c3aed"};"></div>
+            </div>
+          </div>
+        `).join("");
+
+        return `
+          <div class="surface-alt" style="padding:14px; cursor:pointer;" onclick="openStudyForSubject('${subj.id}')">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong style="font-size:0.98rem;">${subj.tabLabel}</strong>
+              <span class="stat-pill mono" style="background:var(--surface); color:var(--accent);">เดินหน้า ${stats.chapCompleted}/${stats.totalChapters} บท</span>
+            </div>
+            ${lvBars}
+            <div style="font-size:0.76rem; color:var(--accent); font-weight:700; margin-top:8px; text-align:right;">แตะเพื่อเข้าสู่แผนที่บทเรียน &rarr;</div>
+          </div>`;
+      }).join("");
+
+      renderHomeStrengthWeakness();
+    }
+
+    function openStudyForSubject(subjId) {
+      state.activeSubject = subjId;
+      saveAppState(false);
+      switchView("study");
+    }
+
+    function renderHomeStrengthWeakness() {
+      const subjId = document.getElementById("homeSwSubjectSelect").value;
+      const subj = CURRICULUM[subjId];
+      const evaluated = subj.chapters.map((ch, idx) => {
+        const qs = state.questions.filter(q => q.subject === subjId && q.chapterIdx === idx);
+        let att = 0, cor = 0;
+        qs.forEach(q => {
+          const st = state.statsMap[q.id];
+          if (st) { att += st.attempts; cor += st.correct; }
+        });
+        return { idx, title: ch.title, att, acc: att ? Math.round((cor / att) * 100) : null };
+      });
+
+      const played = evaluated.filter(x => x.att > 0);
+      const strongest = [...played].sort((a, b) => b.acc - a.acc).slice(0, 3);
+      const weakest = [...evaluated].sort((a, b) => (a.acc === null ? -1 : a.acc) - (b.acc === null ? -1 : b.acc)).slice(0, 3);
+
+      document.getElementById("homeStrengthWeaknessGrid").innerHTML = `
+        <div class="surface-alt" style="padding:12px 14px; border-color:#6ee7b7;">
+          <div style="font-weight:700; color:var(--emerald); margin-bottom:8px;">💪 บทที่แม่นที่สุด (Strengths)</div>
+          ${strongest.length ? strongest.map(s => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid var(--border-soft); font-size:0.84rem;">
+              <span>${s.title}</span>
+              <strong class="mono" style="color:var(--emerald);">${s.acc}%</strong>
+            </div>
+          `).join("") : `<div style="font-size:0.82rem; color:var(--muted);">ยังไม่มีข้อมูลสถิติในวิชานี้ เริ่มฝึกบทแรกได้เลย!</div>`}
+        </div>
+        <div class="surface-alt" style="padding:12px 14px; border-color:#fda4af;">
+          <div style="font-weight:700; color:var(--rose); margin-bottom:8px;">🩹 บทที่ควรซ่อมด่วน (Weaknesses / ยังไม่เริ่ม)</div>
+          ${weakest.map(w => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:6px 0; border-bottom:1px solid var(--border-soft); font-size:0.84rem;">
+              <span>${w.title} <strong class="mono" style="color:var(--rose);">(${w.acc !== null ? w.acc + "%" : "ยังไม่ฝึก"})</strong></span>
+              <button class="btn btn-soft-rose btn-sm" onclick="jumpToStrictPractice('${subjId}', ${w.idx})">🎯 ซ่อมบทนี้</button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // ==================== 9. VIEW 2: 2-COLUMN STUDY WORKSPACE & TRAP VAULT ====================
+    function setStudyFilter(f, btn) {
+      studyFilter = f;
+      document.querySelectorAll(".study-filter-btn").forEach(b => b.classList.remove("btn-primary"));
+      btn.classList.add("btn-primary");
+      renderStudyWorkspace();
+    }
+
+    function renderStudyWorkspace() {
+      const subj = CURRICULUM[state.activeSubject];
+      document.getElementById("studySubjectPills").innerHTML = Object.values(CURRICULUM).map(s => `
+        <button class="subj-pill ${s.id === subj.id ? "active" : ""}" onclick="openStudyForSubject('${s.id}')">${s.tabLabel}</button>
+      `).join("");
+
+      const container = document.getElementById("clusteredChapterContainer");
+      container.innerHTML = subj.clusters.map(cl => {
+        const cards = cl.chapters.map(chIdx => {
+          const ch = subj.chapters[chIdx];
+          const chQs = state.questions.filter(q => q.subject === subj.id && q.chapterIdx === chIdx);
+          const chTraps = state.traps.filter(t => t.subject === subj.id && t.chapterIdx === chIdx);
+          const sheet = state.cheatSheets[`${subj.id}_${chIdx}`];
+          const roundVal = state.chapterRounds[`${subj.id}_${chIdx}`] || "r1";
+
+          let att = 0, cor = 0;
+          chQs.forEach(q => { const s = state.statsMap[q.id]; if (s) { att += s.attempts; cor += s.correct; } });
+          const acc = att ? Math.round((cor / att) * 100) : null;
+
+          if (studyFilter === "traps" && chTraps.length === 0) return "";
+          if (studyFilter === "incomplete" && att > 0) return "";
+
+          return `
+            <div class="chapter-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span style="font-size:0.8rem; font-weight:700; color:var(--muted);">บทที่ ${chIdx + 1} • ${chQs.length} ข้อ</span>
+                <select style="width:auto; min-height:30px; padding:2px 8px; font-size:0.75rem; font-weight:700; background:var(--amber-soft); border-color:#fcd34d; color:var(--amber);" onchange="saveChapterRound('${subj.id}', ${chIdx}, this.value)">
+                  <option value="r1" ${roundVal === "r1" ? "selected" : ""}>📘 รอบ 1 แยกหัวข้อย่อย</option>
+                  <option value="r2" ${roundVal === "r2" ? "selected" : ""}>🔥 รอบ 2 มัดรวม</option>
+                  <option value="r3" ${roundVal === "r3" ? "selected" : ""}>⚡ รอบ 3 สปีดสนามสอบ</option>
+                </select>
+              </div>
+              <div style="font-size:1.1rem; font-weight:700; margin-top:4px;">${ch.title.replace(/^บทที่ \d+:\s*|^หมวด \d+:\s*/, "")}</div>
+              <div style="font-size:0.8rem; color:var(--muted); margin-top:2px;">หัวข้อ: ${ch.subs}</div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
+                <span class="stat-pill" style="background:${chTraps.length ? "var(--rose-soft)" : "var(--surface-alt)"}; color:${chTraps.length ? "var(--rose)" : "var(--muted)"};">🚨 จุดตาย ${chTraps.length} ใบ</span>
+                <span class="stat-pill" style="background:${sheet?.imgKey ? "var(--emerald-soft)" : "var(--surface-alt)"}; color:${sheet?.imgKey ? "var(--emerald)" : "var(--muted)"};">📄 ${sheet?.imgKey ? "มีชีท 1 แผ่น" : "ยังไม่มีชีท"}</span>
+                <span class="stat-pill mono">🎯 แม่น ${acc !== null ? acc + "%" : "ยังไม่เริ่ม"}</span>
+              </div>
+
+              <div class="chapter-actions">
+                <button class="btn btn-soft-amber" onclick="openConceptModal('${subj.id}', ${chIdx})">💡 คอนเซปต์</button>
+                <button class="btn btn-soft-emerald" onclick="openCheatSheetModal('${subj.id}', ${chIdx})">📄 ชีท 1 แผ่น</button>
+                <button class="btn btn-primary" onclick="jumpToStrictPractice('${subj.id}', ${chIdx})">🎯 ฝึกบทนี้</button>
+              </div>
+            </div>`;
+        }).join("");
+
+        if (!cards.trim()) return "";
+        return `
+          <div style="margin-bottom:16px;">
+            <h3 style="margin:0 0 2px; font-size:1.05rem;">${cl.name}</h3>
+            <div style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">${cl.desc}</div>
+            ${cards}
+          </div>`;
+      }).join("");
+
+      renderTrapVaultSidebar();
+    }
+
+    function saveChapterRound(subjId, chIdx, val) {
+      state.chapterRounds[`${subjId}_${chIdx}`] = val;
+      saveAppState(false);
+    }
+
+    async function renderTrapVaultSidebar() {
+      const subj = CURRICULUM[state.activeSubject];
+      const tagFilter = document.getElementById("vaultTagFilter").value;
+      const listEl = document.getElementById("trapVaultList");
+      const causeLabels = { calc: "🧮 คิดเลข/หน่วยพลาด", read: "📖 โดนหลอกคำถาม", cond: "📐 ลืมเงื่อนไข/นิยาม", time: "⏱️ ลนเวลา" };
+
+      const filtered = state.traps.filter(t => t.subject === subj.id && (tagFilter === "all" || t.cause === tagFilter));
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="surface-alt" style="padding:14px; text-align:center; font-size:0.82rem; color:var(--muted);">ยังไม่มีจุดตกม้าตายในหมวดนี้ กด <b>+ Quick Trap</b> เพื่อเพิ่มได้เลย</div>`;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      for (const tr of filtered) {
+        const isDefused = (tr.defusedCount || 0) >= 3;
+        const card = document.createElement("div");
+        card.className = "surface-alt";
+        card.style.cssText = `padding:11px 12px; border-color:${isDefused ? "#6ee7b7" : "#fda4af"}; background:${isDefused ? "var(--emerald-soft)" : "var(--surface-alt)"};`;
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; font-size:0.72rem; font-weight:700; margin-bottom:3px;">
+            <span style="color:${isDefused ? "var(--emerald)" : "var(--rose)"};">${causeLabels[tr.cause] || "🚨 จุดตาย"}</span>
+            <span class="mono" style="color:var(--rose);">พลาดซ้ำ ${tr.repeatCount || 1} ครั้ง</span>
+          </div>
+          <div style="font-size:0.74rem; color:var(--muted); margin-bottom:4px;">${subj.chapters[tr.chapterIdx]?.title || ""}</div>
+          <div class="exam-font" style="font-size:0.88rem; font-weight:600; margin-bottom:6px;">${renderExamText(tr.text)}</div>
+          <div class="trap-img-slot" style="margin-bottom:6px;"></div>
+          <button class="btn btn-sm ${isDefused ? "btn-emerald" : ""}" style="width:100%;" onclick="incrementTrapDefused('${tr.id}')">
+            ${isDefused ? "✅ ปลดล็อกจุดบอดแล้ว (3/3)" : `🛡️ +1 รอดกับดัก (${tr.defusedCount || 0}/3)`}
+          </button>
+        `;
+        listEl.appendChild(card);
+        applyKaTeXToElement(card);
+
+        if (tr.imgKey) {
+          const url = await idbGetImage(tr.imgKey);
+          if (url) renderOcclusionWidget(card.querySelector(".trap-img-slot"), url, tr.masks || [], { editable: false });
+        }
+      }
+    }
+
+    function incrementTrapDefused(trapId) {
+      const tr = state.traps.find(x => x.id === trapId);
+      if (!tr) return;
+      tr.defusedCount = Math.min(3, (tr.defusedCount || 0) + 1);
+      saveAppState();
+      renderTrapVaultSidebar();
+    }
+
+    // Concept Modal
+    function openConceptModal(subjId, chIdx) {
+      const subj = CURRICULUM[subjId];
+      const ch = subj.chapters[chIdx];
+      document.getElementById("conceptModalTitle").textContent = `${subj.name} — ${ch.title}`;
+      document.getElementById("conceptModalSubtopics").textContent = `หัวข้อย่อย: ${ch.subs}`;
+      const coreEl = document.getElementById("conceptModalCore");
+      const linkEl = document.getElementById("conceptModalLinks");
+      coreEl.innerHTML = renderExamText(ch.core);
+      linkEl.innerHTML = renderExamText(ch.links);
+      applyKaTeXToElement(coreEl);
+      applyKaTeXToElement(linkEl);
+
+      document.getElementById("conceptStartPracticeBtn").onclick = () => {
+        closeModal("conceptModal");
+        jumpToStrictPractice(subjId, chIdx);
+      };
+      openModal("conceptModal");
+    }
+
+    // 1-Page Cheat Sheet Modal
+    let activeSheetKey = "";
+    async function openCheatSheetModal(subjId, chIdx) {
+      activeSheetKey = `${subjId}_${chIdx}`;
+      const subj = CURRICULUM[subjId];
+      document.getElementById("cheatSheetModalTitle").textContent = `📄 ชีทสรุป 1 แผ่น — ${subj.chapters[chIdx].title}`;
+      const sheet = state.cheatSheets[activeSheetKey] || { imgKey: "", notes: "", masks: [] };
+      document.getElementById("cheatSheetNotesInput").value = sheet.notes || "";
+      await renderCheatSheetCanvas();
+      openModal("cheatSheetModal");
+    }
+
+    async function renderCheatSheetCanvas() {
+      const wrap = document.getElementById("cheatSheetCanvasContainer");
+      const sheet = state.cheatSheets[activeSheetKey] || { imgKey: "", notes: "", masks: [] };
+      const url = await idbGetImage(sheet.imgKey);
+      if (!url) {
+        wrap.innerHTML = `<div class="surface-alt" style="padding:20px; color:var(--muted); font-size:0.84rem;">ยังไม่มีรูปชีทสรุป 1 แผ่น กดปุ่มอัปโหลดด้านบนได้เลย</div>`;
+        return;
+      }
+      renderOcclusionWidget(wrap, url, sheet.masks || [], {
+        editable: true,
+        onMasksChange: (m) => {
+          state.cheatSheets[activeSheetKey].masks = m;
+          saveAppState();
+        }
+      });
+    }
+
+    function uploadChapterCheatSheet(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, async (url) => {
+        const imgKey = "sheet_" + activeSheetKey;
+        await idbPutImage(imgKey, url);
+        if (!state.cheatSheets[activeSheetKey]) state.cheatSheets[activeSheetKey] = { imgKey, notes: "", masks: [] };
+        state.cheatSheets[activeSheetKey].imgKey = imgKey;
+        saveAppState();
+        await renderCheatSheetCanvas();
+        renderStudyWorkspace();
+        toast("📸 บันทึกรูปชีท 1 แผ่นลงคลังความจุสูงแล้ว!");
+      });
+    }
+
+    function clearCheatSheetMasks() {
+      if (state.cheatSheets[activeSheetKey]) {
+        state.cheatSheets[activeSheetKey].masks = [];
+        saveAppState();
+        renderCheatSheetCanvas();
+      }
+    }
+
+    function saveCheatSheetData() {
+      if (!state.cheatSheets[activeSheetKey]) state.cheatSheets[activeSheetKey] = { imgKey: "", notes: "", masks: [] };
+      state.cheatSheets[activeSheetKey].notes = document.getElementById("cheatSheetNotesInput").value;
+      saveAppState();
+      closeModal("cheatSheetModal");
+      renderStudyWorkspace();
+      toast("💾 บันทึกชีทสรุปเรียบร้อย!");
+    }
+
+    // Quick Trap Modal
+    let qtTempUrl = "";
+    let qtTempMasks = [];
+
+    function openQuickTrapModal() {
+      qtTempUrl = "";
+      qtTempMasks = [];
+      const subj = CURRICULUM[state.activeSubject];
+      document.getElementById("qtChapterSelect").innerHTML = subj.chapters.map((c, i) => `<option value="${i}">${c.title}</option>`).join("");
+      document.getElementById("qtTextInput").value = "";
+      document.getElementById("qtOcclusionStageWrap").innerHTML = "";
+      openModal("quickTrapModal");
+    }
+
+    function handleQuickTrapImg(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, (url) => {
+        qtTempUrl = url;
+        qtTempMasks = [];
+        renderOcclusionWidget(document.getElementById("qtOcclusionStageWrap"), qtTempUrl, qtTempMasks, {
+          editable: true,
+          onMasksChange: (m) => { qtTempMasks = m; }
+        });
+      });
+    }
+
+    function clearQuickTrapMasks() {
+      qtTempMasks = [];
+      if (qtTempUrl) {
+        renderOcclusionWidget(document.getElementById("qtOcclusionStageWrap"), qtTempUrl, qtTempMasks, {
+          editable: true,
+          onMasksChange: (m) => { qtTempMasks = m; }
+        });
+      }
+    }
+
+    async function saveQuickTrapFromModal() {
+      const text = document.getElementById("qtTextInput").value.trim();
+      if (!text) { toast("⚠️ กรุณาพิมพ์ข้อความจุดตกม้าตาย"); return; }
+      const chIdx = Number(document.getElementById("qtChapterSelect").value);
+      const cause = document.getElementById("qtCauseSelect").value;
+      let imgKey = "";
+      if (qtTempUrl) {
+        imgKey = "trap_" + Date.now();
+        await idbPutImage(imgKey, qtTempUrl);
+      }
+      state.traps.unshift({
+        id: "tr_" + Date.now(),
+        subject: state.activeSubject,
+        chapterIdx: chIdx,
+        cause,
+        text,
+        repeatCount: 1,
+        defusedCount: 0,
+        imgKey,
+        masks: qtTempMasks,
+        linkedQId: ""
+      });
+      saveAppState();
+      closeModal("quickTrapModal");
+      renderStudyWorkspace();
+      toast("🚨 บันทึกจุดตกม้าตายเข้าคลังเรียบร้อย!");
+    }
+
+    // Visual Trap Quiz
+    let vtQuizList = [];
+    let vtQuizIdx = 0;
+
+    function openVisualTrapQuiz() {
+      vtQuizList = state.traps.filter(t => t.subject === state.activeSubject);
+      if (!vtQuizList.length) vtQuizList = [...state.traps];
+      vtQuizList.sort(() => Math.random() - 0.5);
+      vtQuizIdx = 0;
+      openModal("visualTrapQuizModal");
+      renderVisualTrapCard();
+    }
+
+    async function renderVisualTrapCard() {
+      const body = document.getElementById("visualTrapQuizBody");
+      if (!vtQuizList.length) {
+        body.innerHTML = `<div class="surface-alt" style="padding:20px; text-align:center;">ยังไม่มีจุดตกม้าตายในคลัง</div>`;
+        return;
+      }
+      const tr = vtQuizList[vtQuizIdx];
+      const subj = CURRICULUM[tr.subject];
+      body.innerHTML = `
+        <div class="surface-alt" style="padding:14px;">
+          <div style="font-size:0.78rem; font-weight:700; color:var(--accent); margin-bottom:6px;">${subj.name} • ${subj.chapters[tr.chapterIdx]?.title || ""}</div>
+          <div style="font-size:0.95rem; font-weight:600; margin-bottom:10px;">นึกในใจ: เจอโจทย์บทนี้ต้องระวังกับดักเรื่องอะไร?</div>
+          <div id="vtOccStage" style="margin-bottom:10px;"></div>
+          <div id="vtRevealBox" class="hidden exam-font" style="padding:10px; border-radius:10px; background:var(--rose-soft); color:var(--rose); font-weight:700;">
+            🚨 ${renderExamText(tr.text)}
+          </div>
+        </div>
+      `;
+      applyKaTeXToElement(body);
+      if (tr.imgKey) {
+        const url = await idbGetImage(tr.imgKey);
+        if (url) renderOcclusionWidget(document.getElementById("vtOccStage"), url, tr.masks || [], { editable: false });
+      }
+    }
+
+    function revealVisualTrapAnswer() { document.getElementById("vtRevealBox")?.classList.remove("hidden"); }
+    function nextVisualTrapCard() { if (vtQuizList.length) { vtQuizIdx = (vtQuizIdx + 1) % vtQuizList.length; renderVisualTrapCard(); } }
+
+    // ==================== 10. VIEW 3: PRACTICE MODE (STRICT CHAPTER FILTER & PAUSED START) ====================
+    let pracTargetSubject = "math";
+    let pracTargetChapter = 0;
+    let pracQueue = [];
+    let pracIdx = 0;
+    let pracSec = 0;
+    let pracRunning = false;
+    let pracPreviewMode = false;
+    let pracChoice = null;
+    let pracStruck = new Set();
+
+    setInterval(() => {
+      if (activeView === "practice" && pracRunning && !pracPreviewMode) {
+        pracSec++;
+        updatePracTimerUI();
+        sessionStorage.setItem("scimath_prac_sec", String(pracSec));
+      }
+    }, 1000);
+
+    function fmtTime(s) { return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }
+
+    function updatePracTimerUI() {
+      const subj = CURRICULUM[pracTargetSubject];
+      const badge = document.getElementById("pracTimerBadge");
+      if (pracPreviewMode) {
+        badge.textContent = `👁️ โหมดดูตัวอย่าง (ไม่จับเวลา)`;
+        badge.style.background = "var(--amber-soft)";
+        badge.style.color = "var(--amber)";
+        return;
+      }
+      badge.textContent = `⏱️ ${fmtTime(pracSec)} / เกณฑ์ ${subj.paceText}`;
+      badge.style.background = pracSec > subj.paceSec ? "var(--rose-soft)" : "var(--emerald-soft)";
+      badge.style.color = pracSec > subj.paceSec ? "var(--rose)" : "var(--emerald)";
+    }
+
+    function togglePracticeTimer() {
+      if (pracPreviewMode) return;
+      pracRunning = !pracRunning;
+      document.getElementById("pracPauseBtn").textContent = pracRunning ? "⏸️ หยุดเวลา" : "▶️ เดินเวลาต่อ";
+    }
+
+    function resetPracticeTimer() {
+      pracSec = 0;
+      pracRunning = !pracPreviewMode;
+      updatePracTimerUI();
+    }
+
+    function togglePreviewMode() {
+      pracPreviewMode = document.getElementById("previewNoTimerToggle").checked;
+      if (pracPreviewMode) {
+        pracRunning = false;
+        document.getElementById("chapterBriefingCard").classList.add("hidden");
+        document.getElementById("practiceWorkspaceCard").classList.remove("hidden");
+        renderPracticeQuestion();
+      }
+      updatePracTimerUI();
+    }
+
+    function exitPracticeToStudy() {
+      pracRunning = false;
+      switchView("study");
+    }
+
+    // Strict jump from Chapter Card -> Practice Mode (Locked to that exact Subject & Chapter)
+    function jumpToStrictPractice(subjId, chIdx) {
+      pracTargetSubject = subjId;
+      pracTargetChapter = Number(chIdx);
+      state.activeSubject = subjId;
+      saveAppState(false);
+      switchView("practice");
+    }
+
+    function initPracticeView() {
+      document.getElementById("pracSubjectSelect").value = pracTargetSubject;
+      populatePracticeChapterSelect();
+      document.getElementById("pracChapterSelect").value = String(pracTargetChapter);
+      onPracticeChapterChange();
+    }
+
+    function populatePracticeChapterSelect() {
+      const subj = CURRICULUM[pracTargetSubject];
+      document.getElementById("pracChapterSelect").innerHTML = subj.chapters.map((c, i) => `<option value="${i}">${c.title}</option>`).join("");
+    }
+
+    function onPracticeSubjectChange() {
+      pracTargetSubject = document.getElementById("pracSubjectSelect").value;
+      pracTargetChapter = 0;
+      populatePracticeChapterSelect();
+      onPracticeChapterChange();
+    }
+
+    function onPracticeChapterChange() {
+      pracTargetChapter = Number(document.getElementById("pracChapterSelect").value || 0);
+      pracRunning = false;
+      pracSec = 0;
+      updatePracTimerUI();
+
+      // Strictly filter questions for this exact subject AND chapter
+      applyPracticeFilters(false);
+
+      if (pracPreviewMode) {
+        document.getElementById("chapterBriefingCard").classList.add("hidden");
+        document.getElementById("practiceWorkspaceCard").classList.remove("hidden");
+        renderPracticeQuestion();
+        return;
+      }
+
+      // Show calm Pre-Practice Chapter Briefing (Paused at 00:00, NO countdown)
+      const subj = CURRICULUM[pracTargetSubject];
+      const ch = subj.chapters[pracTargetChapter];
+      const chTraps = state.traps.filter(t => t.subject === pracTargetSubject && t.chapterIdx === pracTargetChapter);
+
+      document.getElementById("briefingTitle").textContent = `เตรียมความพร้อม: ${ch.title}`;
+      const trapContainer = document.getElementById("briefingTrapCards");
+      if (!chTraps.length) {
+        trapContainer.innerHTML = `<div class="surface-alt exam-font" style="padding:12px;">✅ บทนี้ยังไม่มีจุดตกม้าตายที่บันทึกไว้ — โฟกัสที่แก่นคอนเซปต์: ${renderExamText(ch.core)}</div>`;
+        applyKaTeXToElement(trapContainer);
+      } else {
+        trapContainer.innerHTML = chTraps.map(tr => `
+          <div class="surface-alt exam-font" style="padding:12px; border-color:#fda4af;">
+            <div style="font-size:0.75rem; font-weight:700; color:var(--rose);">🚨 จุดตกม้าตาย (พลาดซ้ำ ${tr.repeatCount || 1} ครั้ง)</div>
+            <div style="font-weight:600; margin-top:4px;">${renderExamText(tr.text)}</div>
+          </div>
+        `).join("");
+        applyKaTeXToElement(trapContainer);
+      }
+
+      document.getElementById("briefingAckCheckbox").checked = false;
+      document.getElementById("briefingStartBtn").disabled = true;
+      document.getElementById("chapterBriefingCard").classList.remove("hidden");
+      document.getElementById("practiceWorkspaceCard").classList.add("hidden");
+    }
+
+    function toggleBriefingStartBtn() {
+      document.getElementById("briefingStartBtn").disabled = !document.getElementById("briefingAckCheckbox").checked;
+    }
+
+    function confirmStartChapterPractice() {
+      document.getElementById("chapterBriefingCard").classList.add("hidden");
+      document.getElementById("practiceWorkspaceCard").classList.remove("hidden");
+      pracSec = 0;
+      pracRunning = true;
+      renderPracticeQuestion();
+    }
+
+    function applyPracticeFilters(renderNow = true) {
+      const diffVal = document.getElementById("pracDiffSelect").value;
+      const specVal = document.getElementById("pracSpecialSelect").value;
+
+      // STRICT FILTER: Must match exact Subject AND exact Chapter!
+      pracQueue = state.questions.filter(q => {
+        if (q.subject !== pracTargetSubject) return false;
+        if (q.chapterIdx !== pracTargetChapter) return false;
+        if (diffVal !== "all" && String(q.diff) !== diffVal) return false;
+        if (specVal === "new" && !q.isNew) return false;
+        if (specVal === "golden") {
+          const hasSol = Boolean(state.mySolutions[q.id]);
+          const hasTrap = state.traps.some(t => t.linkedQId === q.id);
+          if (!hasSol && !hasTrap) return false;
+        }
+        return true;
+      });
+
+      pracIdx = 0;
+      if (renderNow) renderPracticeQuestion();
+    }
+
+    function stepPracticeQ(delta) {
+      if (!pracQueue.length) return;
+      pracIdx = (pracIdx + delta + pracQueue.length) % pracQueue.length;
+      pracSec = 0;
+      pracRunning = !pracPreviewMode;
+      renderPracticeQuestion();
+    }
+
+    async function renderPracticeQuestion() {
+      const subj = CURRICULUM[pracTargetSubject];
+      const ch = subj.chapters[pracTargetChapter];
+      const inputZone = document.getElementById("pracInputZone");
+
+      if (!pracQueue.length) {
+        document.getElementById("pracCounterBadge").textContent = "0/0";
+        document.getElementById("pracMetaRow").innerHTML = `<span class="stat-pill" style="background:var(--accent-soft); color:var(--accent);">${ch.title}</span>`;
+        document.getElementById("pracPromptText").innerHTML = `ยังไม่มีโจทย์ใน <b>${ch.title}</b> ตามตัวกรองนี้ — คุณสามารถเพิ่มโจทย์เข้าบทนี้ได้ทันทีจากปุ่ม <b>📸 ถ่ายรูปเก็บโจทย์</b> หรือ <b>📥 นำเข้าข้อสอบ</b> ด้านบน`;
+        document.getElementById("pracPromptImgWrap").innerHTML = "";
+        inputZone.innerHTML = "";
+        document.getElementById("pracPostAnswerBox").classList.add("hidden");
+        return;
+      }
+
+      const q = pracQueue[pracIdx];
+      pracChoice = null;
+      pracStruck = new Set();
+      updatePracTimerUI();
+
+      document.getElementById("pracCounterBadge").textContent = `${pracIdx + 1}/${pracQueue.length}`;
+      const coverEl = document.getElementById("pracCoverTools");
+      if (q.subject === "phy") coverEl.innerHTML = `<button class="btn btn-sm" onclick="openModal('phyCoverModal')">📋 ค่าคงที่หน้าปก</button>`;
+      else if (q.subject === "chem") coverEl.innerHTML = `<button class="btn btn-sm" onclick="openModal('chemCoverModal')">⚛️ มวลอะตอมหน้าปก</button>`;
+      else coverEl.innerHTML = "";
+
+      const diffNames = { 1: "Lv.1 พื้นฐาน", 2: "Lv.2 มาตรฐาน", 3: "Lv.3 ผสมบท", 4: "Lv.4 สปีด" };
+      document.getElementById("pracMetaRow").innerHTML = `
+        <span class="stat-pill" style="background:#0f172a; color:#fff;">${diffNames[q.diff]}</span>
+        <span class="stat-pill" style="background:var(--accent-soft); color:var(--accent);">${ch.title}</span>
+        ${q.isNew ? `<span class="stat-pill" style="background:var(--emerald-soft); color:var(--emerald);">🆕 โจทย์ใหม่</span>` : ""}
+      `;
+
+      const promptEl = document.getElementById("pracPromptText");
+      promptEl.innerHTML = renderExamText(q.prompt);
+      applyKaTeXToElement(promptEl);
+
+      const imgWrap = document.getElementById("pracPromptImgWrap");
+      if (q.probImgKey) {
+        const url = await idbGetImage(q.probImgKey);
+        imgWrap.innerHTML = url ? `<img src="${url}" style="max-height:320px; border-radius:10px; border:1px solid var(--border);">` : "";
+      } else {
+        imgWrap.innerHTML = "";
+      }
+
+      if (q.format === "gridin") {
+        inputZone.innerHTML = `
+          <div style="font-size:0.82rem; font-weight:700; margin-bottom:6px;">กรอกคำตอบอัตนัย 6 หลัก (____.__):</div>
+          <div class="gridin-wrap">
+            <input type="text" maxlength="1" inputmode="numeric" class="gridin-digit prac-gi" oninput="nextGridDigit(this)">
+            <input type="text" maxlength="1" inputmode="numeric" class="gridin-digit prac-gi" oninput="nextGridDigit(this)">
+            <input type="text" maxlength="1" inputmode="numeric" class="gridin-digit prac-gi" oninput="nextGridDigit(this)">
+            <input type="text" maxlength="1" inputmode="numeric" class="gridin-digit prac-gi" oninput="nextGridDigit(this)">
+            <strong class="mono" style="font-size:1.3rem;">.</strong>
+            <input type="text" maxlength="1" inputmode="numeric" class="gridin-digit prac-gi" oninput="nextGridDigit(this)">
+            <input type="text" maxlength="1" inputmode="numeric" class="gridin-digit prac-gi" oninput="nextGridDigit(this)">
+          </div>`;
+      } else {
+        const allowStrike = q.subject === "bio" || q.subject === "tpat1";
+        inputZone.innerHTML = q.choices.map((cText, i) => {
+          const num = String(i + 1);
+          return `
+            <div class="choice-row">
+              <button type="button" class="choice-btn exam-font" id="pChoice_${num}" onclick="selectPracChoice('${num}')">
+                <span class="mono" style="width:26px; height:26px; border-radius:999px; border:1px solid var(--border); display:grid; place-items:center; font-size:0.78rem; font-weight:700; flex-shrink:0;">${num}</span>
+                <span>${renderExamText(cText)}</span>
+              </button>
+              ${allowStrike ? `<button type="button" class="strike-btn" id="pStrike_${num}" onclick="togglePracStrike('${num}')">✂️</button>` : ""}
+            </div>`;
+        }).join("");
+        applyKaTeXToElement(inputZone);
+      }
+
+      document.getElementById("pracPostAnswerBox").classList.add("hidden");
+    }
+
+    function nextGridDigit(el) {
+      el.value = el.value.replace(/[^0-9]/g, "");
+      if (el.value && el.nextElementSibling) {
+        const n = el.nextElementSibling.tagName === "INPUT" ? el.nextElementSibling : el.nextElementSibling.nextElementSibling;
+        if (n && n.tagName === "INPUT") n.focus();
+      }
+    }
+
+    function readGridDigits(cls) {
+      const inps = Array.from(document.querySelectorAll("." + cls));
+      if (inps.every(x => !x.value)) return "";
+      const a = (inps[0].value || "0") + (inps[1].value || "0") + (inps[2].value || "0") + (inps[3].value || "0");
+      const b = (inps[4].value || "0") + (inps[5].value || "0");
+      return `${parseInt(a, 10)}.${b}`;
+    }
+
+    function selectPracChoice(num) {
+      if (pracStruck.has(num)) return;
+      pracChoice = num;
+      document.querySelectorAll("[id^='pChoice_']").forEach(b => b.classList.remove("selected"));
+      document.getElementById("pChoice_" + num)?.classList.add("selected");
+    }
+
+    function togglePracStrike(num) {
+      const c = document.getElementById("pChoice_" + num);
+      const s = document.getElementById("pStrike_" + num);
+      if (pracStruck.has(num)) { pracStruck.delete(num); c.classList.remove("struck"); s.classList.remove("active"); }
+      else { pracStruck.add(num); c.classList.add("struck"); c.classList.remove("selected"); s.classList.add("active"); if (pracChoice === num) pracChoice = null; }
+    }
+
+    async function checkPracticeAnswer() {
+      const q = pracQueue[pracIdx];
+      if (!q) return;
+      pracRunning = false;
+
+      const userAns = q.format === "gridin" ? readGridDigits("prac-gi") : (pracChoice || "");
+      const ok = userAns !== "" && (Number(userAns) === Number(q.answer) || userAns === String(q.answer));
+
+      if (q.format === "mcq") {
+        document.getElementById("pChoice_" + q.answer)?.classList.add("correct");
+        if (pracChoice && pracChoice !== q.answer) document.getElementById("pChoice_" + pracChoice)?.classList.add("wrong");
+      }
+
+      document.getElementById("pracResultBanner").innerHTML = ok
+        ? `<span class="stat-pill" style="background:var(--emerald-soft); color:var(--emerald); font-size:0.88rem;">🎉 ถูกต้อง! (${userAns}) • ใช้เวลา ${fmtTime(pracSec)}</span>`
+        : `<span class="stat-pill" style="background:var(--rose-soft); color:var(--rose); font-size:0.88rem;">❌ เฉลยคือ ${q.format === "mcq" ? "ข้อ " + q.answer : q.answer} ${userAns ? "(คุณตอบ " + userAns + ")" : ""}</span>`;
+
+      const solEl = document.getElementById("pracOfficialSolText");
+      solEl.innerHTML = renderExamText(q.solution);
+      applyKaTeXToElement(solEl);
+
+      const mySol = state.mySolutions[q.id] || { tag: "shortcut", text: "", imgKey: "" };
+      document.getElementById("mySolTagSelect").value = mySol.tag || "shortcut";
+      document.getElementById("mySolTextInput").value = mySol.text || "";
+      const myImgUrl = await idbGetImage(mySol.imgKey);
+      document.getElementById("mySolImgPreview").innerHTML = myImgUrl ? `<img src="${myImgUrl}" style="max-height:240px; border-radius:10px;">` : "";
+
+      renderPostAnswerExistingTraps(q);
+      switchSolutionTab("official");
+      document.getElementById("pracPostAnswerBox").classList.remove("hidden");
+    }
+
+    function switchSolutionTab(tab) {
+      document.getElementById("officialSolPane").classList.toggle("hidden", tab !== "official");
+      document.getElementById("mySolPane").classList.toggle("hidden", tab !== "mine");
+      document.getElementById("tabOfficialSolBtn").classList.toggle("btn-primary", tab === "official");
+      document.getElementById("tabMySolBtn").classList.toggle("btn-primary", tab === "mine");
+    }
+
+    let pendingMySolTempUrl = "";
+    function uploadMySolutionImage(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, (url) => {
+        pendingMySolTempUrl = url;
+        document.getElementById("mySolImgPreview").innerHTML = `<img src="${url}" style="max-height:240px; border-radius:10px;">`;
+      });
+    }
+
+    async function saveMySolution() {
+      const q = pracQueue[pracIdx];
+      const existing = state.mySolutions[q.id] || {};
+      let imgKey = existing.imgKey || "";
+      if (pendingMySolTempUrl) {
+        imgKey = "mysol_" + q.id;
+        await idbPutImage(imgKey, pendingMySolTempUrl);
+        pendingMySolTempUrl = "";
+      }
+      state.mySolutions[q.id] = {
+        tag: document.getElementById("mySolTagSelect").value,
+        text: document.getElementById("mySolTextInput").value.trim(),
+        imgKey
+      };
+      saveAppState();
+      toast("✍️ บันทึกวิธีคิดของฉันแล้ว!");
+    }
+
+    function renderPostAnswerExistingTraps(q) {
+      const box = document.getElementById("postAnsExistingTraps");
+      const traps = state.traps.filter(t => t.subject === q.subject && t.chapterIdx === q.chapterIdx);
+      if (!traps.length) { box.innerHTML = ""; return; }
+      box.innerHTML = traps.map(tr => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; background:var(--surface); padding:6px 10px; border-radius:10px; border:1px solid var(--border); margin-bottom:5px; font-size:0.82rem;">
+          <span>• ${renderExamText(tr.text)} <strong class="mono" style="color:var(--rose);">(พลาดซ้ำ ${tr.repeatCount || 1})</strong></span>
+          <button class="btn btn-soft-rose btn-sm" onclick="repeatExistingTrap('${tr.id}')">+1 พลาดจุดเดิมซ้ำ!</button>
+        </div>
+      `).join("");
+      applyKaTeXToElement(box);
+    }
+
+    function repeatExistingTrap(trapId) {
+      const tr = state.traps.find(x => x.id === trapId);
+      if (!tr) return;
+      tr.repeatCount = (tr.repeatCount || 1) + 1;
+      tr.defusedCount = 0;
+      saveAppState();
+      renderPostAnswerExistingTraps(pracQueue[pracIdx]);
+      toast("🚨 บันทึกสถิติพลาดจุดเดิมซ้ำ (+1) แล้ว!");
+    }
+
+    let inlineTrapTempUrl = "";
+    let inlineTrapMasks = [];
+
+    function handleInlineTrapImg(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, (url) => {
+        inlineTrapTempUrl = url;
+        inlineTrapMasks = [];
+        renderOcclusionWidget(document.getElementById("inlineTrapOcclusionWrap"), inlineTrapTempUrl, inlineTrapMasks, {
+          editable: true,
+          onMasksChange: (m) => { inlineTrapMasks = m; }
+        });
+      });
+    }
+
+    async function saveInlineTrapFromQuestion() {
+      const q = pracQueue[pracIdx];
+      const text = document.getElementById("inlineTrapText").value.trim();
+      if (!text) { toast("⚠️ กรุณาพิมพ์ข้อความจุดตกม้าตาย"); return; }
+      let imgKey = "";
+      if (inlineTrapTempUrl) {
+        imgKey = "trap_" + Date.now();
+        await idbPutImage(imgKey, inlineTrapTempUrl);
+      }
+      state.traps.unshift({
+        id: "tr_" + Date.now(),
+        subject: q.subject,
+        chapterIdx: q.chapterIdx,
+        cause: document.getElementById("inlineTrapCause").value,
+        text,
+        repeatCount: 1,
+        defusedCount: 0,
+        imgKey,
+        masks: inlineTrapMasks,
+        linkedQId: q.id
+      });
+      inlineTrapTempUrl = "";
+      inlineTrapMasks = [];
+      saveAppState();
+      document.getElementById("inlineTrapText").value = "";
+      document.getElementById("inlineTrapOcclusionWrap").innerHTML = "";
+      renderPostAnswerExistingTraps(q);
+      toast("🚨 บันทึกเข้าคลังจุดตกม้าตายเรียบร้อย!");
+    }
+
+    function ratePracticeResult(outcome) {
+      if (pracPreviewMode) {
+        toast("👁️ โหมดดูตัวอย่าง: ไม่บันทึกสถิติ");
+        stepPracticeQ(1);
+        return;
+      }
+      const q = pracQueue[pracIdx];
+      q.isNew = false;
+      const now = Date.now();
+      if (!state.statsMap[q.id]) state.statsMap[q.id] = { attempts: 0, correct: 0, totalSec: 0, lastPlayed: now };
+      state.statsMap[q.id].attempts++;
+      if (outcome !== "wrong") state.statsMap[q.id].correct++;
+      state.statsMap[q.id].totalSec += pracSec;
+      state.statsMap[q.id].lastPlayed = now;
+
+      const sr = state.srMap[q.id] || { strikes: 0, nextDue: now };
+      sr.strikes = outcome === "confident" ? Math.min(3, sr.strikes + 1) : 0;
+      state.srMap[q.id] = sr;
+      saveAppState();
+      toast(outcome === "confident" ? `✅ บันทึกผลสำเร็จ (${sr.strikes}/3)` : "🔁 รีเซ็ตคิวทบทวน 0/3");
+      stepPracticeQ(1);
+    }
+
+    // ==================== 11. VIEW 4: STRICTLY SEPARATED CHEM & BIO GAME ROOMS ====================
+    const roomGameState = {
+      chem: { img: "", masks: [], matchTimer: null, matchSec: 60, selLeft: null, matched: new Set(), seqIdx: 0, seqOrder: [], busterIdx: 0, busterSec: 10, busterTimer: null },
+      bio:  { img: "", masks: [], matchTimer: null, matchSec: 60, selLeft: null, matched: new Set(), seqIdx: 0, seqOrder: [], busterIdx: 0, busterSec: 10, busterTimer: null }
+    };
+
+    function mountSeparatedGameRoom(subjKey) {
+      const mount = document.getElementById(subjKey === "chem" ? "chemGameRoomMount" : "bioGameRoomMount");
+      const label = subjKey === "chem" ? "เคมี" : "ชีววิทยา";
+      const accentBtn = subjKey === "chem" ? "btn-primary" : "btn-emerald";
+
+      mount.innerHTML = `
+        <div class="card" style="padding:16px 18px; margin-bottom:14px;">
+          <h2 style="margin:0 0 10px; font-size:1.12rem;">🎮 มินิเกมทวนความจำวิชา${label}</h2>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px;">
+            <button class="btn ${accentBtn}" onclick="switchRoomSubGame('${subjKey}', 'occ')">🎭 1. ปิดรูปทายคำตอบ</button>
+            <button class="btn" onclick="switchRoomSubGame('${subjKey}', 'match')">⚡ 2. จับคู่สายฟ้าแลบ (60s)</button>
+            <button class="btn" onclick="switchRoomSubGame('${subjKey}', 'seq')">🧬 3. เรียงลำดับกลไก</button>
+            <button class="btn" onclick="switchRoomSubGame('${subjKey}', 'bust')">🕵️ 4. จับผิดคำลวง จริง/หลอก</button>
+          </div>
+        </div>
+
+        <!-- Game 1: Image Occlusion Pro -->
+        <div id="${subjKey}_sub_occ" class="card" style="padding:16px 18px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <div>
+              <h3 style="margin:0; font-size:1.02rem;">🎭 ปิดรูปทายคำตอบ (${label})</h3>
+              <div style="font-size:0.8rem; color:var(--muted);">กล่องปิดทึบสนิท 100% มองไม่เห็นคำตอบ — เมื่อเปิดออกพื้นหลังใสบางเฉียบขอบ 1px</div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button class="btn btn-sm" onclick="loadSampleDiagramForRoom('${subjKey}')">🖼️ โหลดแผนภาพตัวอย่าง${label}</button>
+              <label class="btn ${accentBtn} btn-sm" style="margin:0;">
+                📸 อัปโหลดรูปแผนภาพ${label}
+                <input type="file" accept="image/*" class="hidden" onchange="uploadRoomDiagram(event, '${subjKey}')">
+              </label>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <button class="btn btn-soft-amber btn-sm" onclick="hideAllOcclusionBoxes('${subjKey}_occ_stage')">🙈 ปิดทั้งหมด</button>
+            <button class="btn btn-sm" onclick="clearRoomOcclusionBoxes('${subjKey}')">🗑️ ล้างกล่องปิดทั้งหมด</button>
+          </div>
+          <div id="${subjKey}_occ_stage" style="text-align:center;"></div>
+        </div>
+
+        <!-- Game 2: 60s Rapid Match -->
+        <div id="${subjKey}_sub_match" class="card hidden" style="padding:16px 18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0; font-size:1.02rem;">⚡ จับคู่สายฟ้าแลบ (${label})</h3>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span id="${subjKey}_match_timer" class="mono stat-pill" style="background:var(--amber-soft); color:var(--amber);">⏱️ 60s</span>
+              <button class="btn ${accentBtn} btn-sm" onclick="startRoomMatch('${subjKey}')">🔄 เริ่มรอบใหม่</button>
+            </div>
+          </div>
+          <div id="${subjKey}_match_board" class="match-grid" style="margin-bottom:12px;"></div>
+          <div class="surface-alt" style="padding:10px; display:grid; grid-template-columns:1fr 1fr auto; gap:6px;">
+            <input type="text" id="${subjKey}_add_l" placeholder="คำศัพท์${label}ฝั่งซ้าย">
+            <input type="text" id="${subjKey}_add_r" placeholder="คำอธิบายฝั่งขวา">
+            <button class="btn btn-emerald btn-sm" onclick="addRoomMatchPair('${subjKey}')">+ เพิ่ม</button>
+          </div>
+        </div>
+
+        <!-- Game 3: Sequence Builder -->
+        <div id="${subjKey}_sub_seq" class="card hidden" style="padding:16px 18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0; font-size:1.02rem;">🧬 เรียงลำดับกลไก (${label})</h3>
+            <button class="btn ${accentBtn} btn-sm" onclick="nextRoomSeq('${subjKey}')">เปลี่ยนข้อ ▶</button>
+          </div>
+          <div id="${subjKey}_seq_area"></div>
+        </div>
+
+        <!-- Game 4: Statement Buster -->
+        <div id="${subjKey}_sub_bust" class="card hidden" style="padding:16px 18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0; font-size:1.02rem;">🕵️ จับผิดคำลวง จริง หรือ หลอก? (${label})</h3>
+            <span id="${subjKey}_bust_timer" class="mono stat-pill" style="background:var(--rose-soft); color:var(--rose);">⏱️ 10s</span>
+          </div>
+          <div id="${subjKey}_bust_area"></div>
+        </div>
+      `;
+
+      if (!roomGameState[subjKey].img) loadSampleDiagramForRoom(subjKey);
+      else renderRoomOccStage(subjKey);
+    }
+
+    function switchRoomSubGame(subjKey, sub) {
+      ["occ", "match", "seq", "bust"].forEach(k => {
+        document.getElementById(`${subjKey}_sub_${k}`).classList.toggle("hidden", k !== sub);
+      });
+      if (sub === "match") startRoomMatch(subjKey);
+      if (sub === "seq") renderRoomSeq(subjKey);
+      if (sub === "bust") nextRoomBust(subjKey);
+    }
+
+    function loadSampleDiagramForRoom(subjKey) {
+      const st = roomGameState[subjKey];
+      if (subjKey === "chem") {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="240" viewBox="0 0 540 240">
+          <rect width="540" height="240" fill="#eff6ff" rx="14"/>
+          <text x="270" y="28" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1e3a8a" text-anchor="middle">ปฏิกิริยาเอสเทอริฟิเคชัน (Esterification)</text>
+          <text x="115" y="115" font-family="sans-serif" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">R-COOH + R'-OH</text>
+          <text x="270" y="96" font-family="sans-serif" font-size="13" font-weight="bold" fill="#be123c" text-anchor="middle">กรด H₂SO₄ เข้มข้น</text>
+          <text x="270" y="118" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="middle">⇌</text>
+          <text x="425" y="115" font-family="sans-serif" font-size="15" font-weight="bold" fill="#047857" text-anchor="middle">R-COOR' + H₂O</text>
+        </svg>`;
+        st.img = "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+        st.masks = [{ x: 38, y: 30, w: 24, h: 15 }, { x: 67, y: 40, w: 26, h: 16 }];
+      } else {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="260" viewBox="0 0 540 260">
+          <rect width="540" height="260" fill="#ecfdf5" rx="14"/>
+          <text x="270" y="26" font-family="sans-serif" font-size="15" font-weight="bold" fill="#065f46" text-anchor="middle">โครงสร้างห้องหัวใจมนุษย์ 4 ห้อง</text>
+          <rect x="45" y="55" width="190" height="75" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+          <text x="140" y="97" font-family="sans-serif" font-size="14" font-weight="bold" fill="#064e3b" text-anchor="middle">Right Atrium (บนขวา)</text>
+          <rect x="305" y="55" width="190" height="75" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+          <text x="400" y="97" font-family="sans-serif" font-size="14" font-weight="bold" fill="#064e3b" text-anchor="middle">Left Atrium (บนซ้าย)</text>
+          <rect x="45" y="155" width="190" height="80" rx="10" fill="#a7f3d0" stroke="#047857" stroke-width="2"/>
+          <text x="140" y="198" font-family="sans-serif" font-size="14" font-weight="bold" fill="#064e3b" text-anchor="middle">Right Ventricle (ล่างขวา)</text>
+          <rect x="305" y="155" width="190" height="80" rx="10" fill="#a7f3d0" stroke="#047857" stroke-width="2"/>
+          <text x="400" y="198" font-family="sans-serif" font-size="14" font-weight="bold" fill="#064e3b" text-anchor="middle">Left Ventricle (ล่างซ้าย)</text>
+        </svg>`;
+        st.img = "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+        st.masks = [{ x: 11, y: 25, w: 30, h: 22 }, { x: 59, y: 25, w: 30, h: 22 }, { x: 11, y: 63, w: 30, h: 24 }, { x: 59, y: 63, w: 30, h: 24 }];
+      }
+      renderRoomOccStage(subjKey);
+    }
+
+    function uploadRoomDiagram(e, subjKey) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, (url) => {
+        roomGameState[subjKey].img = url;
+        roomGameState[subjKey].masks = [];
+        renderRoomOccStage(subjKey);
+      });
+    }
+
+    function renderRoomOccStage(subjKey) {
+      const st = roomGameState[subjKey];
+      renderOcclusionWidget(document.getElementById(`${subjKey}_occ_stage`), st.img, st.masks, {
+        editable: true,
+        gameMode: true,
+        onMasksChange: (m) => { st.masks = m; }
+      });
+    }
+
+    function clearRoomOcclusionBoxes(subjKey) {
+      roomGameState[subjKey].masks = [];
+      renderRoomOccStage(subjKey);
+      toast("🗑️ ล้างกล่องปิดทั้งหมดแล้ว");
+    }
+
+    function startRoomMatch(subjKey) {
+      const st = roomGameState[subjKey];
+      if (st.matchTimer) clearInterval(st.matchTimer);
+      st.matchSec = 60;
+      st.selLeft = null;
+      st.matched = new Set();
+
+      const source = subjKey === "chem" ? state.chemMatchPairs : state.bioMatchPairs;
+      const pool = [...source].sort(() => Math.random() - 0.5).slice(0, 6);
+      const lefts = [...pool].sort(() => Math.random() - 0.5);
+      const rights = [...pool].sort(() => Math.random() - 0.5);
+
+      document.getElementById(`${subjKey}_match_board`).innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${lefts.map(p => `<div class="match-tile" id="${subjKey}_mL_${p.id}" onclick="pickRoomMatchL('${subjKey}','${p.id}')">${p.left}</div>`).join("")}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${rights.map(p => `<div class="match-tile" id="${subjKey}_mR_${p.id}" onclick="pickRoomMatchR('${subjKey}','${p.id}')">${p.right}</div>`).join("")}
+        </div>
+      `;
+
+      st.matchTimer = setInterval(() => {
+        st.matchSec--;
+        const el = document.getElementById(`${subjKey}_match_timer`);
+        if (el) el.textContent = `⏱️ ${Math.max(0, st.matchSec)}s`;
+        if (st.matchSec <= 0) clearInterval(st.matchTimer);
+      }, 1000);
+    }
+
+    function pickRoomMatchL(subjKey, id) {
+      roomGameState[subjKey].selLeft = id;
+      document.querySelectorAll(`[id^='${subjKey}_mL_']`).forEach(el => el.classList.remove("selected"));
+      document.getElementById(`${subjKey}_mL_${id}`)?.classList.add("selected");
+    }
+
+    function pickRoomMatchR(subjKey, id) {
+      const st = roomGameState[subjKey];
+      if (!st.selLeft) return;
+      if (st.selLeft === id) {
+        st.matched.add(id);
+        document.getElementById(`${subjKey}_mL_${id}`)?.classList.add("matched");
+        document.getElementById(`${subjKey}_mR_${id}`)?.classList.add("matched");
+        st.selLeft = null;
+        if (st.matched.size >= 6) {
+          clearInterval(st.matchTimer);
+          toast(`🎉 จับคู่ครบ 6 คู่ใน ${60 - st.matchSec} วินาที!`);
+        }
+      } else {
+        const r = document.getElementById(`${subjKey}_mR_${id}`);
+        r?.classList.add("wrong");
+        setTimeout(() => r?.classList.remove("wrong"), 350);
+      }
+    }
+
+    function addRoomMatchPair(subjKey) {
+      const l = document.getElementById(`${subjKey}_add_l`).value.trim();
+      const r = document.getElementById(`${subjKey}_add_r`).value.trim();
+      if (!l || !r) return;
+      const arr = subjKey === "chem" ? state.chemMatchPairs : state.bioMatchPairs;
+      arr.unshift({ id: "mp_" + Date.now(), left: l, right: r });
+      saveAppState();
+      document.getElementById(`${subjKey}_add_l`).value = "";
+      document.getElementById(`${subjKey}_add_r`).value = "";
+      startRoomMatch(subjKey);
+      toast("✅ เพิ่มการ์ดเข้ากองวิชานี้แล้ว!");
+    }
+
+    function nextRoomSeq(subjKey) {
+      const list = subjKey === "chem" ? CHEM_GAME_DATA.sequences : BIO_GAME_DATA.sequences;
+      roomGameState[subjKey].seqIdx = (roomGameState[subjKey].seqIdx + 1) % list.length;
+      renderRoomSeq(subjKey);
+    }
+
+    function renderRoomSeq(subjKey) {
+      const st = roomGameState[subjKey];
+      st.seqOrder = [];
+      const list = subjKey === "chem" ? CHEM_GAME_DATA.sequences : BIO_GAME_DATA.sequences;
+      const puz = list[st.seqIdx];
+      const shuffled = [...puz.steps].sort(() => Math.random() - 0.5);
+      document.getElementById(`${subjKey}_seq_area`).innerHTML = `
+        <div style="font-weight:700; margin-bottom:8px;">${puz.title}</div>
+        <div id="${subjKey}_seq_chosen" class="surface-alt" style="padding:10px; min-height:44px; margin-bottom:8px; display:flex; flex-direction:column; gap:4px;">
+          <span style="font-size:0.8rem; color:var(--muted);">แตะเรียงลำดับขั้นตอนที่ถูกต้อง...</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          ${shuffled.map(step => `<button class="btn" style="justify-content:flex-start; text-align:left;" onclick="pickRoomSeqStep('${subjKey}', this, '${step.replace(/'/g, "\\'")}')">${step}</button>`).join("")}
+        </div>
+      `;
+    }
+
+    function pickRoomSeqStep(subjKey, btn, stepText) {
+      const st = roomGameState[subjKey];
+      const list = subjKey === "chem" ? CHEM_GAME_DATA.sequences : BIO_GAME_DATA.sequences;
+      const puz = list[st.seqIdx];
+      if (stepText === puz.steps[st.seqOrder.length]) {
+        st.seqOrder.push(stepText);
+        btn.disabled = true;
+        document.getElementById(`${subjKey}_seq_chosen`).innerHTML = st.seqOrder.map(s => `<div style="color:var(--emerald); font-weight:700; font-size:0.85rem;">✅ ${s}</div>`).join("");
+        if (st.seqOrder.length === puz.steps.length) toast("🎉 เรียงลำดับกลไกถูกต้องครบทุกขั้น!");
+      } else {
+        btn.classList.add("btn-rose");
+        setTimeout(() => btn.classList.remove("btn-rose"), 400);
+        toast("❌ ยังไม่ใช่ขั้นตอนถัดไป ลองใหม่!");
+      }
+    }
+
+    function nextRoomBust(subjKey) {
+      const st = roomGameState[subjKey];
+      const list = subjKey === "chem" ? CHEM_GAME_DATA.busters : BIO_GAME_DATA.busters;
+      st.busterIdx = (st.busterIdx + 1) % list.length;
+      st.busterSec = 10;
+      if (st.busterTimer) clearInterval(st.busterTimer);
+      st.busterTimer = setInterval(() => {
+        st.busterSec--;
+        const el = document.getElementById(`${subjKey}_bust_timer`);
+        if (el) el.textContent = `⏱️ ${Math.max(0, st.busterSec)}s`;
+        if (st.busterSec <= 0) { clearInterval(st.busterTimer); answerRoomBust(subjKey, null); }
+      }, 1000);
+
+      const item = list[st.busterIdx];
+      document.getElementById(`${subjKey}_bust_area`).innerHTML = `
+        <div id="${subjKey}_bust_txt" class="surface-alt exam-font" style="padding:14px; font-weight:600; margin-bottom:10px;">${renderExamText(item.text)}</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+          <button class="btn btn-emerald" onclick="answerRoomBust('${subjKey}', true)">⭕ จริง (True)</button>
+          <button class="btn btn-rose" onclick="answerRoomBust('${subjKey}', false)">❌ หลอก (Trap!)</button>
+        </div>
+        <div id="${subjKey}_bust_fb"></div>
+      `;
+    }
+
+    function answerRoomBust(subjKey, guess) {
+      const st = roomGameState[subjKey];
+      if (st.busterTimer) clearInterval(st.busterTimer);
+      const list = subjKey === "chem" ? CHEM_GAME_DATA.busters : BIO_GAME_DATA.busters;
+      const item = list[st.busterIdx];
+      if (!item.isTrue && item.trapWord) {
+        const el = document.getElementById(`${subjKey}_bust_txt`);
+        el.innerHTML = el.innerHTML.replace(item.trapWord, `<span style="background:var(--rose-soft); color:var(--rose); text-decoration:underline; padding:0 4px;">${item.trapWord}</span>`);
+      }
+      const ok = guess === item.isTrue;
+      document.getElementById(`${subjKey}_bust_fb`).innerHTML = `
+        <div class="surface-alt" style="padding:10px; border-color:${ok ? "#6ee7b7" : "#fda4af"};">
+          <strong style="color:${ok ? "var(--emerald)" : "var(--rose)"};">${ok ? "🎉 จับทางได้แม่นมาก!" : "⚠️ โดนหลอกเข้าให้แล้ว!"}</strong>
+          <div style="font-size:0.84rem; margin-top:3px;">${item.fix}</div>
+          <button class="btn btn-primary btn-sm" style="margin-top:6px;" onclick="nextRoomBust('${subjKey}')">ข้อถัดไป ▶</button>
+        </div>
+      `;
+    }
+
+    // ==================== 12. VIEW 5: 2-STEP DUAL-MODE MOCK TEST & PROGRESS ====================
+    let selectedMockSetId = "ms_1";
+    let newMockPdfBlobUrl = "";
+    let mockSession = { active: false, mode: "interactive", questions: [], answers: {}, flags: {}, idx: 0, remSec: 5400, timer: null };
+
+    function renderMockLobby() {
+      const subj = CURRICULUM[state.activeSubject];
+      document.getElementById("mockSubjectPills").innerHTML = Object.values(CURRICULUM).map(s => `
+        <button class="subj-pill ${s.id === subj.id ? "active" : ""}" onclick="selectMockSubject('${s.id}')">${s.tabLabel}</button>
+      `).join("");
+
+      document.getElementById("mockLobbyTitle").textContent = `📝 ขั้นตอนที่ 1: เลือกชุดข้อสอบ Mock Test (${subj.name})`;
+      document.getElementById("mockScoringSpec").textContent = `เกณฑ์คะแนน: ${subj.specText}`;
+      document.getElementById("mockTrendSubjName").textContent = subj.name;
+
+      const sets = state.mockSets.filter(m => m.subject === subj.id);
+      if (!sets.some(s => s.id === selectedMockSetId) && sets.length) selectedMockSetId = sets[0].id;
+
+      document.getElementById("mockSetGrid").innerHTML = sets.map(s => `
+        <div class="surface-alt" style="padding:12px; cursor:pointer; border:2px solid ${s.id === selectedMockSetId ? "var(--accent)" : "var(--border-soft)"};" onclick="selectMockSet('${s.id}', '${s.title.replace(/'/g, "\\'")}')">
+          <div style="font-weight:700; font-size:0.94rem;">${s.title}</div>
+          <div style="font-size:0.76rem; color:var(--muted); margin-top:3px;">${s.pdfUrl ? "📄 มีไฟล์ PDF แนบไว้แล้ว" : "🗂️ ชุดสุ่มจากคลังข้อสอบในเว็บ"}</div>
+        </div>
+      `).join("");
+
+      const activeSet = sets.find(s => s.id === selectedMockSetId);
+      if (activeSet) document.getElementById("selectedMockSetLabel").textContent = activeSet.title;
+
+      // Render Score Trendline
+      const hist = state.mockHistory[subj.id] || [];
+      const deltaEl = document.getElementById("mockDeltaBadge");
+      if (hist.length >= 2) {
+        const diff = (hist[hist.length - 1].score - hist[hist.length - 2].score).toFixed(1);
+        deltaEl.textContent = Number(diff) >= 0 ? `📈 ดีขึ้น +${diff} คะแนน (${hist[hist.length - 2].score} → ${hist[hist.length - 1].score})` : `📉 ลดลง ${diff} คะแนน`;
+      } else if (hist.length === 1) {
+        deltaEl.textContent = `คะแนนล่าสุด: ${hist[0].score} / 100 คะแนน`;
+      } else {
+        deltaEl.textContent = "ยังไม่มีประวัติสอบ";
+      }
+
+      const svgWrap = document.getElementById("mockTrendSvgWrap");
+      if (!hist.length) {
+        svgWrap.innerHTML = `<div class="surface-alt" style="padding:14px; text-align:center; font-size:0.84rem; color:var(--muted);">เริ่มสอบ Mock Test เพื่อพล็อตกราฟพัฒนาการ</div>`;
+      } else {
+        const w = 540, h = 140, pad = 26;
+        const pts = hist.map((item, i) => ({
+          x: hist.length === 1 ? w / 2 : pad + (i * (w - pad * 2)) / (hist.length - 1),
+          y: h - pad - ((item.score / 100) * (h - pad * 2)),
+          score: item.score,
+          label: `Mock #${i + 1}`
+        }));
+        svgWrap.innerHTML = `
+          <svg viewBox="0 0 ${w} ${h}" style="width:100%; max-width:600px; height:auto;">
+            <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#cbd5e1" stroke-width="1.5"/>
+            <polyline fill="none" stroke="#2563eb" stroke-width="3" points="${pts.map(p => `${p.x},${p.y}`).join(" ")}"/>
+            ${pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="5" fill="#2563eb"/><text x="${p.x}" y="${p.y - 9}" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">${p.score}</text><text x="${p.x}" y="${h - 7}" text-anchor="middle" font-size="10" fill="#64748b">${p.label}</text>`).join("")}
+          </svg>`;
+      }
+    }
+
+    function selectMockSubject(subjId) {
+      state.activeSubject = subjId;
+      saveAppState(false);
+      renderMockLobby();
+    }
+
+    function selectMockSet(id, title) {
+      selectedMockSetId = id;
+      document.getElementById("selectedMockSetLabel").textContent = title;
+      renderMockLobby();
+    }
+
+    function openCreateMockModal() {
+      newMockPdfBlobUrl = "";
+      document.getElementById("newMockTitleInput").value = "";
+      document.getElementById("newMockPdfLabel").textContent = "";
+      document.getElementById("newMockKeysInput").value = "";
+      openModal("createMockModal");
+    }
+
+    function handleNewMockPdf(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      newMockPdfBlobUrl = URL.createObjectURL(f);
+      document.getElementById("newMockPdfLabel").textContent = `✅ ${f.name}`;
+    }
+
+    function saveNewMockSet() {
+      const title = document.getElementById("newMockTitleInput").value.trim() || `ชุดข้อสอบ ${CURRICULUM[state.activeSubject].shortName} #${state.mockSets.length + 1}`;
+      const keys = (document.getElementById("newMockKeysInput").value || "").split(",").map(s => s.trim()).filter(Boolean);
+      const id = "ms_" + Date.now();
+      state.mockSets.unshift({ id, subject: state.activeSubject, title, pdfUrl: newMockPdfBlobUrl, keys });
+      selectedMockSetId = id;
+      saveAppState(false);
+      closeModal("createMockModal");
+      renderMockLobby();
+      toast("✅ สร้างชุด Mock Test ใหม่เรียบร้อย!");
+    }
+
+    function startMockExam(mode, customQs = null) {
+      const subj = CURRICULUM[state.activeSubject];
+      const activeSet = state.mockSets.find(s => s.id === selectedMockSetId) || { pdfUrl: "", keys: [] };
+      let built = [];
+
+      if (customQs) {
+        built = customQs;
+      } else {
+        const pool = state.questions.filter(q => q.subject === subj.id);
+        for (let i = 0; i < subj.totalQ; i++) {
+          const isNumeric = i >= subj.mcqCount;
+          let pts = 2.5;
+          if (subj.id === "math" || subj.id === "phy") pts = isNumeric ? 5 : 3;
+          else if (subj.id === "chem") pts = isNumeric ? 5 : 2.5;
+          else if (subj.id === "tpat1") pts = 100 / 45;
+          const base = pool[i % pool.length];
+          built.push({
+            ...base,
+            examNo: i + 1,
+            isNumeric,
+            points: pts,
+            answer: activeSet.keys[i] || base.answer,
+            assignedCh: base.chapterIdx
+          });
+        }
+      }
+
+      mockSession = { active: true, mode, questions: built, answers: {}, flags: {}, idx: 0, remSec: subj.examMins * 60, timer: null, pdfUrl: activeSet.pdfUrl };
+      document.getElementById("mockLobbyWrap").classList.add("hidden");
+      document.getElementById("mockReviewCard").classList.add("hidden");
+      document.getElementById("mockActiveArena").classList.remove("hidden");
+      document.getElementById("mockArenaTitle").textContent = `${activeSet.title || subj.name}`;
+
+      if (mockSession.timer) clearInterval(mockSession.timer);
+      mockSession.timer = setInterval(() => {
+        if (!mockSession.active) return;
+        mockSession.remSec--;
+        document.getElementById("mockClockDisplay").textContent = `⏳ ${fmtTime(Math.max(0, mockSession.remSec))}`;
+        if (mockSession.remSec <= 0) submitMockExam();
+      }, 1000);
+
+      if (mode === "interactive") {
+        document.getElementById("mockMode1Container").classList.remove("hidden");
+        document.getElementById("mockMode2Container").classList.add("hidden");
+        jumpMockQ(0);
+      } else {
+        document.getElementById("mockMode1Container").classList.add("hidden");
+        document.getElementById("mockMode2Container").classList.remove("hidden");
+        renderSplitOmrSheet();
+      }
+    }
+
+    function requestExitMockExam() { openModal("exitMockConfirmModal"); }
+    function confirmExitMockExam() {
+      mockSession.active = false;
+      if (mockSession.timer) clearInterval(mockSession.timer);
+      closeModal("exitMockConfirmModal");
+      document.getElementById("mockActiveArena").classList.add("hidden");
+      document.getElementById("mockLobbyWrap").classList.remove("hidden");
+      toast("🚪 ออกจากการสอบแล้ว (ไม่ได้บันทึกคะแนน)");
+    }
+
+    function jumpMockQ(idx) {
+      if (idx < 0 || idx >= mockSession.questions.length) return;
+      mockSession.idx = idx;
+      const q = mockSession.questions[idx];
+
+      document.getElementById("mockNavBar").innerHTML = mockSession.questions.map((item, i) => {
+        const hasAns = Boolean((mockSession.answers[i] || "").trim());
+        const isFlag = Boolean(mockSession.flags[i]);
+        const bg = isFlag ? "var(--amber-soft)" : (hasAns ? "var(--emerald-soft)" : "var(--surface)");
+        return `<button onclick="jumpMockQ(${i})" class="mono" style="min-height:32px; border-radius:8px; border:2px solid ${i === idx ? "var(--accent)" : "var(--border)"}; background:${bg}; font-size:0.74rem; font-weight:700; cursor:pointer;">${item.examNo}${isFlag ? "🚩" : ""}</button>`;
+      }).join("");
+
+      document.getElementById("mockQTitle").textContent = `ข้อที่ ${q.examNo} / ${mockSession.questions.length} (${q.points.toFixed(1)} คะแนน)`;
+      const pEl = document.getElementById("mockQPrompt");
+      pEl.innerHTML = renderExamText(q.prompt);
+      applyKaTeXToElement(pEl);
+
+      const area = document.getElementById("mockQInputArea");
+      if (q.isNumeric || q.format === "gridin") {
+        area.innerHTML = `<input type="text" class="mono" style="max-width:220px; font-weight:700;" placeholder="กรอกตัวเลข เช่น 12.50" value="${mockSession.answers[idx] || ""}" oninput="mockSession.answers[${idx}]=this.value">`;
+      } else {
+        area.innerHTML = q.choices.map((c, ci) => {
+          const num = String(ci + 1);
+          const sel = mockSession.answers[idx] === num;
+          return `
+            <div class="choice-row">
+              <button type="button" class="choice-btn exam-font ${sel ? "selected" : ""}" onclick="mockSession.answers[${idx}]='${num}'; jumpMockQ(${idx})">
+                <span class="mono" style="width:24px; height:24px; border-radius:999px; border:1px solid var(--border); display:grid; place-items:center; font-size:0.75rem;">${num}</span>
+                <span>${renderExamText(c)}</span>
+              </button>
+            </div>`;
+        }).join("");
+        applyKaTeXToElement(area);
+      }
+    }
+
+    function toggleMockFlag() {
+      mockSession.flags[mockSession.idx] = !mockSession.flags[mockSession.idx];
+      jumpMockQ(mockSession.idx);
+    }
+
+    function renderSplitOmrSheet() {
+      const iframe = document.getElementById("mockPdfIframe");
+      const ph = document.getElementById("mockPdfPlaceholder");
+      if (mockSession.pdfUrl) {
+        iframe.src = mockSession.pdfUrl;
+        iframe.classList.remove("hidden");
+        ph.classList.add("hidden");
+      } else {
+        iframe.classList.add("hidden");
+        ph.classList.remove("hidden");
+      }
+
+      document.getElementById("omrVerticalList").innerHTML = mockSession.questions.map((q, idx) => {
+        const cur = mockSession.answers[idx] || "";
+        if (q.isNumeric) {
+          return `<div class="surface-alt" style="padding:8px 10px; display:flex; align-items:center; justify-content:space-between;"><strong class="mono">ข้อ ${q.examNo} (อัตนัย)</strong><input type="text" class="mono" style="width:130px; min-height:34px; font-weight:700;" value="${cur}" oninput="mockSession.answers[${idx}]=this.value"></div>`;
+        }
+        return `
+          <div class="surface-alt" style="padding:7px 10px; display:flex; align-items:center; justify-content:space-between;">
+            <strong class="mono" style="width:54px;">ข้อ ${q.examNo}</strong>
+            <div style="display:flex; gap:6px;">
+              ${["1", "2", "3", "4", "5"].map(n => `<button type="button" class="omr-bubble mono ${cur === n ? "selected" : ""}" onclick="mockSession.answers[${idx}]='${n}'; renderSplitOmrSheet()">${n}</button>`).join("")}
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    let lastMissedMockQs = [];
+    function submitMockExam() {
+      mockSession.active = false;
+      if (mockSession.timer) clearInterval(mockSession.timer);
+      const subj = CURRICULUM[state.activeSubject];
+      const cond = document.getElementById("mockConditionSelect").value;
+      let totalScore = 0, h1R = 0, h1T = 0, h2R = 0, h2T = 0;
+      const half = Math.floor(mockSession.questions.length / 2);
+      lastMissedMockQs = [];
+
+      const reviewHtml = mockSession.questions.map((q, idx) => {
+        const uAns = (mockSession.answers[idx] || "").trim();
+        const isRight = uAns !== "" && (Number(uAns) === Number(q.answer) || uAns === String(q.answer));
+        if (isRight) totalScore += q.points;
+        else lastMissedMockQs.push(q);
+        if (idx < half) { h1T++; if (isRight) h1R++; } else { h2T++; if (isRight) h2R++; }
+
+        return `
+          <div class="surface-alt" style="padding:10px 12px; border-color:${isRight ? "#6ee7b7" : "#fda4af"}; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
+            <strong>ข้อ ${q.examNo}: ${isRight ? "✅ ถูก" : (uAns ? "❌ ผิด" : "🏳️ ข้าม")} (ตอบ ${uAns || "-"} / เฉลย ${q.answer})</strong>
+            <button class="btn btn-soft-rose btn-sm" onclick="openQuickTrapModal()">🚨 จดจุดตกม้าตาย</button>
+          </div>`;
+      }).join("");
+
+      const finalScore = Math.min(100, Math.round(totalScore * 10) / 10);
+      const h1Pct = Math.round((h1R / Math.max(1, h1T)) * 100);
+      const h2Pct = Math.round((h2R / Math.max(1, h2T)) * 100);
+
+      if (!state.mockHistory[subj.id]) state.mockHistory[subj.id] = [];
+      state.mockHistory[subj.id].push({ date: new Date().toISOString().slice(0,10), score: finalScore, condition: cond, firstHalf: h1Pct, secondHalf: h2Pct });
+      saveAppState();
+
+      document.getElementById("mockActiveArena").classList.add("hidden");
+      document.getElementById("mockReviewCard").classList.remove("hidden");
+      document.getElementById("mockScoreSummaryCards").innerHTML = `
+        <div class="surface-alt" style="padding:12px;"><div style="font-size:0.75rem; color:var(--muted);">คะแนนรวม Mock Test</div><div class="mono" style="font-size:1.45rem; font-weight:700; color:var(--accent);">${finalScore} / 100</div></div>
+        <div class="surface-alt" style="padding:12px;"><div style="font-size:0.75rem; color:var(--muted);">ความแม่นครึ่งแรก vs ครึ่งหลัง</div><div class="mono" style="font-size:1.15rem; font-weight:700;">${h1Pct}% &rarr; ${h2Pct}%</div></div>
+        <div class="surface-alt" style="padding:12px;"><div style="font-size:0.75rem; color:var(--muted);">สภาพวันสอบ</div><div style="font-size:0.95rem; font-weight:700;">${cond}</div></div>
+      `;
+      document.getElementById("mockItemReviewList").innerHTML = reviewHtml;
+    }
+
+    function retakeMissedMockQuestions() {
+      if (!lastMissedMockQs.length) { toast("🎉 ไม่มีข้อผิดในรอบนี้!"); return; }
+      startMockExam("interactive", lastMissedMockQs.map((q, i) => ({ ...q, examNo: i + 1 })));
+    }
+
+    function closeMockReview() {
+      document.getElementById("mockReviewCard").classList.add("hidden");
+      document.getElementById("mockLobbyWrap").classList.remove("hidden");
+      renderMockLobby();
+    }
+
+    // ==================== 13. RAPID IMPORT, SNAP PHOTO & SHARE PACK ====================
+    let batchQueue = [];
+    let snapTempUrl = "";
+
+    function openImportModal(tab = "batch") {
+      populateSnapChapters();
+      switchImportTab(tab, document.querySelector(`.imp-tab-btn[data-t="${tab}"]`));
+      openModal("importShareModal");
+    }
+
+    function switchImportTab(tab, btn) {
+      document.querySelectorAll(".imp-pane").forEach(p => p.classList.add("hidden"));
+      document.getElementById("impPane-" + tab).classList.remove("hidden");
+      document.querySelectorAll(".imp-tab-btn").forEach(b => b.classList.remove("btn-primary"));
+      if (btn) btn.classList.add("btn-primary");
+    }
+
+    function handleMultiImageBatch(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const subj = CURRICULUM[state.activeSubject];
+      const chOpts = subj.chapters.map((c, i) => `<option value="${i}">${c.title}</option>`).join("");
+      files.forEach(f => {
+        compressImageFile(f, (url) => {
+          batchQueue.push({ img: url, subject: subj.id, chIdx: 0, diff: 3, answer: "1" });
+          renderBatchImageQueue(chOpts);
+        }, 950);
+      });
+    }
+
+    function renderBatchImageQueue(chOpts) {
+      document.getElementById("saveAllBatchBtn").classList.toggle("hidden", batchQueue.length === 0);
+      document.getElementById("batchImageQueueList").innerHTML = batchQueue.map((item, idx) => `
+        <div class="surface-alt" style="padding:8px; display:flex; gap:8px; align-items:center;">
+          <img src="${item.img}" style="width:70px; height:70px; object-fit:cover; border-radius:8px;">
+          <div style="flex:1; display:flex; flex-direction:column; gap:4px;">
+            <select style="min-height:30px; font-size:0.76rem;" onchange="batchQueue[${idx}].chIdx=Number(this.value)">${chOpts}</select>
+            <div style="display:flex; gap:4px;">
+              <select style="min-height:30px; font-size:0.76rem;" onchange="batchQueue[${idx}].diff=Number(this.value)">
+                <option value="1">Lv.1</option><option value="2">Lv.2</option><option value="3" selected>Lv.3</option><option value="4">Lv.4</option>
+              </select>
+              <input type="text" style="width:80px; min-height:30px; font-size:0.76rem;" value="${item.answer}" placeholder="เฉลย" oninput="batchQueue[${idx}].answer=this.value">
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function saveBatchImageQueue() {
+      for (const item of batchQueue) {
+        const imgKey = "prob_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+        await idbPutImage(imgKey, item.img);
+        const isNum = item.answer.includes(".");
+        state.questions.unshift({
+          id: "q_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          subject: item.subject,
+          chapterIdx: item.chIdx,
+          diff: item.diff,
+          format: isNum ? "gridin" : "mcq",
+          isNew: true,
+          prompt: "(ดูโจทย์จากรูปภาพประกอบด้านล่าง)",
+          choices: isNum ? [] : ["ตัวเลือก 1", "ตัวเลือก 2", "ตัวเลือก 3", "ตัวเลือก 4", "ตัวเลือก 5"],
+          answer: item.answer.trim() || "1",
+          solution: `เฉลยที่บันทึกไว้: ${item.answer}`,
+          probImgKey: imgKey
+        });
+      }
+      const cnt = batchQueue.length;
+      batchQueue = [];
+      saveAppState();
+      closeModal("importShareModal");
+      toast(`✅ นำเข้ารูปโจทย์ ${cnt} ข้อเรียบร้อย!`);
+    }
+
+    function importBulkJsonQuestions() {
+      try {
+        const arr = JSON.parse(document.getElementById("bulkJsonTextarea").value);
+        if (!Array.isArray(arr)) throw new Error("bad");
+        arr.forEach(item => {
+          state.questions.unshift({
+            id: "q_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            subject: CURRICULUM[item.subject] ? item.subject : state.activeSubject,
+            chapterIdx: Number(item.chapterIdx) || 0,
+            diff: Number(item.diff) || 3,
+            format: item.format === "gridin" ? "gridin" : "mcq",
+            isNew: true,
+            prompt: item.prompt || "",
+            choices: item.choices || ["1", "2", "3", "4", "5"],
+            answer: String(item.answer || "1"),
+            solution: item.solution || ""
+          });
+        });
+        saveAppState();
+        document.getElementById("bulkJsonTextarea").value = "";
+        closeModal("importShareModal");
+        toast(`📥 นำเข้าโจทย์ ${arr.length} ข้อสำเร็จ!`);
+      } catch (e) {
+        toast("❌ รูปแบบ JSON ไม่ถูกต้อง");
+      }
+    }
+
+    function populateSnapChapters() {
+      const s = document.getElementById("snapSubjSelect").value;
+      document.getElementById("snapChSelect").innerHTML = CURRICULUM[s].chapters.map((c, i) => `<option value="${i}">${c.title}</option>`).join("");
+    }
+
+    function handleSnapQuestionImg(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      compressImageFile(f, (url) => {
+        snapTempUrl = url;
+        document.getElementById("snapPreviewBox").innerHTML = `<img src="${url}" style="max-height:200px; border-radius:10px; border:1px solid var(--border);">`;
+      });
+    }
+
+    async function saveSnappedQuestion() {
+      if (!snapTempUrl) { toast("⚠️ กรุณาถ่ายหรือเลือกรูปโจทย์ก่อน"); return; }
+      const subj = document.getElementById("snapSubjSelect").value;
+      const chIdx = Number(document.getElementById("snapChSelect").value);
+      const diff = Number(document.getElementById("snapDiffSelect").value);
+      const ans = document.getElementById("snapAnsInput").value.trim() || "1";
+      const imgKey = "prob_" + Date.now();
+      await idbPutImage(imgKey, snapTempUrl);
+      state.questions.unshift({
+        id: "q_" + Date.now(),
+        subject: subj,
+        chapterIdx: chIdx,
+        diff,
+        format: ans.includes(".") ? "gridin" : "mcq",
+        isNew: true,
+        prompt: "(โจทย์จากภาพถ่ายหนังสือเรียน)",
+        choices: ans.includes(".") ? [] : ["ตัวเลือก 1", "ตัวเลือก 2", "ตัวเลือก 3", "ตัวเลือก 4", "ตัวเลือก 5"],
+        answer: ans,
+        solution: `เฉลย: ${ans}`,
+        probImgKey: imgKey
+      });
+      snapTempUrl = "";
+      saveAppState();
+      closeModal("importShareModal");
+      toast("📸 บันทึกภาพถ่ายโจทย์เข้าคลังเรียบร้อย!");
+    }
+
+    function exportFriendSharePack() {
+      const subjFilter = document.getElementById("sharePackSubjectSelect").value;
+      const sharedQs = state.questions.filter(q => subjFilter === "all" || q.subject === subjFilter).map(q => ({
+        subject: q.subject, chapterIdx: q.chapterIdx, diff: q.diff, format: q.format, prompt: q.prompt, choices: q.choices, answer: q.answer, solution: q.solution
+      }));
+      const blob = new Blob([JSON.stringify({ packName: "SciMathVault Share Pack", questions: sharedQs }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `SciMathVault_SharePack_${subjFilter}.json`;
+      a.click();
+      toast(`📤 ส่งออกชุดข้อสอบ (${sharedQs.length} ข้อ) พร้อมส่งให้เพื่อนแล้ว!`);
+    }
+
+    // ==================== 14. INITIALIZATION ====================
+    window.addEventListener("DOMContentLoaded", async () => {
+      await initIndexedDB();
+      loadAppState();
+      renderCountdowns();
+      const savedView = sessionStorage.getItem("scimath_active_view");
+      switchView(savedView || "home");
+    });
+  </script>
+</body>
+</html>
