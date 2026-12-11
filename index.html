@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>SciMathVault — A-Level &amp; TPAT 1 Mastery Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <!-- KaTeX for Exam-Grade Math & Chemistry Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <!-- Firebase Compat SDK for Optional Google Sign-In & Firestore Sync -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+    }
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --border-soft: #1e293b;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --rose: #fb7185;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .exam-font { font-family: 'Sarabun', 'IBM Plex Sans Thai', sans-serif; font-size: 1.05rem; line-height: 1.78; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .surface-alt {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { padding: 6px 11px; min-height: 34px; font-size: 0.8rem; border-radius: 10px; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    html[data-theme="dark"] .btn-primary { color: #0b1120; }
+    .btn-emerald { background: var(--emerald); border-color: var(--emerald); color: #ffffff; }
+    html[data-theme="dark"] .btn-emerald { color: #0b1120; }
+    .btn-soft-emerald { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+    .btn-rose { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+    .btn-soft-rose { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+    .btn-amber { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+    }
+    input[type="text"], input[type="number"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      min-height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .app-shell { max-width: 1400px; margin: 0 auto; padding: 12px 14px 86px; }
+    .ipad-two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.85fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .sticky-col { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
+    .split-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .ipad-two-col, .split-grid-2 { grid-template-columns: 1fr; }
+      .sticky-col { position: static; max-height: none; }
+    }
+
+    /* UPGRADED IMAGE OCCLUSION PRO (100% OPAQUE CLOSED / ULTRA-THIN SOLID REVEALED) */
+    .occlusion-stage {
+      position: relative;
+      display: block;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #cbd5e1;
+      user-select: none;
+    }
+    .occlusion-stage.draw-active { touch-action: none; cursor: crosshair; }
+    .occlusion-stage img { display: block; width: 100%; height: auto; pointer-events: none; margin: 0; }
+    .occ-box {
+      position: absolute;
+      box-sizing: border-box;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+    /* Closed state: 100% solid opaque fill, impossible to see through */
+    .occ-box.hidden-cover {
+      opacity: 1 !important;
+      background-color: #0f172a !important;
+      border: 1px solid #020617 !important;
+      cursor: pointer;
+    }
+    /* Revealed state: ultra-transparent fill + ultra-thin 1px solid border (NO dashed lines) */
+    .occ-box.revealed-cover {
+      opacity: 1 !important;
+      background-color: rgba(255, 255, 255, 0.03) !important;
+      border: 1px solid rgba(29, 78, 216, 0.35) !important;
+      cursor: pointer;
+    }
+    .occ-del-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #be123c;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid #ffffff;
+      cursor: pointer;
+      z-index: 5;
+    }
+    .occlusion-stage.draw-active { touch-action: none; cursor: crosshair; }
+    .occlusion-stage img { display: block; width: 100%; height: auto; pointer-events: none; }
+    .occ-box {
+      position: absolute;
+      box-sizing: border-box;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+    /* Closed state: 100% solid opaque fill, impossible to see through */
+    .occ-box.hidden-cover {
+      opacity: 1 !important;
+      background-color: #0f172a !important;
+      border: 1px solid #020617 !important;
+      cursor: pointer;
+    }
+    /* Revealed state: ultra-transparent fill + ultra-thin 1px solid border (NO dashed lines) */
+    .occ-box.revealed-cover {
+      opacity: 1 !important;
+      background-color: rgba(255, 255, 255, 0.03) !important;
+      border: 1px solid rgba(29, 78, 216, 0.35) !important;
+      cursor: pointer;
+    }
+
+    /* Choices & OMR */
+    .choice-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: stretch; }
+    .choice-btn {
+      flex: 1;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .choice-btn.selected { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+    .choice-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); font-weight: 700; }
+    .choice-btn.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); }
+    .choice-btn.struck { opacity: 0.4; text-decoration: line-through; }
+
+    .omr-bubble {
+      width: 36px; height: 36px; border-radius: 999px;
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--ink);
+      font-weight: 700; cursor: pointer;
+    }
+    .omr-bubble.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* Modal & Scratchpad */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.6);
+      display: flex; align-items: center; justify-content: center;
+      padding: 14px; z-index: 70;
+    }
+    .modal-box {
+      background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+      border-radius: 18px; width: 100%; max-width: 760px;
+      max-height: 92vh; overflow-y: auto; padding: 18px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+    }
+    .scratchpad-drawer {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    #scratchpadCanvas {
+      width: 100%;
+      height: 260px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      touch-action: none;
+      display: block;
+      cursor: crosshair;
+    }
+    .mobile-pocket-bar {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--surface); border-top: 1px solid var(--border-soft);
+      padding: 6px 8px; z-index: 60;
+      justify-content: space-around;
+    }
+    @media (max-width: 768px) {
+      .mobile-pocket-bar { display: flex; }
+    }
+    .toast-banner {
+      position: fixed; top: 14px; right: 14px; z-index: 95;
+      background: #0f172a; color: #ffffff; padding: 10px 16px;
+      border-radius: 12px; font-size: 0.86rem; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="toastBanner" class="toast-banner hidden"></div>
+
+  <div class="app-shell">
+    <!-- ==================== GLOBAL TOP BAR ==================== -->
+    <header class="card" style="padding: 12px 16px; margin-bottom: 14px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="switchView('home')">🏠 หน้าหลัก &amp; ภารกิจวันนี้</button>
+          <div>
+            <div style="font-weight:700; font-size:1.05rem;">SciMathVault <span style="font-weight:500; color:var(--accent); font-size:0.85rem;">A-Level &amp; TPAT 1 Mastery Studio</span></div>
+            <div id="headerStatusSub" style="font-size:0.75rem; color:var(--muted);">พร้อมใช้งานออฟไลน์ทันที • รองรับ iPad &amp; iPhone</div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <!-- REAL MODE vs SANDBOX MODE SWITCH -->
+          <button id="modeSwitchBtn" class="btn btn-sm btn-soft-emerald" onclick="toggleOperatingMode()">📚 หน้าใช้งานจริง (Real)</button>
+          <button id="themeToggleBtn" class="btn btn-sm" onclick="toggleTheme()">🌙 โหมดอ่านดึก</button>
+          <button class="btn btn-sm" onclick="switchView('mock')">📝 Mock Test &amp; พัฒนาการ</button>
+          <button class="btn btn-sm" onclick="openImportModal('json')">📥 นำเข้าโจทย์ด่วน</button>
+          <button id="googleAccountBtn" class="btn btn-sm" onclick="openGoogleSyncModal()">☁️ บัญชี Google &amp; ซิงค์</button>
+        </div>
+      </div>
+
+      <!-- SUBJECT & SEPARATED GAME ROOM NAVIGATION STRIP -->
+      <div id="subjectNavStrip" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border-soft);"></div>
+    </header>
+
+    <!-- SANDBOX WARNING BANNER -->
+    <div id="sandboxBanner" class="card hidden" style="padding:12px 16px; margin-bottom:14px; background:var(--amber-soft); border-color:var(--amber); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <div>
+        <strong style="color:var(--amber);">🧪 กำลังอยู่ในโหมดทดลองเล่น (Sandbox Mode)</strong>
+        <span style="font-size:0.84rem; color:var(--ink);"> — มีโจทย์ตัวอย่าง กราฟคะแนน และการ์ดเกมให้กดเล่นเต็มที่โดยไม่กระทบข้อมูลจริง</span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-sm" onclick="resetSandboxState()">🔄 รีเซ็ตข้อมูลทดลอง</button>
+        <button class="btn btn-sm btn-primary" onclick="toggleOperatingMode()">กลับสู่หน้าใช้งานจริง</button>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 1: HOME HUB (EXAM PACE TRACKER, MISSIONS & 5 SUBJECTS) ==================== -->
+    <section id="view-home">
+      <!-- EXAM PACE TRACKER + DAILY GOALS -->
+      <div class="card" style="padding:16px; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+          <div style="flex:1; min-width:260px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <h2 style="margin:0; font-size:1.08rem;">🎯 ตัวคำนวณเป้าหมายรายวันเทียบวันสอบจริง (Exam Pace Tracker)</h2>
+              <button class="btn btn-sm" onclick="openModal('settingsModal')">⚙️ ตั้งค่าวันสอบ &amp; เป้าหมาย</button>
+            </div>
+            <div id="examPaceSummaryBox" class="surface-alt" style="padding:12px 14px; font-size:0.92rem; font-weight:600; color:var(--accent);"></div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <div class="surface-alt" style="padding:10px 14px; min-width:155px;">
+              <div style="font-size:0.75rem; color:var(--muted);">เป้าหมายทำโจทย์วันนี้</div>
+              <div id="dailyQProgressText" class="mono" style="font-size:1.2rem; font-weight:700;">0 / 15 ข้อ</div>
+              <div style="height:6px; background:var(--border-soft); border-radius:99px; overflow:hidden; margin-top:5px;">
+                <div id="dailyQProgressBar" style="width:0%; height:100%; background:var(--accent);"></div>
+              </div>
+            </div>
+            <div class="surface-alt" style="padding:10px 14px; min-width:155px;">
+              <div style="font-size:0.75rem; color:var(--muted);">เป้าหมายทวนจุดตายวันนี้</div>
+              <div id="dailyTrapProgressText" class="mono" style="font-size:1.2rem; font-weight:700;">0 / 3 ใบ</div>
+              <div style="height:6px; background:var(--border-soft); border-radius:99px; overflow:hidden; margin-top:5px;">
+                <div id="dailyTrapProgressBar" style="width:0%; height:100%; background:var(--rose);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ipad-two-col">
+        <!-- LEFT: 5 SUBJECTS & 72 CHAPTERS PROGRESS (Lv.1-4 COVERAGE + MASTERY) -->
+        <div>
+          <div class="card" style="padding:16px; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+              <div>
+                <h2 style="margin:0; font-size:1.06rem;">📊 ความก้าวหน้าทั้ง 5 วิชา (72 บท/หมวด) แยกระดับ Lv.1–Lv.4</h2>
+                <div style="font-size:0.8rem; color:var(--muted);">แสดง % เก็บครบ (Coverage) คู่กับ % ความแม่นยำ (Mastery) พร้อมวิเคราะห์บทที่เก่ง-อ่อน</div>
+              </div>
+              <div id="realModeStarterPackControls" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+            </div>
+            <div id="homeSubjectsGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:12px;"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: TODAY'S MISSIONS (SPACED REPETITION QUEUE) -->
+        <div class="sticky-col">
+          <div class="card" style="padding:16px;">
+            <h2 style="margin:0 0 4px; font-size:1.06rem;">📋 ภารกิจประจำวันนี้ (Today's Missions)</h2>
+            <div style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">จัดลำดับจุดตายครบกำหนดทวน (1-3-7-14 วัน) และบทที่ความแม่นยำต่ำ เลือกทำตามภารกิจหรือกดเข้าวิชาเองได้ทันที</div>
+            <div id="todayMissionsContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: 2-COLUMN SUBJECT WORKSPACE (65% MAP / 35% TRAP VAULT) ==================== -->
+    <section id="view-subject" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="switchView('home')">⬅️ กลับหน้าหลัก</button>
+          <h2 id="subjectViewTitle" style="margin:0; font-size:1.15rem;"></h2>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-sm" id="filterTrapChaptersBtn" onclick="toggleFilterChaptersWithTraps()">🚨 กรองเฉพาะบทที่มีจุดตาย</button>
+          <button class="btn btn-sm btn-primary" onclick="openPracticeArena(currentSubjectId, 'all')">🎯 ฝึกทำโจทย์วิชานี้</button>
+          <button id="subjChemGameShortcut" class="btn btn-sm btn-amber hidden" onclick="openMiniGameRoom('chem')">🧪 เกมทวนเคมี</button>
+          <button id="subjBioGameShortcut" class="btn btn-sm btn-soft-emerald hidden" onclick="openMiniGameRoom('bio')">🧬 เกมทวนชีววิทยา</button>
+        </div>
+      </div>
+
+      <div class="ipad-two-col">
+        <!-- LEFT 65%: TOPIC-CLUSTERED CHAPTER CARDS -->
+        <div id="subjectChaptersContainer" style="display:flex; flex-direction:column; gap:14px;"></div>
+
+        <!-- RIGHT 35%: PINNED TRAP VAULT -->
+        <div class="sticky-col">
+          <div class="card" style="padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+              <h3 style="margin:0; font-size:1rem; color:var(--rose);">🚨 คลังจุดตกม้าตาย (Trap Vault)</h3>
+              <div style="display:flex; gap:5px;">
+                <button class="btn btn-sm btn-amber" onclick="startVisualTrapQuiz()">🎭 ทายรูปจุดตาย</button>
+                <button class="btn btn-sm btn-rose" onclick="openQuickTrapModal(currentSubjectId, 0)">+ Quick Trap</button>
+              </div>
+            </div>
+            <select id="trapTagFilterSelect" style="min-height:34px; font-size:0.8rem; margin-bottom:10px;" onchange="renderPinnedTrapVault()">
+              <option value="all">ทุกประเภทกับดัก (All Trap Tags)</option>
+              <option value="🧮 คิดเลข/หน่วยพลาด">🧮 คิดเลข/หน่วยพลาด</option>
+              <option value="📖 โดนหลอกคำถาม">📖 โดนหลอกคำถาม</option>
+              <option value="📐 ลืมเงื่อนไข/นิยาม">📐 ลืมเงื่อนไข/นิยาม</option>
+              <option value="⏱️ ลนเวลา">⏱️ ลนเวลา</option>
+            </select>
+            <div id="pinnedTrapVaultList" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: PRACTICE ARENA (NO-AUTO-START + SCRATCHPAD + LOGGER) ==================== -->
+    <section id="view-practice" class="hidden">
+      <div class="card" style="padding:12px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="exitPracticeArena()">⬅️ ย้อนกลับ</button>
+            <select id="pracSubjSelect" style="width:auto; min-height:36px; font-weight:700;" onchange="onPracticeSubjectChanged()"></select>
+            <select id="pracChapSelect" style="width:auto; max-width:290px; min-height:36px;" onchange="onPracticeFilterChanged()"></select>
+            <select id="pracDiffSelect" style="width:auto; min-height:36px;" onchange="onPracticeFilterChanged()">
+              <option value="all">ทุกระดับ (Lv.1 – Lv.4)</option>
+              <option value="1">Lv.1 พื้นฐานตรงสูตร</option>
+              <option value="2">Lv.2 ประยุกต์มาตรฐาน</option>
+              <option value="3">Lv.3 ผสมข้ามบท</option>
+              <option value="4">Lv.4 สสวท. ขั้นสูง</option>
+              <option value="new">🆕 โจทย์นำเข้าใหม่ (Unseen)</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-amber" onclick="toggleScratchpad()">✍️ กระดาษทด</button>
+            <button id="pracPreviewToggleBtn" class="btn btn-sm" onclick="togglePracticePreviewMode()">👁️ โหมดดูตัวอย่าง (ไม่จับเวลา)</button>
+            <span id="pracClockPill" class="stat-pill mono">⏱️ 00:00 / เกณฑ์ 02:00</span>
+            <button id="pracPauseBtn" class="btn btn-sm" onclick="togglePracticeTimerPause()">⏸️ หยุดเวลา</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUILT-IN APPLE PENCIL SCRATCHPAD -->
+      <div id="scratchpadDrawer" class="scratchpad-drawer hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+          <strong>✍️ กระดาษทดในตัว (รองรับ Apple Pencil &amp; นิ้ว)</strong>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button class="btn btn-sm" style="background:#0f172a; color:#fff;" onclick="setPenTool('#0f172a', 2.5)">🖊️ ดำ</button>
+            <button class="btn btn-sm" style="background:#1d4ed8; color:#fff;" onclick="setPenTool('#1d4ed8', 2.5)">🖊️ น้ำเงิน</button>
+            <button class="btn btn-sm" style="background:#be123c; color:#fff;" onclick="setPenTool('#be123c', 2.5)">🖊️ แดง</button>
+            <button class="btn btn-sm" onclick="setPenTool('#ffffff', 18)">🧼 ยางลบ</button>
+            <button class="btn btn-sm" onclick="clearScratchpad()">🗑️ ล้างกระดาษ</button>
+            <button class="btn btn-sm btn-emerald" onclick="saveScratchpadToMySolution()">📥 บันทึกลายมือนี้เป็นวิธีคิดของฉัน</button>
+            <button class="btn btn-sm" onclick="toggleScratchpad()">✕ ซ่อน</button>
+          </div>
+        </div>
+        <canvas id="scratchpadCanvas"></canvas>
+      </div>
+
+      <!-- STEP 1: NO-COUNTDOWN CHAPTER BRIEFING (CLOCK PAUSED AT 00:00) -->
+      <div id="chapterBriefingBox" class="card" style="padding:18px; margin-bottom:12px; border:2px solid var(--rose);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <strong style="color:var(--rose); font-size:1.04rem;">🛑 หยุดเวลาไว้ที่ 00:00 — อ่านทวนจุดตกม้าตายประจำบทก่อนเริ่มจับเวลา</strong>
+          <span class="stat-pill">ไม่มีตัวเลขนับถอยหลัง อ่านทวนได้ตามสบาย</span>
+        </div>
+        <div id="briefingCoreConcept" class="surface-alt exam-font" style="padding:12px; margin-bottom:10px;"></div>
+        <div id="briefingChapterTraps" style="display:flex; flex-direction:column; gap:6px; margin-bottom:14px;"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-top:10px; border-top:1px solid var(--border-soft);">
+          <label style="display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer;">
+            <input type="checkbox" id="briefingConfirmChk" style="width:20px; height:20px;" onchange="document.getElementById('confirmStartTimerBtn').disabled = !this.checked" />
+            <span>☑️ ฉันอ่านทวนจุดตกม้าตายของบทนี้แล้ว</span>
+          </label>
+          <button id="confirmStartTimerBtn" class="btn btn-primary" disabled onclick="startPracticeClockNow()">🚀 พร้อมแล้ว — เริ่มจับเวลา</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: ACTIVE QUESTION CARD -->
+      <div id="activePracticeCard" class="card hidden" style="padding:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <span id="pracLevelTag" class="stat-pill" style="background:var(--ink); color:var(--surface);">Lv.2</span>
+            <span id="pracChapTag" class="stat-pill" style="background:var(--accent-soft); color:var(--accent);">บทที่ 1</span>
+            <span id="pracIndexTag" class="mono" style="font-size:0.84rem; color:var(--muted);">ข้อที่ 1 / 1</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm" onclick="movePracticeIndex(-1)">◀ ก่อนหน้า</button>
+            <button class="btn btn-sm" onclick="movePracticeIndex(1)">ถัดไป ▶</button>
+          </div>
+        </div>
+
+        <div id="pracQuestionPrompt" class="exam-font surface-alt" style="padding:14px; margin-bottom:14px;"></div>
+        <div id="pracQuestionImgBox" class="hidden" style="margin-bottom:14px; max-width:540px;"></div>
+        <div id="pracChoicesContainer" style="margin-bottom:14px;"></div>
+
+        <!-- POST-ANSWER SOLUTION & PERSONAL THINKING / TRAP LOGGER -->
+        <div id="postAnswerBox" class="hidden surface-alt" style="padding:14px; margin-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary sol-tab-btn" data-st="official" onclick="switchPostSolTab('official', this)">📖 เฉลยหลัก</button>
+              <button class="btn btn-sm sol-tab-btn" data-st="mine" onclick="switchPostSolTab('mine', this)">✍️ วิธีคิดของฉัน</button>
+              <button class="btn btn-sm btn-soft-rose sol-tab-btn" data-st="trap" onclick="switchPostSolTab('trap', this)">🚨 บันทึกจุดตกม้าตายข้อนี้</button>
+            </div>
+          </div>
+
+          <div id="postSol-official" class="exam-font"></div>
+
+          <div id="postSol-mine" class="hidden">
+            <div style="display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+              <select id="myNoteTagSelect" style="width:auto; min-height:36px;">
+                <option value="⚡ วิธีลัดเร็วกว่าเฉลย">⚡ วิธีลัดเร็วกว่าเฉลย</option>
+                <option value="🪤 จุดดักทาง">🪤 จุดดักทาง</option>
+              </select>
+              <label class="btn btn-sm" style="cursor:pointer;">🖼️ อัปโหลดรูปวิธีคิด<input type="file" accept="image/*" class="hidden" onchange="uploadMySolutionImage(event)" /></label>
+            </div>
+            <textarea id="mySolutionTextInput" rows="3" placeholder="จดวิธีคิดลัดหรือจุดสังเกตของคุณเอง..."></textarea>
+            <div id="mySolutionImgPreview" style="margin-top:8px; max-width:460px;"></div>
+            <button class="btn btn-sm btn-emerald" style="margin-top:8px;" onclick="saveMyPersonalSolution()">💾 บันทึกวิธีคิดของฉัน</button>
+          </div>
+
+          <div id="postSol-trap" class="hidden">
+            <div style="font-size:0.84rem; font-weight:700; color:var(--rose); margin-bottom:6px;">บันทึกจุดตกม้าตายของข้อนี้ (ซิงก์เข้าคลังหน้าหลักทันที)</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+              <input id="inlineTrapTitle" type="text" placeholder="เช่น หลัง log ต้องมากกว่า 0 เสมอ" />
+              <select id="inlineTrapTag">
+                <option value="📐 ลืมเงื่อนไข/นิยาม">📐 ลืมเงื่อนไข/นิยาม</option>
+                <option value="🧮 คิดเลข/หน่วยพลาด">🧮 คิดเลข/หน่วยพลาด</option>
+                <option value="📖 โดนหลอกคำถาม">📖 โดนหลอกคำถาม</option>
+                <option value="⏱️ ลนเวลา">⏱️ ลนเวลา</option>
+              </select>
+            </div>
+            <textarea id="inlineTrapNote" rows="2" placeholder="รายละเอียดจุดระวัง..."></textarea>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px;">
+              <label class="btn btn-sm" style="cursor:pointer;">📸 แนบรูปประกอบจุดตาย<input type="file" accept="image/*" class="hidden" onchange="handleInlineTrapImg(event)" /></label>
+              <button class="btn btn-sm btn-rose" onclick="saveInlineQuestionTrap()">🚨 บันทึกจุดตายลงคลัง</button>
+            </div>
+            <div id="existingChapterTrapsRepeatBox" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: SEPARATED BIO & CHEM MINI-GAME ROOMS ==================== -->
+    <section id="view-games" class="hidden">
+      <div class="card" style="padding:14px 16px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn btn-sm" onclick="switchView('subject', activeGameSubject)">⬅️ กลับหน้าวิชา</button>
+          <h2 id="gameRoomHeading" style="margin:0; font-size:1.12rem;"></h2>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-sm gm-tab-btn btn-primary" data-gm="occlusion" onclick="switchGameTab('occlusion', this)">🎭 1. เกมปิดรูปทายคำตอบ</button>
+          <button class="btn btn-sm gm-tab-btn" data-gm="match" onclick="switchGameTab('match', this)">⚡ 2. จับคู่สายฟ้าแลบ 60 วิ</button>
+          <button class="btn btn-sm gm-tab-btn" data-gm="sequence" onclick="switchGameTab('sequence', this)">🔢 3. เรียงลำดับกลไก</button>
+          <button class="btn btn-sm gm-tab-btn" data-gm="buster" onclick="switchGameTab('buster', this)">🕵️ 4. จับผิดคำลวง (จริง/หลอก)</button>
+        </div>
+      </div>
+      <div id="gameRoomStage" class="card" style="padding:18px;"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: 2-STEP DUAL-MODE MOCK TEST & TRENDLINE ANALYTICS ==================== -->
+    <section id="view-mock" class="hidden">
+      <div id="mockLobbySection">
+        <div class="card" style="padding:16px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="btn btn-sm" onclick="switchView('home')">⬅️ กลับหน้าหลัก</button>
+              <h2 style="margin:0; font-size:1.1rem;">📝 ขั้นตอนที่ 1: เลือกวิชาและชุดข้อสอบ Mock Test</h2>
+            </div>
+            <button class="btn btn-sm btn-primary" onclick="openCreateMockModal()">+ สร้าง / อัปโหลดไฟล์ PDF ชุดสอบใหม่</button>
+          </div>
+
+          <div id="mockSubjectTabs" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;"></div>
+          <div id="mockRuleBanner" class="surface-alt" style="padding:10px 14px; font-size:0.84rem; margin-bottom:12px;"></div>
+          <div id="mockSetsList" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; margin-bottom:14px;"></div>
+
+          <div class="surface-alt" style="padding:14px;">
+            <div style="font-weight:700; margin-bottom:8px;">🎯 ขั้นตอนที่ 2: เลือกรูปแบบการทำข้อสอบสำหรับชุด "<span id="chosenMockSetTitle">ชุดมาตรฐาน</span>"</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="launchMockExam('interactive')">🖥️ แบบที่ 1: โหมดขึ้นโจทย์ทีละข้อ (Interactive)</button>
+              <button class="btn btn-emerald" onclick="launchMockExam('omr')">📄 แบบที่ 2: โหมดกระดาษคำตอบยาว (Split OMR)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <strong>📈 กราฟพัฒนาการคะแนน Mock Test (<span id="mockChartSubjLabel"></span>)</strong>
+            <span id="mockChartDeltaPill" class="stat-pill"></span>
+          </div>
+          <div id="mockSvgChartContainer" style="overflow-x:auto;"></div>
+        </div>
+      </div>
+
+      <!-- ACTIVE MOCK EXAM ARENA -->
+      <div id="mockActiveSection" class="hidden">
+        <div class="card" style="padding:12px 16px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-soft-rose" onclick="openModal('confirmExitMockModal')">🚪 ออกจากการสอบ</button>
+            <strong id="mockActiveHeaderTitle">MOCK EXAM</strong>
+            <span id="mockTimerText" class="stat-pill mono" style="background:var(--ink); color:var(--surface);">⏳ 90:00</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <select id="mockExamConditionTag" style="width:auto; min-height:34px; font-size:0.8rem;">
+              <option value="⚡ สมาธิเต็มร้อย">สภาพสอบ: ⚡ สมาธิเต็มร้อย</option>
+              <option value="😴 ล้า/ง่วง">สภาพสอบ: 😴 ล้า/ง่วง</option>
+              <option value="⏱️ คุมเวลาพลาด">สภาพสอบ: ⏱️ คุมเวลาพลาด</option>
+              <option value="😰 ลนช่วงท้าย">สภาพสอบ: 😰 ลนช่วงท้าย</option>
+            </select>
+            <button class="btn btn-sm btn-emerald" onclick="finishAndGradeMock()">✅ ส่งกระดาษคำตอบ</button>
+          </div>
+        </div>
+
+        <!-- MODE 1: INTERACTIVE QUESTION BY QUESTION -->
+        <div id="mockInteractivePane" class="card" style="padding:16px;">
+          <div id="mockGridNav" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(36px, 1fr)); gap:5px; margin-bottom:12px;"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong id="mockCurrQNum">ข้อที่ 1</strong>
+            <button class="btn btn-sm" onclick="toggleMockQuestionFlag()">🚩 ปักธงทวน</button>
+          </div>
+          <div id="mockCurrQPrompt" class="exam-font surface-alt" style="padding:14px; margin-bottom:12px;"></div>
+          <div id="mockCurrQInputs" style="margin-bottom:12px;"></div>
+          <div style="display:flex; justify-content:space-between;">
+            <button class="btn btn-sm" onclick="navigateMockQ(mockState.idx - 1)">◀ ข้อก่อนหน้า</button>
+            <button class="btn btn-sm btn-primary" onclick="navigateMockQ(mockState.idx + 1)">ข้อถัดไป ▶</button>
+          </div>
+        </div>
+
+        <!-- MODE 2: SPLIT OMR SHEET + PDF/IMAGE VIEWER -->
+        <div id="mockOmrPane" class="hidden split-grid-2">
+          <div class="card" style="padding:14px;">
+            <strong style="display:block; margin-bottom:8px;">📄 เอกสารข้อสอบ (เปิดคู่ GoodNotes Split View ได้)</strong>
+            <iframe id="mockEmbeddedPdf" class="hidden" style="width:100%; height:560px; border:1px solid var(--border); border-radius:10px;"></iframe>
+            <div id="mockNoPdfNote" class="surface-alt" style="padding:24px; text-align:center; color:var(--muted);">
+              ยังไม่ได้แนบไฟล์ PDF ในชุดนี้ — สามารถเปิดไฟล์ข้อสอบใน GoodNotes ข้างๆ แล้วยื่นนิ้วมาฝนกระดาษคำตอบฝั่งขวาได้ทันที (หน้าจอจะไม่ดับอัตโนมัติระหว่างสอบ)
+            </div>
+          </div>
+          <div class="card" style="padding:14px; max-height:620px; overflow-y:auto;">
+            <strong style="display:block; margin-bottom:8px;">📝 กระดาษคำตอบยาว (แตะวงกลมเพื่อฝนคำตอบ)</strong>
+            <div id="mockOmrRowsContainer"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POST-MOCK ANALYTICS & TRAP LOGGER -->
+      <div id="mockResultSection" class="hidden card" style="padding:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <h3 style="margin:0;">📊 ผลคะแนน Mock Test &amp; วิเคราะห์จุดรั่วไหล</h3>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-soft-rose" onclick="retakeWrongMockItems()">🎯 ดึงเฉพาะข้อที่ผิดไปสอบซ่อม</button>
+            <button class="btn btn-sm" onclick="backToMockLobby()">⬅️ กลับหน้าเลือกชุดสอบ</button>
+          </div>
+        </div>
+        <div id="mockResultCards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-bottom:14px;"></div>
+        <div id="mockResultBreakdown" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MOBILE POCKET BAR (IPHONE ONE-HAND NAVIGATION) -->
+  <nav class="mobile-pocket-bar">
+    <button class="btn btn-sm" onclick="switchView('home')">🏠 หลัก</button>
+    <button class="btn btn-sm" onclick="openMiniGameRoom('bio')">🧬 ชีวะ</button>
+    <button class="btn btn-sm" onclick="openMiniGameRoom('chem')">🧪 เคมี</button>
+    <button class="btn btn-sm" onclick="switchView('subject', 'tpat1')">🧠 TPAT1</button>
+    <button class="btn btn-sm" onclick="switchView('mock')">📝 Mock</button>
+  </nav>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- 1. CONCEPT & 1-PAGE SUMMARY SHEET WITH IMAGE OCCLUSION PRO -->
+  <div id="conceptSheetModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('conceptSheetModal')">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <h3 id="conceptModalTitle" style="margin:0;">💡 คอนเซปต์ &amp; ชีท 1 แผ่น</h3>
+        <button class="btn btn-sm" onclick="closeModal('conceptSheetModal')">✕ ปิด</button>
+      </div>
+      <div id="conceptModalBody" class="surface-alt exam-font" style="padding:12px; margin-bottom:10px;"></div>
+      <div style="margin-bottom:12px;">
+        <button id="conceptStartPracticeBtn" class="btn btn-primary" style="width:100%;">เข้าใจคอนเซปต์แล้ว &rarr; เริ่มฝึกบทนี้เลย</button>
+      </div>
+
+      <div style="border-top:1px solid var(--border-soft); padding-top:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+          <strong>📄 ชีทสรุป 1 แผ่น (🎭 โหมดปิดทายคำตอบ)</strong>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <label class="btn btn-sm" style="cursor:pointer;">🖼️ อัปโหลดรูปชีท<input type="file" accept="image/*" class="hidden" onchange="uploadChapterSheetImg(event)" /></label>
+            <button id="sheetModeSwitchBtn" class="btn btn-sm" onclick="toggleSheetOcclusionMode()">👆 โหมดทายคำตอบ (แตะเปิด-ปิด)</button>
+            <button class="btn btn-sm btn-primary" onclick="controlAllSheetBoxes('hide')">🙈 ปิดทั้งหมด</button>
+            <button class="btn btn-sm btn-soft-emerald" onclick="controlAllSheetBoxes('reveal')">👁️ เปิดทั้งหมด</button>
+            <button class="btn btn-sm btn-soft-rose" onclick="controlAllSheetBoxes('clear')">🗑️ ล้างกล่องทั้งหมด</button>
+          </div>
+        </div>
+        <div id="sheetOcclusionContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. QUICK ADD TRAP MODAL -->
+  <div id="quickTrapModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('quickTrapModal')">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0; color:var(--rose);">🚨 เพิ่มจุดตกม้าตายใหม่ (+ Quick Trap)</h3>
+        <button class="btn btn-sm" onclick="closeModal('quickTrapModal')">✕ ปิด</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <select id="qtSubjSelect" onchange="populateQtChapterSelect()"></select>
+          <select id="qtChapSelect"></select>
+        </div>
+        <select id="qtTagSelect">
+          <option value="🧮 คิดเลข/หน่วยพลาด">🧮 คิดเลข/หน่วยพลาด</option>
+          <option value="📖 โดนหลอกคำถาม">📖 โดนหลอกคำถาม</option>
+          <option value="📐 ลืมเงื่อนไข/นิยาม">📐 ลืมเงื่อนไข/นิยาม</option>
+          <option value="⏱️ ลนเวลา">⏱️ ลนเวลา</option>
+        </select>
+        <input id="qtTitleInput" type="text" placeholder="หัวข้อจุดตกม้าตาย (เช่น ลืมเปลี่ยนหน่วย cm เป็น m)" />
+        <textarea id="qtNoteInput" rows="2" placeholder="คำเตือนสติสั้นๆ ก่อนเข้าห้องสอบ..."></textarea>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <label class="btn btn-sm" style="cursor:pointer;">📸 แนบรูปภาพจุดพลาด<input type="file" accept="image/*" class="hidden" onchange="handleQtImageUpload(event)" /></label>
+          <span id="qtImgStatusLabel" style="font-size:0.8rem; color:var(--muted);">ยังไม่ได้แนบรูป</span>
+        </div>
+        <button class="btn btn-rose" onclick="saveNewQuickTrap()">💾 บันทึกเข้าคลังจุดตกม้าตาย</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. VISUAL TRAP QUIZ MODAL -->
+  <div id="visualTrapQuizModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('visualTrapQuizModal')">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0;">🎭 ทวนจุดตกม้าตายแบบดูรูปทายจุดหลอก</h3>
+        <button class="btn btn-sm" onclick="closeModal('visualTrapQuizModal')">✕ ปิด</button>
+      </div>
+      <div id="visualTrapQuizBody"></div>
+    </div>
+  </div>
+
+  <!-- 4. CREATE MOCK SET MODAL -->
+  <div id="createMockModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('createMockModal')">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0;">📄 สร้างชุดข้อสอบ Mock Test ใหม่</h3>
+        <button class="btn btn-sm" onclick="closeModal('createMockModal')">✕ ปิด</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <input id="newMockNameInput" type="text" placeholder="ชื่อชุดสอบ (เช่น A-Level คณิต 1 ปี 67)" />
+        <label class="btn" style="cursor:pointer;">📎 แนบไฟล์ PDF ข้อสอบ (สำหรับเปิดคู่กระดาษคำตอบยาว)<input type="file" accept="application/pdf" class="hidden" onchange="handleNewMockPdfFile(event)" /></label>
+        <div id="newMockPdfStatus" style="font-size:0.8rem; color:var(--muted);">เว้นว่างได้หากต้องการเปิดไฟล์ข้อสอบใน GoodNotes ข้างๆ</div>
+        <textarea id="newMockKeysText" rows="2" placeholder="กรอกเฉลยคั่นด้วยลูกน้ำ เช่น 1, 3, 2, 5, 4 (เว้นว่างเพื่อให้สุ่มจากคลัง)"></textarea>
+        <button class="btn btn-primary" onclick="saveCreatedMockSet()">💾 บันทึกชุดข้อสอบ Mock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. EXIT MOCK CONFIRMATION MODAL -->
+  <div id="confirmExitMockModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:440px;">
+      <h3 style="margin-top:0; color:var(--rose);">🚪 ยืนยันการออกจากการสอบ Mock?</h3>
+      <p style="font-size:0.88rem; color:var(--muted);">หากออกตอนนี้ระบบจะหยุดจับเวลาและไม่บันทึกคะแนนรอบนี้ลงในกราฟพัฒนาการ</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-sm" onclick="closeModal('confirmExitMockModal')">ทำข้อสอบต่อ</button>
+        <button class="btn btn-sm btn-rose" onclick="confirmExitMockNow()">ยืนยันออกจากห้องสอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. RAPID IMPORT, QUICK OMR GRADER & SHARE PACK MODAL -->
+  <div id="importModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('importModal')">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0;">📥 นำเข้าโจทย์ด่วน • ตรวจ OMR • แชร์ให้เพื่อน</h3>
+        <button class="btn btn-sm" onclick="closeModal('importModal')">✕ ปิด</button>
+      </div>
+      <div style="display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap;">
+        <button class="btn btn-sm imp-tab-btn btn-primary" data-t="json" onclick="switchImpTab('json', this)">📋 นำเข้า JSON ชุดใหญ่</button>
+        <button class="btn btn-sm imp-tab-btn" data-t="batch" onclick="switchImpTab('batch', this)">📸 อัปโหลดหลายรูปพร้อมกัน</button>
+        <button class="btn btn-sm imp-tab-btn" data-t="omr" onclick="switchImpTab('omr', this)">📝 ตรวจกระดาษคำตอบ 1–30</button>
+        <button class="btn btn-sm imp-tab-btn" data-t="share" onclick="switchImpTab('share', this)">📤 ส่งออก Share Pack</button>
+      </div>
+
+      <div id="impTab-json" class="imp-pane">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:0.82rem; color:var(--muted);">วางไฟล์ PDF/รูปในแชต Gemini แล้วขอโค้ด JSON มาวางที่นี่</span>
+          <button class="btn btn-sm" onclick="copyGeminiPromptTemplate()">📝 คัดลอกคำสั่งให้ Gemini แปลงข้อสอบ</button>
+        </div>
+        <textarea id="bulkJsonInput" rows="5" placeholder='[{"subject":"math","chapterIdx":0,"diff":2,"prompt":"จงหาค่า...","choices":["1","2","3","4","5"],"answer":"3","solution":"..."}]'></textarea>
+        <button class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="processBulkJsonImport()">📥 นำเข้าโจทย์ทั้งหมดเข้าคลัง</button>
+      </div>
+
+      <div id="impTab-batch" class="imp-pane hidden">
+        <label class="btn btn-primary" style="cursor:pointer; width:100%; margin-bottom:10px;">เลือกไฟล์รูปโจทย์พร้อมกันหลายรูป<input type="file" accept="image/*" multiple class="hidden" onchange="handleMultiImageUpload(event)" /></label>
+        <div id="batchQueueList" style="display:flex; flex-direction:column; gap:8px; max-height:260px; overflow-y:auto;"></div>
+        <button id="saveBatchBtn" class="btn btn-emerald hidden" style="width:100%; margin-top:10px;" onclick="commitMultiImageBatch()">💾 บันทึกโจทย์รูปภาพทั้งหมดเข้าคลัง</button>
+      </div>
+
+      <div id="impTab-omr" class="imp-pane hidden">
+        <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">กรอกคำตอบของคุณและเฉลย (เช่น `1,3,2,4,5`) เพื่อตรวจคะแนนรวดเดียว</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+          <textarea id="quickOmrUserInput" rows="3" placeholder="คำตอบที่ทำได้ เช่น 1,2,3,4,5"></textarea>
+          <textarea id="quickOmrKeyInput" rows="3" placeholder="เฉลยที่ถูกต้อง เช่น 1,2,4,4,5"></textarea>
+        </div>
+        <button class="btn btn-emerald" style="width:100%;" onclick="gradeQuickOmrSheet()">✅ ตรวจคะแนนทันที</button>
+        <div id="quickOmrResultBox" style="margin-top:8px;"></div>
+      </div>
+
+      <div id="impTab-share" class="imp-pane hidden">
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">ส่งออกเฉพาะข้อสอบในคลังเป็นไฟล์ .json เพื่อส่งให้เพื่อนทาง Line/AirDrop โดยไม่ติดสถิติส่วนตัวของคุณ</p>
+        <select id="shareSubjectSelect" style="margin-bottom:10px;">
+          <option value="all">ทุกวิชาในคลัง</option>
+          <option value="math">คณิตศาสตร์ประยุกต์ 1</option>
+          <option value="phy">ฟิสิกส์</option>
+          <option value="chem">เคมี</option>
+          <option value="bio">ชีววิทยา</option>
+          <option value="tpat1">TPAT 1 เชาวน์ปัญญา</option>
+        </select>
+        <button class="btn btn-emerald" style="width:100%;" onclick="exportSharePackFile()">📤 ดาวน์โหลดไฟล์ Share Pack (.json)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. GOOGLE SIGN-IN & CLOUD SYNC MODAL -->
+  <div id="googleSyncModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('googleSyncModal')">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0;">☁️ ล็อกอินด้วย Google &amp; ซิงค์ข้ามเครื่อง (iPad &harr; iPhone)</h3>
+        <button class="btn btn-sm" onclick="closeModal('googleSyncModal')">✕ ปิด</button>
+      </div>
+
+      <div id="googleUserProfileBox" class="surface-alt" style="padding:12px 14px; margin-bottom:12px;">
+        <div id="googleAuthStatusText" style="font-weight:700;">⚪ ยังไม่ได้ล็อกอิน Google (ข้อมูลเก็บอยู่ในเครื่องปัจจุบัน)</div>
+        <div id="googleAuthActions" style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;"></div>
+      </div>
+
+      <details class="surface-alt" style="padding:12px; margin-bottom:12px;">
+        <summary style="font-weight:700; cursor:pointer;">📖 คู่มือเชื่อมต่อบัญชี Google ส่วนตัว (ทำครั้งเดียว 3 นาที ฟรี 100%)</summary>
+        <ol style="font-size:0.82rem; color:var(--muted); padding-left:20px; margin:8px 0 0;">
+          <li>เข้าไปที่ <b>console.firebase.google.com</b> &rarr; กด <b>Add project</b> ตั้งชื่อโปรเจกต์</li>
+          <li>เปิดเมนู <b>Authentication &rarr; Sign-in method</b> &rarr; กดเปิดใช้งาน <b>Google</b> (และเพิ่มโดเมน <code>1103kan.github.io</code> ใน Authorized domains)</li>
+          <li>เปิดเมนู <b>Firestore Database &rarr; Create database</b> (เลือก Start in test mode)</li>
+          <li>ไปที่ <b>Project Settings (รูปฟันเฟือง) &rarr; Your apps &rarr; Web (&lt;/&gt;)</b> แล้วคัดลอกเฉพาะส่วน <code>firebaseConfig = { ... }</code> มาวางในช่องด้านล่าง</li>
+        </ol>
+      </details>
+
+      <label style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:4px;">วาง Firebase Config JSON ของคุณที่นี่:</label>
+      <textarea id="firebaseConfigTextarea" rows="4" class="mono" style="font-size:0.78rem;" placeholder='{"apiKey":"AIza...","authDomain":"...firebaseapp.com","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+        <button class="btn btn-primary" onclick="saveAndInitFirebaseConfig()">💾 บันทึกค่าเชื่อมต่อ &amp; เปิดปุ่มล็อกอิน Google</button>
+        <button class="btn btn-sm" onclick="exportFullJsonBackup()">💾 สำรองไฟล์ .json ลง iCloud</button>
+        <label class="btn btn-sm" style="cursor:pointer;">📂 กู้คืนไฟล์ .json<input type="file" accept="application/json" class="hidden" onchange="importFullJsonBackup(event)" /></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. SETTINGS & EXAM PACE CONFIGURATION MODAL -->
+  <div id="settingsModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('settingsModal')">
+    <div class="modal-box" style="max-width:500px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0;">⚙️ ตั้งค่าวันสอบเป้าหมาย &amp; จัดการข้อมูล</h3>
+        <button class="btn btn-sm" onclick="closeModal('settingsModal')">✕ ปิด</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <label style="font-size:0.82rem; font-weight:700;">วันสอบ A-Level เป้าหมาย (คำนวณ Exam Pace Tracker):</label>
+          <input id="settingExamDateInput" type="date" value="2027-03-13" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label style="font-size:0.8rem; font-weight:700;">เป้าหมายทำโจทย์/วัน:</label>
+            <input id="settingDailyQInput" type="number" value="15" />
+          </div>
+          <div>
+            <label style="font-size:0.8rem; font-weight:700;">เป้าหมายทวนจุดตาย/วัน:</label>
+            <input id="settingDailyTrapInput" type="number" value="3" />
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="saveAppSettings()">💾 บันทึกการตั้งค่า</button>
+        <div style="border-top:1px solid var(--border-soft); padding-top:10px; margin-top:4px;">
+          <button class="btn btn-sm btn-soft-rose" style="width:100%;" onclick="wipeRealModeData()">⚠️ ล้างข้อมูลหน้าจริงเริ่มใหม่ทั้งหมด (รีเซ็ตเป็น 0%)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 1. FULL 5-SUBJECT / 72-CHAPTER CURRICULUM WITH BUILT-IN CONCEPTS ====================
+    const SUBJECTS_DB = {
+      math: {
+        id: "math", name: "คณิตศาสตร์ประยุกต์ 1", shortName: "คณิต 1", tabLabel: "📐 คณิต 1 (15 บท)",
+        totalQ: 30, examMins: 90,
+        specText: "ปรนัย 25 ข้อ × 3 คะแนน (75) + อัตนัย 5 ข้อ × 5 คะแนน (25) = 100 คะแนน • เวลา 90 นาที",
+        clusters: [
+          { name: "กลุ่มที่ 1: รากฐานพีชคณิต (Algebraic Foundations)", range: [0, 3] },
+          { name: "กลุ่มที่ 2: ฟังก์ชันและกราฟ (Functions & Graphs)", range: [4, 6] },
+          { name: "กลุ่มที่ 3: เรขาคณิต ตรีโกณฯ และเวกเตอร์", range: [7, 10] },
+          { name: "กลุ่มที่ 4: แคลคูลัส ลำดับ และความน่าจะเป็น-สถิติ", range: [11, 14] }
+        ],
+        chapters: [
+          { title: "เซต", subs: "สมาชิกและสับเซต • เพาเวอร์เซต • แผนภาพเวนน์", core: "จำนวนสับเซตทั้งหมดของ $A$ คือ $2^{n(A)}$ และ $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$", link: "พื้นฐานสำคัญสำหรับเรื่องความน่าจะเป็นและโดเมน-เรนจ์" },
+          { title: "ตรรกศาสตร์", subs: "ค่าความจริง • การสมมูลและนิเสธ • ตัวบ่งปริมาณ", core: "นิเสธของ $\\forall x [P(x) \\to Q(x)]$ คือ $\\exists x [P(x) \\land \\sim Q(x)]$ ระวังเอกภพสัมพัทธ์ทุกครั้ง", link: "เชื่อมโยงกับการพิสูจน์เงื่อนไขในจำนวนจริง" },
+          { title: "จำนวนจริงและพหุนาม", subs: "ทฤษฎีเศษเหลือ • อสมการ • ค่าสัมบูรณ์", core: "ห้ามคูณไขว้อสมการด้วยตัวแปรที่ไม่ทราบเครื่องหมาย และตรวจคำตอบสมการค่าสัมบูรณ์ทุกครั้ง", link: "ตัวปลดล็อกทุกบทในคณิต 1" },
+          { title: "ความสัมพันธ์และฟังก์ชัน", subs: "โดเมน-เรนจ์ • ฟังก์ชันประกอบ • อินเวอร์ส", core: "เงื่อนไข $(g \\circ f)$ มีค่าเมื่อ $R_f \\cap D_g \\neq \\emptyset$ และกราฟ $f^{-1}$ สมมาตรกับ $f$ เทียบเส้นตรง $y = x$", link: "ใช้ต่อยอดในฟังก์ชันเอกซ์โพเนนเชียลและตรีโกณมิติ" },
+          { title: "ฟังก์ชันเอกซ์โพเนนเชียลและลอการิทึม", subs: "สมการ-อสมการลอการิทึม • กราฟ", core: "ฐาน $0 < a < 1$ ต้องกลับเครื่องหมายอสมการ และหลัง $\\log$ ต้องมากกว่า $0$ เสมอ", link: "มักออกผสมกับลำดับเรขาคณิตและแคลคูลัส" },
+          { title: "เรขาคณิตวิเคราะห์", subs: "ระยะห่าง • ความชัน • เส้นตรง", core: "ระยะจากจุด $(x_1, y_1)$ ถึงเส้นตรง $Ax + By + C = 0$ คือ $d = \\frac{|Ax_1 + By_1 + C|}{\\sqrt{A^2 + B^2}}$", link: "พื้นฐานโดยตรงของภาคตัดกรวยและเวกเตอร์" },
+          { title: "ภาคตัดกรวย", subs: "วงกลม • พาราโบลา • วงรี • ไฮเพอร์โบลา", core: "วงรี $c^2 = a^2 - b^2$ (จุดยอดห่างจากจุดศูนย์กลาง $a$ หน่วย) ส่วนไฮเพอร์โบลา $c^2 = a^2 + b^2$", link: "ออกผสมกับเส้นสัมผัสโค้งในแคลคูลัส" },
+          { title: "ฟังก์ชันตรีโกณมิติ", subs: "มุมประกอบ • กฎของไซน์-โคไซน์ • อาร์ก", core: "เช็กจตุภาคของมุมและช่วงค่าของ $\\arcsin \\in [-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$, $\\arccos \\in [0, \\pi]$", link: "ใช้ร่วมกับจำนวนเชิงซ้อนรูปเชิงขั้วและเวกเตอร์" },
+          { title: "เมทริกซ์", subs: "ดีเทอร์มิแนนต์ • อินเวอร์ส • กฎคราเมอร์", core: "$\\det(kA) = k^n \\det(A)$ เมื่อ $A$ มีมิติ $n \\times n$ และระบบสมการมีคำตอบเดียวเมื่อ $\\det(A) \\neq 0$", link: "เชื่อมโยงกับระบบสมการเชิงเส้น 3 ตัวแปร" },
+          { title: "เวกเตอร์ในสามมิติ", subs: "Dot Product • Cross Product • ปริมาตร", core: "$\\vec{u} \\cdot \\vec{v} = |\\vec{u}||\\vec{v}|\\cos\\theta$ และพื้นที่สี่เหลี่ยมด้านขนานเท่ากับ $|\\vec{u} \\times \\vec{v}|$", link: "ใช้ร่วมกับเรขาคณิตวิเคราะห์และตรีโกณมิติ" },
+          { title: "จำนวนเชิงซ้อน", subs: "ค่าสัมบูรณ์ • รูปเชิงขั้ว • เดอมัวฟ์", core: "$|z_1 z_2| = |z_1||z_2|$ และสมการพหุนามสัมประสิทธิ์จริงที่มีราก $a + bi$ จะมี $a - bi$ เป็นรากด้วยเสมอ", link: "เชื่อมโยงกับพหุนามและตรีโกณมิติ" },
+          { title: "ลำดับและอนุกรม", subs: "ลิมิตลำดับ • อนุกรมอนันต์ • ดอกเบี้ยทบต้น", core: "อนุกรมเรขาคณิตอนันต์ลู่เข้าเมื่อ $|r| < 1$ โดยมีผลบวก $S_\\infty = \\frac{a_1}{1-r}$", link: "ออกผสมกับลิมิตในแคลคูลัสและลอการิทึม" },
+          { title: "แคลคูลัสเบื้องต้น", subs: "ความต่อเนื่อง • อนุพันธ์ • ปริพันธ์จำกัดเขต", core: "ค่าสูงสุด-ต่ำสุดสัมพัทธ์เกิดที่ $f'(x) = 0$ และพื้นที่ใต้กราฟช่วงที่ติดลบต้องใส่ค่าสัมบูรณ์ก่อนบวกรวม", link: "ออกผสมกับพหุนามและภาคตัดกรวย" },
+          { title: "หลักการนับและความน่าจะเป็น", subs: "เรียงสับเปลี่ยน • จัดหมู่ • ทวินาม", core: "จัดหมู่ $\\binom{n}{r} = \\frac{n!}{(n-r)!r!}$ ระวังการแบ่งกลุ่มของที่เหมือนกันให้หารด้วยจำนวนกลุ่มซ้ำ!", link: "พื้นฐานของการแจกแจงทวินามในบทสถิติ" },
+          { title: "สถิติและการแจกแจงความน่าจะเป็น", subs: "ค่ากลาง • การกระจาย • โค้งปกติมาตรฐาน", core: "ค่ามาตรฐาน $Z = \\frac{X - \\mu}{\\sigma}$ และ $\\text{Var}(aX + b) = a^2 \\text{Var}(X)$", link: "ออกคู่กับการแจกแจงทวินามและพื้นที่ใต้โค้งปกติ" }
+        ]
+      },
+      phy: {
+        id: "phy", name: "ฟิสิกส์", shortName: "ฟิสิกส์", tabLabel: "⚡ ฟิสิกส์ (20 บท)",
+        totalQ: 30, examMins: 90,
+        specText: "ปรนัย 25 ข้อ × 3 คะแนน (75) + อัตนัย 5 ข้อ × 5 คะแนน (25) = 100 คะแนน • เวลา 90 นาที",
+        clusters: [
+          { name: "กลุ่มที่ 1: กลศาสตร์ (Mechanics)", range: [0, 6] },
+          { name: "กลุ่มที่ 2: คลื่นกล เสียง และแสง", range: [7, 10] },
+          { name: "กลุ่มที่ 3: ไฟฟ้าและแม่เหล็ก", range: [11, 14] },
+          { name: "กลุ่มที่ 4: ความร้อน ของไหล และฟิสิกส์ยุคใหม่", range: [15, 19] }
+        ],
+        chapters: [
+          { title: "ธรรมชาติและพัฒนาการทางฟิสิกส์", subs: "เลขนัยสำคัญ • คำอุปสรรค • ความคลาดเคลื่อน", core: "บวกลบยึดทศนิยมน้อยสุด คูณหารยึดเลขนัยสำคัญน้อยสุด คำอุปสรรค $\\mu = 10^{-6}, n = 10^{-9}$", link: "ใช้ตรวจคำตอบอัตนัยทุกข้อในวิชาฟิสิกส์" },
+          { title: "การเคลื่อนที่แนวตรง", subs: "กราฟ v-t • ความเร่งคงตัว • ตกอิสระ", core: "พื้นที่ใต้กราฟ $v-t$ คือการกระจัด และความชันกราฟ $v-t$ คือความเร่ง", link: "พื้นฐานของกลศาสตร์ทุกบท" },
+          { title: "แรงและกฎการเคลื่อนที่", subs: "FBD • แรงเสียดทาน • พื้นเอียง • รอก", core: "แยกแรงเข้าแกนขนานและตั้งฉากพื้นเอียง เช็กแรงเสียดทานสถิตสูงสุด $f_{s,\\max} = \\mu_s N$", link: "เชื่อมโยงกับงาน-พลังงานและวงกลม" },
+          { title: "สมดุลกล", subs: "สมดุลต่อการเลื่อนที่ • โมเมนต์ของแรง", core: "$\\sum \\vec{F} = 0$ และ $\\sum M_{\\text{ทวน}} = \\sum M_{\\text{ตาม}}$ เลือกจุดหมุนที่จุดซึ่งมีแรงไม่ทราบค่าผ่าน", link: "ใช้ร่วมกับกฎของนิวตัน" },
+          { title: "งานและพลังงาน", subs: "กฎอนุรักษ์พลังงาน • พลังงานศักย์สปริง • กำลัง", core: "$E_1 + W_{\\text{nc}} = E_2$ โดยงานแรงเสียดทาน $W_f = -f_k s$ ทำให้พลังงานกลลดลง", link: "ออกผสมกับการชนและโปรเจกไทล์" },
+          { title: "โมเมนตัมและการชน", subs: "การดล • ชนยืดหยุ่น • ชนไม่ยืดหยุ่น", core: "โมเมนตัมเป็นเวกเตอร์ กำหนดทิศบวก-ลบให้ชัด ชนยืดหยุ่นอนุรักษ์ทั้งโมเมนตัมและ $E_k$", link: "ออกผสมกับงาน-พลังงานและสปริง" },
+          { title: "การเคลื่อนที่แนวโค้ง", subs: "โปรเจกไทล์ • การเคลื่อนที่แบบวงกลม", core: "โปรเจกไทล์ $u_x$ คงที่ ส่วนวงกลมใช้ $\\sum F_c = \\frac{mv^2}{R} = m\\omega^2 R$", link: "ใช้ต่อยอดในแรงแม่เหล็กกระทำต่อประจุ" },
+          { title: "การเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย", subs: "สปริง • ลูกตุ้มอย่างง่าย • เฟส", core: "$T_{\\text{สปริง}} = 2\\pi\\sqrt{\\frac{m}{k}}$ และ $T_{\\text{ลูกตุ้ม}} = 2\\pi\\sqrt{\\frac{L}{g}}$ อัตราเร็วสูงสุด $v_{\\max} = \\omega A$", link: "พื้นฐานของคลื่นกลและไฟฟ้ากระแสสลับ" },
+          { title: "คลื่น", subs: "อัตราเร็วคลื่น • การแทรกสอด • การเลี้ยวเบน", core: "คลื่นเปลี่ยนตัวกลางความถี่ $f$ คงที่ เปลี่ยนเฉพาะอัตราเร็ว $v$ และความยาวคลื่น $\\lambda$", link: "ใช้ร่วมกับเสียงและแสงเชิงคลื่น" },
+          { title: "เสียง", subs: "ความเข้มเสียง • ระดับเสียง • ดอปเพลอร์ • บีตส์", core: "ระดับเสียง $\\beta = 10\\log(\\frac{I}{I_0})$ และความถี่บีตส์ $f_b = |f_1 - f_2|$", link: "เชื่อมโยงกับคลื่นนิ่งในท่อปลายเปิด-ปิด" },
+          { title: "แสง", subs: "การหักเห • เลนส์บาง • กระจกโค้ง • เกรตติง", core: "$\\frac{1}{f} = \\frac{1}{s} + \\frac{1}{s'}$ ภาพเสมือน $s'$ เป็นลบ เลนส์เว้า/กระจกนูน $f$ เป็นลบ", link: "ออกคู่กับปรากฏการณ์โฟโตอิเล็กทริก" },
+          { title: "ไฟฟ้าสถิต", subs: "กฎคูลอมบ์ • สนามไฟฟ้า • ศักย์ไฟฟ้า • ตัวเก็บประจุ", core: "ศักย์ไฟฟ้า $V = \\frac{kQ}{r}$ เป็นสเกลาร์แทนเครื่องหมายประจุบวก-ลบลงในสูตรได้ทันที", link: "พื้นฐานของไฟฟ้ากระแสและฟิสิกส์อะตอม" },
+          { title: "ไฟฟ้ากระแส", subs: "กฎของโอห์ม • วงจรตัวต้านทาน • กฎเคอร์ชอฟฟ์", core: "กำลังไฟฟ้า $P = IV = I^2R = \\frac{V^2}{R}$ และเช็กความต้านทานภายในเซลล์ $r$", link: "ออกร่วมกับตัวเก็บประจุและแม่เหล็กไฟฟ้า" },
+          { title: "แม่เหล็กและไฟฟ้า", subs: "แรงลอเรนตซ์ • กฎฟาราเดย์ • หม้อแปลง", core: "ประจุเคลื่อนที่ตั้งฉากสนามแม่เหล็กวิ่งเป็นวงกลมรัศมี $R = \\frac{mv}{qB}$", link: "เชื่อมโยงกับการเคลื่อนที่แบบวงกลม" },
+          { title: "คลื่นแม่เหล็กไฟฟ้า", subs: "สเปกตรัม • โพลาไรเซชัน • การสื่อสาร", core: "คลื่นแม่เหล็กไฟฟ้าทุกชนิดเคลื่อนที่ในสุญญากาศด้วยอัตราเร็ว $c = 3 \\times 10^8\\ \\text{m/s}$", link: "เชื่อมโยงกับพลังงานโฟตอน $E = hf$" },
+          { title: "ความร้อนและแก๊ส", subs: "ความจุความร้อน • กฎแก๊สอุดมคติ • ทฤษฎีจลน์", core: "$PV = nRT$ ใช้ $T$ หน่วยเคลวิน ($K = ^\\circ\\text{C} + 273$) และพลังงานภายใน $U = \\frac{3}{2}nRT$", link: "พื้นฐานของของไหลและเครื่องยนต์ความร้อน" },
+          { title: "ของแข็งและของไหล", subs: "ความเค้น-เครียด • แรงลอยตัว • แบร์นูลลี", core: "แรงลอยตัว $F_B = \\rho_{\\text{เหลว}} V_{\\text{จม}} g$ และสมการความต่อเนื่อง $A_1 v_1 = A_2 v_2$", link: "ออกร่วมกับความดันและกฎของนิวตัน" },
+          { title: "ฟิสิกส์อะตอม", subs: "อะตอมไฮโดรเจนของโบร์ • โฟโตอิเล็กทริก • รังสีเอกซ์", core: "$E_k(\\max) = hf - W_0$ และระดับพลังงานอะตอมไฮโดรเจน $E_n = -\\frac{13.6}{n^2}\\ \\text{eV}$", link: "เชื่อมโยงกับคลื่นแสงและสเปกตรัม" },
+          { title: "ฟิสิกส์นิวเคลียร์และอนุภาค", subs: "ครึ่งชีวิต • ปฏิกิริยานิวเคลียร์ • แรงพื้นฐาน", core: "เหลือ $N = N_0 (\\frac{1}{2})^{t/T_{1/2}}$ ระวังโจทย์ถามปริมาณที่ 'สลายไป' ($N_0 - N$)", link: "ออกผสมกับโมเมนตัมและสมดุลพลังงาน $E = \\Delta mc^2$" },
+          { title: "การประยุกต์ฟิสิกส์เชิงบูรณาการ", subs: "โจทย์วิเคราะห์การทดลองและกราฟ", core: "จัดสมการฟิสิกส์ให้อยู่ในรูป $y = mx + c$ เพื่อหาความหมายของความชันและจุดตัดแกน", link: "แนวข้อสอบ A-Level ยุคใหม่" }
+        ]
+      },
+      chem: {
+        id: "chem", name: "เคมี", shortName: "เคมี", tabLabel: "🧪 เคมี (12 บท)",
+        totalQ: 35, examMins: 90,
+        specText: "ปรนัย 30 ข้อ × 2.5 คะแนน (75) + อัตนัย 5 ข้อ × 5 คะแนน (25) = 100 คะแนน • เวลา 90 นาที",
+        clusters: [
+          { name: "กลุ่มที่ 1: โครงสร้างอะตอม พันธะ และปริมาณสาร", range: [0, 3] },
+          { name: "กลุ่มที่ 2: แก๊ส อัตรา สมดุล และกรด-เบส", range: [4, 7] },
+          { name: "กลุ่มที่ 3: ไฟฟ้าเคมี อินทรีย์ และพอลิเมอร์", range: [8, 11] }
+        ],
+        chapters: [
+          { title: "ความปลอดภัยและทักษะปฏิบัติการเคมี", subs: "เลขนัยสำคัญ • การเตรียมสารละลาย • เครื่องแก้ว", core: "ปิเปตต์และขวดกำหนดปริมาตรมีความแม่นยำสูงกว่ากระบอกตวงและบีกเกอร์", link: "ใช้ร่วมกับบทสารละลายและการไทเทรต" },
+          { title: "อะตอมและสมบัติของธาตุ", subs: "จัดเรียงอิเล็กตรอน • IE • EN • ขนาดอะตอม", core: "ธาตุหมู่ 2A และ 5A มีค่า $IE_1$ สูงกว่าหมู่ 3A และ 6A ในคาบเดียวกันเพราะการบรรจุเต็มและบรรจุครึ่ง", link: "พื้นฐานของพันธะเคมีและไฟฟ้าเคมี" },
+          { title: "พันธะเคมี", subs: "รูปร่างโมเลกุล VSEPR • สภาพขั้ว • จุดเดือด", core: "พันธะไฮโดรเจนเกิดเมื่อ H ต่อกับ F, O หรือ N ทำให้จุดเดือดสูงผิดปกติ", link: "เชื่อมโยงกับสมบัติกายภาพในเคมีอินทรีย์" },
+          { title: "โมลและสูตรเคมี", subs: "มวลโมเลกุล • สูตรเอมพิริคัล • ร้อยละโดยมวล", core: "$n = \\frac{g}{M_w} = \\frac{N}{6.02 \\times 10^{23}} = \\frac{V_{\\text{STP}}}{22.4}$", link: "หัวใจหลักของปริมาณสารสัมพันธ์ทุกบท" },
+          { title: "สารละลายและปริมาณสารสัมพันธ์", subs: "สารกำหนดปริมาณ • ร้อยละผลได้ • จุดเดือดสารละลาย", core: "ดุลสมการก่อนเสมอ และหาสารกำหนดปริมาณ (Limiting Reagent) โดยนำโมลหารเลขดุล", link: "ออกคำนวณร่วมกับแก๊สและกรด-เบส" },
+          { title: "แก๊สและสมบัติของแก๊ส", subs: "กฎรวมแก๊ส • ความดันย่อย • กฎการแพร่เกรแฮม", core: "อัตราการแพร่แปรผกผันกับรากที่สองของมวลโมเลกุล $\\frac{r_1}{r_2} = \\sqrt{\\frac{M_2}{M_1}}$", link: "ออกร่วมกับปริมาณสารสัมพันธ์" },
+          { title: "อัตราการเกิดปฏิกิริยาเคมี", subs: "พลังงานก่อกัมมันต์ Ea • ตัวเร่ง • กฎอัตรา", core: "ตัวเร่งปฏิกิริยาลดทั้ง $E_{a(\\text{ไป})}$ และ $E_{a(\\text{กลับ})}$ แต่ไม่เปลี่ยนค่า $\\Delta H$ และค่า $K$", link: "เชื่อมโยงกับสมดุลเคมี" },
+          { title: "สมดุลเคมี", subs: "ค่าคงที่สมดุล K • หลักเลอชาเตอลิเอ", core: "ไม่นำของแข็งบริสุทธิ์ $(s)$ และของเหลวบริสุทธิ์ $(l)$ มาคิดในค่าคงที่สมดุล $K$", link: "พื้นฐานสำคัญของสมดุลกรด-เบส" },
+          { title: "กรด-เบส", subs: "pH • บัฟเฟอร์ • ไฮโดรลิซิส • การไทเทรต", core: "เกลือกรดอ่อน+เบสแก่ ละลายน้ำได้สารละลายเบส ($\\text{pH} > 7$) เลือกอินดิเคเตอร์ที่ช่วง pH ตรงจุดสมมูล", link: "ออกคำนวณเข้มข้นร่วมกับปริมาณสาร" },
+          { title: "ไฟฟ้าเคมี", subs: "เลขออกซิเดชัน • เซลล์กัลวานิก • อิเล็กโทรลิซิส", core: "แอโนด = ออกซิเดชัน (จ่าย $e^-$), แคโทด = รีดักชัน (รับ $e^-$), $E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}$", link: "ออกคู่กับปริมาณสารสัมพันธ์ของฟาราเดย์" },
+          { title: "เคมีอินทรีย์", subs: "หมู่ฟังก์ชัน • ไอโซเมอร์ • ปฏิกิริยาเอสเทอร์", core: "กรดคาร์บอกซิลิก + แอลกอฮอล์ $\\xrightarrow{\\text{H}^+, \\Delta}$ เอสเทอร์ + น้ำ", link: "เชื่อมโยงกับพอลิเมอร์และชีวโมเลกุล" },
+          { title: "พอลิเมอร์", subs: "แบบเติม vs แบบควบแน่น • เทอร์มอพลาสติก", core: "พอลิเมอร์แบบควบแน่นจะมีโมเลกุลเล็กหลุดออกมา เช่น $\\text{H}_2\\text{O}$ หรือ $\\text{HCl}$", link: "ต่อยอดจากหมู่ฟังก์ชันในเคมีอินทรีย์" }
+        ]
+      },
+      bio: {
+        id: "bio", name: "ชีววิทยา", shortName: "ชีวะ", tabLabel: "🧬 ชีวะ (17 บท)",
+        totalQ: 40, examMins: 90,
+        specText: "ปรนัย 40 ข้อ × 2.5 คะแนน = 100 คะแนนเต็ม • เวลา 90 นาที",
+        clusters: [
+          { name: "กลุ่มที่ 1: เซลล์ ชีวโมเลกุล และพลังงานระดับเซลล์", range: [0, 3] },
+          { name: "กลุ่มที่ 2: พันธุศาสตร์ วิวัฒนาการ และอนุกรมวิธาน", range: [4, 7] },
+          { name: "กลุ่มที่ 3: ชีววิทยาของพืช (Plant Biology)", range: [8, 10] },
+          { name: "กลุ่มที่ 4: สรีรวิทยาสัตว์และระบบนิเวศ", range: [11, 16] }
+        ],
+        chapters: [
+          { title: "เคมีที่เป็นพื้นฐานของสิ่งมีชีวิต", subs: "คาร์โบไฮเดรต • โปรตีน • ลิพิด • กรดนิวคลีอิก", core: "พันธะเพปไทด์เชื่อมกรดอะมิโน ส่วนพันธะฟอสโฟไดเอสเทอร์เชื่อมนิวคลีโอไทด์ในสาย DNA/RNA", link: "พื้นฐานของการทำงานของเอนไซม์และเยื่อหุ้มเซลล์" },
+          { title: "เซลล์และการทำงานของเซลล์", subs: "ออร์แกเนลล์ • การลำเลียงสาร • การแบ่งเซลล์", core: "ไรโบโซมไม่มีเยื่อหุ้ม, ไลโซโซมมีเยื่อหุ้ม 1 ชั้น, ไมโทคอนเดรียและคลอโรพลาสต์มีเยื่อหุ้ม 2 ชั้น", link: "เชื่อมโยงกับทุกบทในชีววิทยา" },
+          { title: "การหายใจระดับเซลล์", subs: "Glycolysis • Krebs Cycle • ETC • การหมัก", core: "ออกซิเจนทำหน้าที่เป็นตัวรับอิเล็กตรอนตัวสุดท้ายใน ETC ที่เยื่อหุ้มชั้นในไมโทคอนเดรีย", link: "เปรียบเทียบคู่กับการสังเคราะห์ด้วยแสง" },
+          { title: "การสังเคราะห์ด้วยแสง", subs: "Light Reaction • Calvin Cycle • พืช C3 C4 CAM", core: "พืช $\\text{C}_4$ ตรึง $\\text{CO}_2$ ครั้งแรกที่ Mesophyll ด้วย PEP carboxylase แล้วส่งเข้า Calvin cycle ที่ Bundle sheath", link: "ออกเปรียบเทียบโครงสร้างใบพืช C3 กับ C4" },
+          { title: "การถ่ายทอดลักษณะทางพันธุกรรม", subs: "กฎเมนเดล • ลักษณะนอกกฎเมนเดล • ยีนบนโครโมโซม X", core: "โรคบนโครโมโซม X ถ่ายทอดแบบไขว้ พ่อที่เป็นโรคจะส่งแอลลีลให้ลูกสาวทุกคน", link: "เชื่อมโยงกับพันธุศาสตร์ประชากร" },
+          { title: "สมบัติของสารพันธุกรรมและเทคโนโลยีดีเอ็นเอ", subs: "DNA Replication • Transcription • Translation • PCR", core: "เอนไซม์ RNA polymerase สร้างสาย mRNA จาก $5' \\to 3'$ โดยอ่านแม่แบบจาก $3' \\to 5'$", link: "ออกร่วมกับพันธุวิศวกรรมและไบโอเทค" },
+          { title: "วิวัฒนาการ", subs: "คัดเลือกโดยธรรมชาติ • สมดุลฮาร์ดี-ไวน์เบิร์ก", core: "สมการ Hardy-Weinberg: $p + q = 1$ และ $p^2 + 2pq + q^2 = 1$ (ความถี่พาหะคือ $2pq$)", link: "คำนวณร่วมกับความถี่แอลลีลในพันธุศาสตร์" },
+          { title: "ความหลากหลายทางชีวภาพและอนุกรมวิธาน", subs: "อาณาจักรสิ่งมีชีวิต • สายวิวัฒนาการ Cladogram", core: "รา (Fungi) มีผนังเซลล์เป็นไคทินและดำรงชีวิตแบบย่อยสลาย ไม่สังเคราะห์ด้วยแสง", link: "เชื่อมโยงกับวิวัฒนาการและระบบนิเวศ" },
+          { title: "เนื้อเยื่อและโครงสร้างของพืชดอก", subs: "ราก • ลำต้น • ใบ • การเจริญเติบโตทุติยภูมิ", core: "รากพืชใบเลี้ยงคู่มีแฉกไซเล็ม 2–5 แฉกตรงกลาง ส่วนรากใบเลี้ยงเดี่ยวมีพิธ (Pith) ตรงกลาง", link: "พื้นฐานของการลำเลียงน้ำและอาหาร" },
+          { title: "การลำเลียงและการแลกเปลี่ยนแก๊สของพืช", subs: "แรงดึงจากการคายน้ำ • โฟลเอ็ม • ปากใบ", core: "น้ำเข้าสู่ไซเล็มผ่านทาง Apoplast และ Symplast โดยถูกบังคับผ่านเยื่อหุ้มเซลล์ที่ Casparian strip", link: "เชื่อมโยงกับการสังเคราะห์ด้วยแสง" },
+          { title: "การสืบพันธุ์และฮอร์โมนพืช", subs: "การปฏิสนธิซ้อน • ออกซิน • จิบเบอเรลลิน • เอทิลีน", core: "ปฏิสนธิซ้อน (Double Fertilization) ได้ไซโกต (2n) และเอนโดสเปิร์ม (3n)", link: "ออกเปรียบเทียบการตอบสนองของพืช" },
+          { title: "ระบบย่อยอาหาร", subs: "เอนไซม์ • การดูดซึม • ทางเดินอาหารสัตว์", core: "น้ำดีจากตับไม่มีเอนไซม์ ทำหน้าที่ทำให้ไขมันแตกตัวเป็นหยดเล็กๆ (Emulsification)", link: "เชื่อมโยงกับชีวโมเลกุลและระบบหมุนเวียนเลือด" },
+          { title: "ระบบหมุนเวียนเลือดและน้ำเหลือง", subs: "หัวใจ • หลอดเลือด • หมู่เลือด ABO • Rh", core: "Pulmonary artery นำเลือดที่มี $\\text{O}_2$ ต่ำจากหัวใจห้องล่างขวาไปปอด ส่วน Pulmonary vein นำเลือด $\\text{O}_2$ สูงกลับเข้าบนซ้าย", link: "ออกร่วมกับระบบหายใจและภูมิคุ้มกัน" },
+          { title: "ระบบหายใจและระบบขับถ่าย", subs: "การแลกเปลี่ยนแก๊ส • หน่วยไต (Nephron) • ADH", core: "การดูดกลับน้ำที่ท่อรวม (Collecting duct) ถูกควบคุมโดยฮอร์โมน ADH จากต่อมใต้สมองส่วนหลัง", link: "เชื่อมโยงกับสมดุลกรด-เบสในเลือด" },
+          { title: "ระบบประสาทและอวัยวะรับความรู้สึก", subs: "Action Potential • ไซแนปส์ • สมอง • ตา-หู", core: "Depolarization เกิดจากช่อง $\\text{Na}^+$ เปิด ทำให้ $\\text{Na}^+$ ไหลเข้าเซลล์ ส่วน Repolarization ช่อง $\\text{K}^+$ เปิด", link: "ออกร่วมกับระบบต่อมไร้ท่อและกล้ามเนื้อ" },
+          { title: "ระบบต่อมไร้ท่อและพฤติกรรมสัตว์", subs: "ฮอร์โมนหลัก • กลไกป้อนกลับ • พฤติกรรมเรียนรู้", core: "อินซูลินลดน้ำตาลในเลือด (เก็บเป็นไกลโคเจน) ส่วนกลูคากอนเพิ่มน้ำตาลในเลือด", link: "เชื่อมโยงกับระบบสืบพันธุ์" },
+          { title: "ระบบสืบพันธุ์และการเจริญเติบโต + ระบบนิเวศ", subs: "รอบเดือน • ระยะเอ็มบริโอ • ไบโอม • พีระมิดนิเวศ", core: "ฮอร์โมน LH พุ่งสูงสุด (LH Surge) กระตุ้นให้เกิดการตกไข่ในวันที่ 14 ของรอบเดือน", link: "สรุปภาพรวมของสิ่งมีชีวิตและสิ่งแวดล้อม" }
+        ]
+      },
+      tpat1: {
+        id: "tpat1", name: "TPAT 1 เชาวน์ปัญญา", shortName: "TPAT 1", tabLabel: "🧠 TPAT 1 (8 หมวด)",
+        totalQ: 45, examMins: 75,
+        specText: "พาร์ทเชาวน์ปัญญา 45 ข้อ • เวลา 75 นาที (คิดเป็นสัดส่วน 10% ของคะแนนรวม กสพท 30%)",
+        clusters: [
+          { name: "กลุ่มที่ 1: เชาวน์คณิตศาสตร์และมิติสัมพันธ์", range: [0, 3] },
+          { name: "กลุ่มที่ 2: ตรรกศาสตร์และเหตุผลเชิงภาษา", range: [4, 7] }
+        ],
+        chapters: [
+          { title: "อนุกรมตัวเลขและอนุกรมภาพ", subs: "อนุกรมซ้อน • อนุกรมสลับ • แบบรูปเรขาคณิต", core: "เช็กผลต่างชั้นที่ 1 และชั้นที่ 2 ก่อน หากตัวเลขกระโดดสลับขึ้นลงให้แยกดูตำแหน่งคี่และคู่", link: "เก็บคะแนนเร็วภายใน 45 วินาที/ข้อ" },
+          { title: "มิติสัมพันธ์และภาพคลี่ 3 มิติ", subs: "พับกล่อง • หมุนรูปทรง • นับจำนวนบล็อก", core: "ด้านตรงข้ามของลูกบาศก์บนภาพคลี่จะอยู่เว้นระยะห่างกัน 1 ช่องเสมอและไม่มีทางติดกัน", link: "ฝึกมองจุดอ้างอิงมุมกล่อง" },
+          { title: "โจทย์ปัญหาคณิตศาสตร์เชิงวิเคราะห์", subs: "อัตราส่วน • ร้อยละ • อัตราเร็ว • งานและเวลา", core: "สมมติตัวเลขที่หารลงตัว (เช่น 100) แทนตัวแปรในโจทย์ร้อยละซ้อนร้อยละเพื่อประหยัดเวลา", link: "ใช้พื้นฐานคณิต 1 ม.ต้น-ม.ปลาย" },
+          { title: "ความเพียงพอของข้อมูล (Data Sufficiency)", subs: "วิเคราะห์เงื่อนไข (1) และ (2)", core: "อย่าเสียเวลาแก้หาค่าตัวเลขจนจบ แค่รู้ว่าสมการมีคำตอบเดียวแน่นอนก็เลือกตอบได้ทันที", link: "หัวใจของการประหยัดเวลาใน TPAT 1" },
+          { title: "เงื่อนไขสัญลักษณ์", subs: "อสมการตัวแปร • การเชื่อมตัวแปรร่วม", core: "เปลี่ยนเครื่องหมาย $\\neq, \\nless, \\ngtr$ ให้เป็นเครื่องหมายมาตรฐานก่อนเชื่อมตัวแปร", link: "คล้ายอสมการในคณิต 1" },
+          { title: "เงื่อนไขภาษาและการจัดลำดับ", subs: "ตารางจัดที่นั่ง • ลำดับเหตุการณ์ • เงื่อนไข", core: "สร้างตารางช่องว่างจากเงื่อนไขที่ตายตัวที่สุดก่อน แล้วค่อยแตกกรณีเงื่อนไขรอง", link: "ฝึกวาดตารางสั้นๆ ในกระดาษทด" },
+          { title: "ตรรกศาสตร์และการสรุปความ", subs: "ถ้า...แล้ว • นิเสธ • การให้เหตุผล", core: "ถ้า $P \\to Q$ เป็นจริง จะสรุปได้แน่นอนเฉพาะ $\\sim Q \\to \\sim P$ เท่านั้น ห้ามสรุปย้อนกลับ", link: "เชื่อมโยงโดยตรงกับบทตรรกศาสตร์ คณิต 1" },
+          { title: "อุปมาอุปไมยและการจับใจความ", subs: "ความสัมพันธ์คำ • บทความวิเคราะห์สั้น", core: "ระบุความสัมพันธ์ของคำคู่แรกให้แม่น (เช่น เครื่องมือ-หน้าที่, สาเหตุ-ผลลัพธ์) ก่อนเลือกช้อยส์", link: "เก็บความแม่นยำช่วงท้ายข้อสอบ" }
+        ]
+      }
+    };
+
+    // ==================== 2. SANDBOX & OPTIONAL STARTER PACK QUESTIONS ====================
+    const SAMPLE_QUESTIONS = [
+      {
+        id: "smp_m1", subject: "math", chapterIdx: 4, diff: 2, isNew: false, isSample: true,
+        prompt: "จงหาเซตคำตอบของอสมการ $\\log_{0.5}(2x - 4) > -2$",
+        choices: ["$(2, 4)$", "$(4, \\infty)$", "$(2, 6)$", "$(-\\infty, 4)$", "$(0, 4)$"],
+        answer: "1",
+        solution: "1) เงื่อนไขหลัง $\\log$: $2x - 4 > 0 \\implies x > 2$\n2) ฐาน $0.5 < 1$ ต้องกลับเครื่องหมายอสมการ: $2x - 4 < (0.5)^{-2} = 4 \\implies x < 4$\nดังนั้นเซตคำตอบคือ $(2, 4)$"
+      },
+      {
+        id: "smp_m2", subject: "math", chapterIdx: 12, diff: 3, isNew: false, isSample: true,
+        prompt: "กำหนดฟังก์ชัน $f(x) = x^3 - 3x^2 - 9x + 5$ จงหาค่าสูงสุดสัมพัทธ์ของฟังก์ชัน $f$",
+        choices: ["$-22$", "$5$", "$10$", "$12$", "$27$"],
+        answer: "3",
+        solution: "$f'(x) = 3x^2 - 6x - 9 = 3(x - 3)(x + 1) = 0 \\implies x = -1, 3$\nตรวจสอบ $f''(-1) = 6(-1) - 6 = -12 < 0$ ให้ค่าสูงสุดสัมพัทธ์ที่ $x = -1$ คือ $f(-1) = -1 - 3 + 9 + 5 = 10$"
+      },
+      {
+        id: "smp_p1", subject: "phy", chapterIdx: 0, diff: 1, isNew: false, isSample: true,
+        prompt: "ผลลัพธ์ของ $12.45\\ \\text{cm} + 3.2\\ \\text{cm}$ ตามหลักเลขนัยสำคัญ และค่าคำอุปสรรค $5\\ \\mu\\text{m}$ ในหน่วยเมตรตรงกับข้อใด",
+        choices: ["$15.7\\ \\text{cm}$ และ $5 \\times 10^{-6}\\ \\text{m}$", "$15.65\\ \\text{cm}$ และ $5 \\times 10^{-6}\\ \\text{m}$", "$15.7\\ \\text{cm}$ และ $5 \\times 10^{-9}\\ \\text{m}$", "$15.6\\ \\text{cm}$ และ $5 \\times 10^{-3}\\ \\text{m}$", "$16\\ \\text{cm}$ และ $5 \\times 10^{-6}\\ \\text{m}$"],
+        answer: "1",
+        solution: "การบวกลบยึดทศนิยมน้อยสุด ($3.2$ มีทศนิยม 1 ตำแหน่ง) ได้ $15.7\\ \\text{cm}$ และคำอุปสรรคไมโคร ($\\mu$) คือ $10^{-6}$"
+      },
+      {
+        id: "smp_c1", subject: "chem", chapterIdx: 2, diff: 2, isNew: false, isSample: true,
+        prompt: "โมเลกุลใดต่อไปนี้มีรูปร่างเป็นเส้นตรง (Linear) และเป็นโมเลกุลไม่มีขั้ว",
+        choices: ["$\\text{H}_2\\text{O}$", "$\\text{SO}_2$", "$\\text{CO}_2$", "$\\text{NH}_3$", "$\\text{HCl}$"],
+        answer: "3",
+        solution: "$\\text{CO}_2$ มีอะตอมกลาง C ไม่มีอิเล็กตรอนคู่โดดเดี่ยว รูปร่างเส้นตรง ขั้วพันธะหักล้างกันหมดจึงไม่มีขั้ว"
+      },
+      {
+        id: "smp_b1", subject: "bio", chapterIdx: 3, diff: 3, isNew: false, isSample: true,
+        prompt: "พิจารณาข้อความเกี่ยวกับพืช $\\text{C}_4$:\nก. ตรึง $\\text{CO}_2$ ครั้งแรกที่ Mesophyll ด้วยเอนไซม์ PEP carboxylase\nข. สารเสถียรตัวแรกคือ OAA (4C)\nค. วัฏจักรคัลวินเกิดในเซลล์ Bundle sheath\nข้อใดถูกต้อง",
+        choices: ["ก. และ ข.", "ข. และ ค.", "ก. และ ค.", "ก. ข. และ ค.", "ก. เท่านั้น"],
+        answer: "4",
+        solution: "ถูกต้องทั้ง 3 ข้อ พืช $\\text{C}_4$ ตรึง $\\text{CO}_2$ ครั้งแรกใน Mesophyll ด้วย PEP carboxylase ได้ OAA แล้วส่งไปเข้าวัฏจักรคัลวินใน Bundle sheath"
+      },
+      {
+        id: "smp_t1", subject: "tpat1", chapterIdx: 0, diff: 2, isNew: false, isSample: true,
+        prompt: "จงหาตัวเลขถัดไปในอนุกรม: $3, 7, 15, 31, 63, \\dots$",
+        choices: ["$95$", "$125$", "$127$", "$129$", "$131$"],
+        answer: "3",
+        solution: "รูปแบบคือคูณ 2 แล้วบวก 1 ($63 \\times 2 + 1 = 127$)"
+      }
+    ];
+
+    // ==================== 3. STATE MANAGEMENT (CLEAN REAL MODE vs PRE-POPULATED SANDBOX) ====================
+    const REAL_KEY = "SciMathVault_Final_Real_v1";
+    const SANDBOX_KEY = "SciMathVault_Final_Sandbox_v1";
+    const FB_CFG_KEY = "SciMathVault_Firebase_Config_v1";
+
+    // Permanently embedded Firebase Configuration for SciMathVault
+    const EMBEDDED_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyB5HKYdJ6h3vLtCPsLofGZJ2ZPWqhSwbRE",
+      authDomain: "scimathvault-8b56a.firebaseapp.com",
+      projectId: "scimathvault-8b56a",
+      storageBucket: "scimathvault-8b56a.firebasestorage.app",
+      messagingSenderId: "528251869141",
+      appId: "1:528251869141:web:f8dbbe39cc800884230f5c",
+      measurementId: "G-KB9883XPSJ"
+    };
+
+    let isSandbox = false;
+    let dbHandle = null;
+    let firebaseUser = null;
+    let firestoreDb = null;
+// ... existing code ... -->
+    let cloudSaveTimeout = null;
+    function saveState() {
+      const key = isSandbox ? SANDBOX_KEY : REAL_KEY;
+      try {
+        localStorage.setItem(key, JSON.stringify(state));
+      } catch (e) {
+        toast("⚠️ พื้นที่จัดเก็บเต็ม กรุณาลบรูปเก่าบางส่วน");
+      }
+      if (!isSandbox && firebaseUser && firestoreDb) {
+        setSyncPill("🟡 กำลังซิงค์ขึ้น Google...");
+        clearTimeout(cloudSaveTimeout);
+        cloudSaveTimeout = setTimeout(async () => {
+          try {
+            await firestoreDb.collection("users").doc(firebaseUser.uid).collection("vault").doc("main").set({
+              updatedAt: Date.now(),
+              data: state
+            });
+            setSyncPill("🟢 ซิงค์บัญชี Google แล้ว");
+          } catch (err) {
+            setSyncPill("🟡 บันทึกในเครื่องรอต่อเน็ต");
+          }
+        }, 1200);
+      }
+    }
+
+    function setSyncPill(text) {
+      const el = document.getElementById("headerStatusSub");
+      if (el) el.textContent = text;
+    }
+
+    // ==================== 4. OPTIONAL GOOGLE SIGN-IN & SEAMLESS GUEST MERGE ====================
+    function initFirebaseFromStoredConfig() {
+      try {
+        let cfg = EMBEDDED_FIREBASE_CONFIG;
+        const raw = localStorage.getItem(FB_CFG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.apiKey) cfg = parsed;
+        }
+        if (!cfg || !cfg.apiKey) return;
+        const cfgTextarea = document.getElementById("firebaseConfigTextarea");
+        if (cfgTextarea) cfgTextarea.value = JSON.stringify(cfg, null, 2);
+        if (!firebase.apps.length) firebase.initializeApp(cfg);
+        firestoreDb = firebase.firestore();
+
+        firebase.auth().onAuthStateChanged(async (user) => {
+          firebaseUser = user;
+          updateGoogleAuthUI();
+          if (user && !isSandbox) {
+            setSyncPill("🟡 กำลังตรวจสอบข้อมูลบน Google...");
+            try {
+              const docRef = firestoreDb.collection("users").doc(user.uid).collection("vault").doc("main");
+              const snap = await docRef.get();
+              if (snap.exists && snap.data().data) {
+                const cloudData = snap.data().data;
+                // Seamless Guest-to-Google merge so local items are never lost
+                const merged = Object.assign(buildCleanState(), cloudData);
+                const existingQIds = new Set(merged.questions.map(q => q.id));
+                state.questions.forEach(q => { if (!existingQIds.has(q.id)) merged.questions.push(q); });
+                const existingTIds = new Set(merged.traps.map(t => t.id));
+                state.traps.forEach(t => { if (!existingTIds.has(t.id)) merged.traps.push(t); });
+                if (state.attempts.length > merged.attempts.length) merged.attempts = state.attempts;
+                state = merged;
+                localStorage.setItem(REAL_KEY, JSON.stringify(state));
+                await docRef.set({ updatedAt: Date.now(), data: state });
+                refreshCurrentView();
+              } else {
+                await docRef.set({ updatedAt: Date.now(), data: state });
+              }
+              setSyncPill(`🟢 ซิงค์แล้ว (${user.email})`);
+            } catch (e) {
+              setSyncPill("🟡 บันทึกในเครื่องรอต่อเน็ต");
+            }
+          }
+        });
+      } catch (e) {
+        console.warn("Firebase config initialization issue:", e);
+      }
+    }
+// ... existing code ... -->
